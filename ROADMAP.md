@@ -7,7 +7,7 @@ Mark tasks [x] only when the test passes.
 - [ ] Before the live provider: choose a terminology server the public site can call without secrets.
 
 ## Phase 1: skeleton (placeholder data only)
-- [ ] App shell with four views and the teaching panel.
+- [x] App shell with four views and the teaching panel.
       Test: works at desktop and phone widths.
 - [ ] Ten synthetic patients as data files.
       Test: passes schema validation and covers the agreed variation.
