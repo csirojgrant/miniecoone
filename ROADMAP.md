@@ -9,7 +9,7 @@ Mark tasks [x] only when the test passes.
 ## Phase 1: skeleton (placeholder data only)
 - [x] App shell with four views and the teaching panel.
       Test: works at desktop and phone widths.
-- [ ] Ten synthetic patients as data files.
+- [x] Ten synthetic patients as data files.
       Test: passes schema validation and covers the agreed variation.
 - [ ] One interface for terminology access, with a mock provider.
       Test: views never call a server directly.

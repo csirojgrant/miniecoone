@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic patients",
+  "description": "Made-up patients for the demonstration. Codes are placeholders until the terminology providers are built.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/patient" },
+  "$defs": {
+    "patient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "birthDate", "sexRecordedAtBirth", "gender", "pronouns",
+        "variationOfSexCharacteristics", "problems", "medications", "appointments"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^DEMO-PT[0-9]{2}$" },
+        "name": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["given", "family"],
+          "properties": {
+            "given": { "type": "string", "minLength": 1 },
+            "family": { "description": "An Australian plant, so the set is plainly made up.", "type": "string", "minLength": 1 }
+          }
+        },
+        "birthDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "sexRecordedAtBirth": {
+          "description": "Options follow the ABS 2020 standard. Never used to fill in gender.",
+          "enum": ["male", "female", "another-term"]
+        },
+        "gender": {
+          "description": "Current gender as the person describes it. 'prefer-not-to-answer' means they were asked; 'not-recorded' means there is no answer on file.",
+          "enum": ["man-or-male", "woman-or-female", "non-binary", "different-term", "prefer-not-to-answer", "not-recorded"]
+        },
+        "pronouns": { "enum": ["she/her", "he/him", "they/them", "not-recorded"] },
+        "variationOfSexCharacteristics": {
+          "enum": ["yes", "no", "dont-know", "prefer-not-to-answer", "not-recorded"]
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "code", "status"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "code": { "type": "string", "pattern": "^DEMO-P[0-9]+$" },
+              "status": { "enum": ["current", "resolved"] }
+            }
+          }
+        },
+        "medications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "code", "directions", "status"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "code": { "type": "string", "pattern": "^DEMO-M[0-9]+$" },
+              "directions": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["current", "ceased"] }
+            }
+          }
+        },
+        "appointments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["workingDaysAhead", "time", "reason"],
+            "properties": {
+              "workingDaysAhead": {
+                "description": "Counted from the day the page is opened, so appointments are always upcoming.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+              "reason": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["text", "code"],
+                "properties": {
+                  "text": { "type": "string", "minLength": 1 },
+                  "code": { "type": "string", "pattern": "^DEMO-R[0-9]+$" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

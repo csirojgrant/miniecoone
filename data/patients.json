@@ -1,0 +1,247 @@
+[
+  {
+    "id": "DEMO-PT01",
+    "name": { "given": "Milo", "family": "Banksia" },
+    "birthDate": "2026-04-10",
+    "sexRecordedAtBirth": "male",
+    "gender": "not-recorded",
+    "pronouns": "not-recorded",
+    "variationOfSexCharacteristics": "not-recorded",
+    "problems": [],
+    "medications": [],
+    "appointments": [
+      {
+        "workingDaysAhead": 1,
+        "time": "09:00",
+        "reason": { "text": "Infant health check", "code": "DEMO-R1" }
+      }
+    ]
+  },
+  {
+    "id": "DEMO-PT02",
+    "name": { "given": "Priya", "family": "Quandong" },
+    "birthDate": "2018-06-21",
+    "sexRecordedAtBirth": "female",
+    "gender": "woman-or-female",
+    "pronouns": "she/her",
+    "variationOfSexCharacteristics": "no",
+    "problems": [
+      { "text": "Asthma", "code": "DEMO-P1", "status": "current" },
+      { "text": "Eczema", "code": "DEMO-P2", "status": "current" }
+    ],
+    "medications": [
+      { "text": "Ventolin 100 microgram inhaler", "code": "DEMO-M1", "directions": "2 puffs with a spacer when needed", "status": "current" },
+      { "text": "Fluticasone propionate 50 microgram inhaler", "code": "DEMO-M2", "directions": "1 puff twice a day with a spacer", "status": "current" }
+    ],
+    "appointments": [
+      {
+        "workingDaysAhead": 2,
+        "time": "15:45",
+        "reason": { "text": "Asthma review", "code": "DEMO-R2" }
+      }
+    ]
+  },
+  {
+    "id": "DEMO-PT03",
+    "name": { "given": "Sam", "family": "Wattle" },
+    "birthDate": "2010-02-15",
+    "sexRecordedAtBirth": "female",
+    "gender": "non-binary",
+    "pronouns": "they/them",
+    "variationOfSexCharacteristics": "no",
+    "problems": [
+      { "text": "Generalised anxiety disorder", "code": "DEMO-P3", "status": "current" },
+      { "text": "Iron deficiency anaemia", "code": "DEMO-P4", "status": "resolved" }
+    ],
+    "medications": [
+      { "text": "Ferrous sulfate 325 mg tablet", "code": "DEMO-M3", "directions": "1 tablet once a day", "status": "ceased" }
+    ],
+    "appointments": [
+      {
+        "workingDaysAhead": 1,
+        "time": "16:15",
+        "reason": { "text": "Mental health review", "code": "DEMO-R3" }
+      },
+      {
+        "workingDaysAhead": 11,
+        "time": "16:15",
+        "reason": { "text": "Mental health review", "code": "DEMO-R3" }
+      }
+    ]
+  },
+  {
+    "id": "DEMO-PT04",
+    "name": { "given": "Theo", "family": "Grevillea" },
+    "birthDate": "1997-08-03",
+    "sexRecordedAtBirth": "female",
+    "gender": "man-or-male",
+    "pronouns": "he/him",
+    "variationOfSexCharacteristics": "no",
+    "problems": [
+      { "text": "Gender-affirming hormone therapy", "code": "DEMO-P6", "status": "current" },
+      { "text": "Migraine", "code": "DEMO-P5", "status": "current" }
+    ],
+    "medications": [
+      { "text": "Testosterone undecanoate 1000 mg/4 mL injection", "code": "DEMO-M4", "directions": "1 injection every 12 weeks", "status": "current" }
+    ],
+    "appointments": [
+      {
+        "workingDaysAhead": 3,
+        "time": "10:30",
+        "reason": { "text": "Cervical screening", "code": "DEMO-R4" }
+      }
+    ]
+  },
+  {
+    "id": "DEMO-PT05",
+    "name": { "given": "Mei", "family": "Boronia" },
+    "birthDate": "1993-11-28",
+    "sexRecordedAtBirth": "female",
+    "gender": "woman-or-female",
+    "pronouns": "she/her",
+    "variationOfSexCharacteristics": "no",
+    "problems": [
+      { "text": "Pregnancy", "code": "DEMO-P7", "status": "current" },
+      { "text": "Gestational diabetes", "code": "DEMO-P8", "status": "current" }
+    ],
+    "medications": [
+      { "text": "Folic acid 500 microgram + iodine 150 microgram tablet", "code": "DEMO-M5", "directions": "1 tablet once a day", "status": "current" }
+    ],
+    "appointments": [
+      {
+        "workingDaysAhead": 2,
+        "time": "11:00",
+        "reason": { "text": "Antenatal visit", "code": "DEMO-R5" }
+      }
+    ]
+  },
+  {
+    "id": "DEMO-PT06",
+    "name": { "given": "Daniel", "family": "Hakea" },
+    "birthDate": "1984-05-09",
+    "sexRecordedAtBirth": "male",
+    "gender": "prefer-not-to-answer",
+    "pronouns": "not-recorded",
+    "variationOfSexCharacteristics": "prefer-not-to-answer",
+    "problems": [
+      { "text": "Depression", "code": "DEMO-P9", "status": "current" },
+      { "text": "Low back pain", "code": "DEMO-P10", "status": "resolved" }
+    ],
+    "medications": [
+      { "text": "Sertraline 50 mg tablet", "code": "DEMO-M6", "directions": "1 tablet once a day", "status": "current" }
+    ],
+    "appointments": []
+  },
+  {
+    "id": "DEMO-PT07",
+    "name": { "given": "Alex", "family": "Melaleuca" },
+    "birthDate": "1979-01-30",
+    "sexRecordedAtBirth": "another-term",
+    "gender": "woman-or-female",
+    "pronouns": "she/her",
+    "variationOfSexCharacteristics": "yes",
+    "problems": [
+      { "text": "Hypothyroidism", "code": "DEMO-P11", "status": "current" },
+      { "text": "Osteopenia", "code": "DEMO-P12", "status": "current" }
+    ],
+    "medications": [
+      { "text": "Levothyroxine 75 microgram tablet", "code": "DEMO-M7", "directions": "1 tablet once a day before breakfast", "status": "current" }
+    ],
+    "appointments": [
+      {
+        "workingDaysAhead": 4,
+        "time": "08:30",
+        "reason": { "text": "Thyroid blood test results", "code": "DEMO-R6" }
+      }
+    ]
+  },
+  {
+    "id": "DEMO-PT08",
+    "name": { "given": "Helen", "family": "Lomandra" },
+    "birthDate": "1961-09-17",
+    "sexRecordedAtBirth": "male",
+    "gender": "woman-or-female",
+    "pronouns": "she/her",
+    "variationOfSexCharacteristics": "no",
+    "problems": [
+      { "text": "Type 2 diabetes", "code": "DEMO-P13", "status": "current" },
+      { "text": "Hypertension", "code": "DEMO-P14", "status": "current" },
+      { "text": "Gender-affirming hormone therapy", "code": "DEMO-P6", "status": "current" }
+    ],
+    "medications": [
+      { "text": "Metformin 500 mg modified release tablet", "code": "DEMO-M8", "directions": "2 tablets with the evening meal", "status": "current" },
+      { "text": "Perindopril arginine 5 mg tablet", "code": "DEMO-M9", "directions": "1 tablet once a day", "status": "current" },
+      { "text": "Estradiol 50 microgram/24 hours patch", "code": "DEMO-M10", "directions": "1 patch twice a week", "status": "current" }
+    ],
+    "appointments": [
+      {
+        "workingDaysAhead": 5,
+        "time": "09:45",
+        "reason": { "text": "Diabetes review", "code": "DEMO-R7" }
+      }
+    ]
+  },
+  {
+    "id": "DEMO-PT09",
+    "name": { "given": "Joan", "family": "Bottlebrush" },
+    "birthDate": "1949-03-12",
+    "sexRecordedAtBirth": "female",
+    "gender": "woman-or-female",
+    "pronouns": "she/her",
+    "variationOfSexCharacteristics": "no",
+    "problems": [
+      { "text": "Atrial fibrillation", "code": "DEMO-P15", "status": "current" },
+      { "text": "Heart failure", "code": "DEMO-P16", "status": "current" },
+      { "text": "Chronic kidney disease stage 3", "code": "DEMO-P17", "status": "current" },
+      { "text": "Hypertension", "code": "DEMO-P14", "status": "current" },
+      { "text": "Osteoarthritis of knee", "code": "DEMO-P18", "status": "current" }
+    ],
+    "medications": [
+      { "text": "Apixaban 5 mg tablet", "code": "DEMO-M11", "directions": "1 tablet twice a day", "status": "current" },
+      { "text": "Bisoprolol 2.5 mg tablet", "code": "DEMO-M12", "directions": "1 tablet once a day", "status": "current" },
+      { "text": "Furosemide 40 mg tablet", "code": "DEMO-M13", "directions": "1 tablet each morning", "status": "current" },
+      { "text": "Perindopril arginine 5 mg tablet", "code": "DEMO-M9", "directions": "1 tablet once a day", "status": "current" },
+      { "text": "Panadol Osteo 665 mg tablet", "code": "DEMO-M14", "directions": "2 tablets up to three times a day when needed", "status": "current" }
+    ],
+    "appointments": [
+      {
+        "workingDaysAhead": 1,
+        "time": "10:15",
+        "reason": { "text": "Heart failure review", "code": "DEMO-R8" }
+      },
+      {
+        "workingDaysAhead": 8,
+        "time": "10:15",
+        "reason": { "text": "Medication review", "code": "DEMO-R9" }
+      }
+    ]
+  },
+  {
+    "id": "DEMO-PT10",
+    "name": { "given": "Arthur", "family": "Casuarina" },
+    "birthDate": "1938-07-04",
+    "sexRecordedAtBirth": "male",
+    "gender": "man-or-male",
+    "pronouns": "he/him",
+    "variationOfSexCharacteristics": "no",
+    "problems": [
+      { "text": "Chronic obstructive pulmonary disease", "code": "DEMO-P19", "status": "current" },
+      { "text": "Alzheimer disease", "code": "DEMO-P20", "status": "current" },
+      { "text": "Osteoporosis", "code": "DEMO-P21", "status": "current" },
+      { "text": "Fracture of neck of femur", "code": "DEMO-P22", "status": "resolved" }
+    ],
+    "medications": [
+      { "text": "Tiotropium 18 microgram inhalation capsule", "code": "DEMO-M16", "directions": "Inhale 1 capsule once a day", "status": "current" },
+      { "text": "Salbutamol 100 microgram inhaler", "code": "DEMO-M15", "directions": "2 puffs when needed", "status": "current" },
+      { "text": "Donepezil 10 mg tablet", "code": "DEMO-M17", "directions": "1 tablet at night", "status": "current" },
+      { "text": "Denosumab 60 mg/mL injection", "code": "DEMO-M18", "directions": "1 injection every 6 months", "status": "current" }
+    ],
+    "appointments": [
+      {
+        "workingDaysAhead": 6,
+        "time": "14:00",
+        "reason": { "text": "Medication review", "code": "DEMO-R9" }
+      }
+    ]
+  }
+]
