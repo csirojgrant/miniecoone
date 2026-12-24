@@ -11,7 +11,7 @@ Mark tasks [x] only when the test passes.
       Test: works at desktop and phone widths.
 - [x] Ten synthetic patients as data files.
       Test: passes schema validation and covers the agreed variation.
-- [ ] One interface for terminology access, with a mock provider.
+- [x] One interface for terminology access, with a mock provider.
       Test: views never call a server directly.
 - **GATE 1:** owner reviews layout and patients.
 

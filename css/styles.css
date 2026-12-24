@@ -79,11 +79,28 @@ p { margin: 0 0 1rem; max-width: 65ch; }
   cursor: pointer;
 }
 
-table { width: 100%; border-collapse: collapse; }
-caption { padding-bottom: 0.5rem; color: var(--muted); font-size: 0.9375rem; text-align: left; }
-th, td { padding: 0.625rem 0.5rem 0.625rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.picker { display: grid; gap: 0.25rem; margin: 0 0 1rem; max-width: 24rem; }
+.picker label { font-weight: 700; }
+.picker select {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+}
 
-.status { padding: 0.625rem 0.75rem; background: var(--page); border: 1px solid var(--line); border-radius: 6px; }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem 1rem; margin: 0 0 1.25rem; }
+.details dt { color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
+.details dd { margin: 0; }
+.note { display: block; color: var(--muted); font-size: 0.875rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+caption { padding-bottom: 0.5rem; color: var(--muted); font-size: 0.9375rem; text-align: left; }
+th, td { padding: 0.625rem 0.5rem 0.625rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+
+.status, .problem { padding: 0.625rem 0.75rem; background: var(--page); border: 1px solid var(--line); border-radius: 6px; }
 dl { margin: 0; }
 dt { font-weight: 700; }
 dd { margin: 0 0 0.75rem; max-width: 65ch; }
@@ -96,4 +113,5 @@ dd { margin: 0 0 0.75rem; max-width: 65ch; }
   .toggle-options { display: inline-flex; }
   .toggle label + label { border-top: 0; border-left: 1px solid var(--accent); }
   .jump { display: none; }
+  table { font-size: 1rem; }
 }

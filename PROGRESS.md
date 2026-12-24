@@ -8,6 +8,34 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-25
+- Done: one interface for terminology access (`js/terminology.js`) with a mock provider behind it.
+  It asks three questions: look up a code, check a code against a value set, and search a value set.
+  No view uses the search yet. The live and cached providers will plug in at `js/providers/index.js`.
+- The views now show the ten patients:
+  - Appointments are listed in date order. Patient record and medications have a patient picker, and
+    the patient is part of the address, so it can be linked to.
+  - The record's own words stay on screen. Where the coded term is worded differently, it appears underneath.
+  - An inactive or unknown code is flagged and never replaced. "Example item 3" in the library shows this.
+  - The teaching panel says how many calls were just made, and that all three approaches still get the
+    same made-up answers.
+- Tests: `npm test`, 28 of 28 pass (11 new, 17 existing). They check that only the providers and the
+  patient loader contain network code, and that in the browser every view and approach reads only the
+  site's own two data files. Not tested in Safari or Firefox.
+- Limits: the medication library still holds three example rows until Phase 2. Appointment dates skip
+  weekends but not public holidays. "Depressive disorder" and "Hypertensive disorder" are draft coded
+  terms, not checked against SNOMED CT-AU.
+- Next: Gate 1. After it, Phase 2 starts with the table design for the flattened AMT.
+- Waiting on owner: **GATE 1 is open.**
+  - Question: are the layout and the ten patients right to build on?
+  - Options: (A) approve both; (B) approve with changes, listed by patient or view; (C) rethink the
+    layout or the patients before Phase 2.
+  - Recommendation: A, with a clinician's check of the draft conditions, medicines and doses before
+    the site is published. The patients and choices to check are in the 2026-12-24 entry.
+  - Also needed for Phase 2: the AMT flattening work in `/reference`. Without it the table design
+    cannot start, even once Gate 1 is approved.
+  - Also needed before the live provider: a terminology server the public site can call without secrets.
+
 ## 2026-12-24
 - Done: ten synthetic patients in `data/patients.json`, with the rules for the file in
   `data/patients.schema.json`. Every code is a placeholder (`DEMO-…`) and the schema rejects anything

@@ -57,6 +57,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       for (const [approachId, approach] of Object.entries(APPROACHES)) {
         await page.locator('.toggle label', { hasText: approach.label }).click();
         await page.getByRole('heading', { level: 2, name: approach.label }).waitFor();
+        await page.locator('#view[aria-busy="false"]').waitFor();
         const panel = await page.locator('#teaching').innerText();
         for (const text of [view.calls[approachId], view.why, approach.tradeoff]) {
           assert.ok(panel.includes(text), `${viewId}/${approachId} panel is missing: ${text}`);

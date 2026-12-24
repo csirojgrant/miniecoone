@@ -1,5 +1,4 @@
-// Placeholder content for the app shell. No real terminology codes or patients.
-// The rows are replaced by the synthetic patients and the terminology interface.
+// Wording for the views and the teaching panel, and the placeholder formulary. No real codes.
 
 export const APPROACHES = {
   live: {
@@ -24,17 +23,28 @@ export const APPROACHES = {
 
 export const DEFAULT_APPROACH = 'live';
 export const DEFAULT_VIEW = 'appointments';
+export const DEFAULT_PATIENT = 'DEMO-PT09';
+
+export const OPERATION_LABELS = {
+  lookup: 'look up a code',
+  validateCode: 'check that a code is in a value set',
+  search: 'search a value set',
+};
+
+// Stands in for the local formulary until the medication library is built.
+export const FORMULARY = [
+  { item: 'Example item 1', code: 'DEMO-L1' },
+  { item: 'Example item 2', code: 'DEMO-L2' },
+  { item: 'Example item 3', code: 'DEMO-L3' },
+];
 
 export const VIEWS = {
   appointments: {
     label: 'Appointments',
     title: 'Upcoming appointments',
     intro: 'Who is coming in, and the coded reason for each visit.',
-    columns: ['Patient', 'Reason for visit', 'Code'],
-    rows: [
-      ['Example patient A', 'Example reason 1', 'DEMO-R1'],
-      ['Example patient B', 'Example reason 2', 'DEMO-R2'],
-    ],
+    columns: ['When', 'Patient', 'Reason for visit', 'Code'],
+    empty: 'No upcoming appointments.',
     calls: {
       live: 'Will search a value set of visit reasons on the server as the user types (ValueSet $expand).',
       cached: 'Will search a stored copy of the visit reasons value set. No server call.',
@@ -47,10 +57,8 @@ export const VIEWS = {
     title: 'Patient record',
     intro: 'One patient’s problem list, with a code for each problem.',
     columns: ['Problem', 'Status', 'Code'],
-    rows: [
-      ['Example problem 1', 'Current', 'DEMO-P1'],
-      ['Example problem 2', 'Resolved', 'DEMO-P2'],
-    ],
+    empty: 'No problems recorded for this patient.',
+    onePatient: true,
     calls: {
       live: 'Will ask the server for the preferred term and status of each code (CodeSystem $lookup).',
       cached: 'Will read the term and status of each code from a stored copy. No server call.',
@@ -63,10 +71,8 @@ export const VIEWS = {
     title: 'Medications',
     intro: 'What one patient is taking, linked to a medicine code.',
     columns: ['Medicine', 'Directions', 'Code'],
-    rows: [
-      ['Example medicine 1', 'Example directions', 'DEMO-M1'],
-      ['Example medicine 2', 'Example directions', 'DEMO-M2'],
-    ],
+    empty: 'No medicines recorded for this patient.',
+    onePatient: true,
     calls: {
       live: 'Will check each medicine code against a value set on the server (ValueSet $validate-code).',
       cached: 'Will check each medicine code against a stored copy and flag any inactive code for review.',
@@ -79,10 +85,7 @@ export const VIEWS = {
     title: 'Medication library',
     intro: 'The local formulary, and how each item links to the national medicines terminology.',
     columns: ['Local item', 'Linked to', 'Code'],
-    rows: [
-      ['Example item 1', 'Example product', 'DEMO-L1'],
-      ['Example item 2', 'Example pack', 'DEMO-L2'],
-    ],
+    empty: 'The library is empty.',
     calls: {
       live: 'Will ask the server how a product relates to its packs and ingredients (CodeSystem $lookup).',
       cached: 'Will read those relationships from flattened local tables. No server call.',
