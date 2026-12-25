@@ -15,12 +15,12 @@ terminology server before using them.
 | Gender identity | `https://healthterminologies.gov.au/fhir/ValueSet/gender-identity-response-1` | SNOMED CT: man or male 446151000124109, woman or female 446141000124107, non-binary 33791000087105. A different term is sent as text only |
 | Pronouns | `https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1` | LOINC, not SNOMED CT: she/her LA29519-8, he/him LA29518-0, they/them LA29520-6 |
 | No answer | none of its own | HL7 data-absent-reason: `asked-declined`, `asked-unknown`, `not-asked`, `unknown` |
-| Indigenous status | `https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1` | Required by AU Base. Codes not read yet |
-| Ethnicity | None found in the AU Patient Summary | Find a standard list, such as the ABS classification of cultural and ethnic groups |
-| Variation of sex characteristics | None found on these pages | Find a source. Do not work it out from sex at birth |
-| Problems | `https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1` | Not read yet |
-| Medicines | `https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1` | Not read yet |
-| Reason for visit | `https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1` | Not read yet |
+| Indigenous status | `https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1` | Required by AU Base. Not SNOMED CT: 1 Aboriginal but not Torres Strait Islander origin, 2 Torres Strait Islander but not Aboriginal origin, 3 both, 4 neither, 9 not stated |
+| Ethnicity | None in the AU Patient Summary, and no Australian one by title on the server | Find a standard list, such as the ABS classification of cultural and ethnic groups |
+| Variation of sex characteristics | None on these pages or by title on the server | Find a source. Do not work it out from sex at birth |
+| Problems | `https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1` | 133,967 concepts |
+| Medicines | `https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1` | 173,028 concepts |
+| Reason for visit | `https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1` | 199,048 concepts |
 
 To settle when this is built:
 - The patients have no Indigenous status or ethnicity yet. Both need adding, as separate details.

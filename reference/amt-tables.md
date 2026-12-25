@@ -1,8 +1,8 @@
 # Flattening the AMT into tables
 
 Background for Phases 2 to 4. It comes from the owner's earlier work, checked there against SNOMED CT-AU
-release 20261130 on a public Ontoserver. Counts are for that release. None of the server
-behaviour has been re-tested in this project yet.
+release 20261130 on a public Ontoserver. Counts are for that release. The
+counts and a sample of the calls were repeated on 2026-12-25 (`terminology-server.md`).
 
 The full tables, fixtures and scripts are not in this public repository, because they contain
 SNOMED CT-AU release content. The owner holds them. Scheduled sessions can read a copy at

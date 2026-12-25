@@ -1,0 +1,38 @@
+# Terminology server
+
+Checked on 2026-12-25 with read-only calls. Main: `https://r4.ontoserver.csiro.au/fhir`.
+Alternative: `https://tx.ontoserver.csiro.au/fhir`.
+
+| Check | r4 | tx |
+|---|---|---|
+| Works without sign-in | Yes | Yes |
+| Called from a page on a simulated github.io address (Chromium) | GET and POST batch work | GET and POST batch work |
+| Software | Ontoserver 6.32.4-SNAPSHOT, a development build | Ontoserver 6.32.4 |
+| Refused as too busy (HTTP 429) | Never | 6 of 23 calls in one run |
+
+- r4 holds SNOMED CT-AU 20261130 and 20261231. A call that names no release gets 20261231.
+- MP, MPUU, TP and TPUU counts match the ones in `amt-tables.md` for 20261130. For 20261231 they are
+  2,835, 8,240, 14,834 and 25,932.
+- A batch of 400 strength lookups took 3.8 seconds, and most single calls about 1 second.
+- LOINC 2.83 and the value sets in `patient-coding.md` are on r4.
+
+## Rules for the build
+- Keep the address in one setting, r4 first and tx second.
+- Show the release the server reports. Pin 20261130 only where a lesson needs fixed counts.
+- Wait and retry on HTTP 429. No page may depend on the server alone: the cached provider is the fallback.
+- In the daily check, a 429 or a timeout means "try later", not a content fault.
+
+## Not checked
+The published site's real address, Safari, Firefox, a full table build, and whether CSIRO agrees to a public
+site relying on a development server.
+
+## Concepts to exclude
+Very likely `https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions`: 210 concepts, draft version
+0.1.1, on r4 only. The owner has not confirmed it.
+
+- It removes broad substance groups from the ancestors of a medicine's active ingredient. For olanzapine that
+  leaves 4 of 13.
+- Use it only there, by sending a ValueSet with the query in `compose.include` and this set in
+  `compose.exclude[].valueSet`.
+- Never use it to filter products or ingredients. Magnesium sulfate and magnesium oxide are in it, and both
+  are real ingredients.

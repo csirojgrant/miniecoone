@@ -8,6 +8,17 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-25 (session 4)
+- Done: recorded the terminology server check in `/reference/terminology-server.md`. The R4 server works from a
+  Chromium page without sign-in, and holds the AMT, LOINC and the patient value sets. Scheduled sessions
+  can now reach it, so nothing in Phase 2 is held up by the server. Planning only: no code changed.
+- Next: unchanged. Phase 2, table design for the flattened AMT.
+- Waiting on owner: no gate is open. This replaces the server and exclusion items from session 2.
+  - Is `substance-grouper-exclusions` the set of concepts to exclude? Recommendation: yes, used only for the
+    groups above an active ingredient.
+  - May a public site rely on this development server? Recommendation: ask before publishing (Gate 5), and
+    keep the cached provider as the fallback either way.
+
 ## 2026-12-25 (session 3)
 - Done: added the owner's choice on patient data to the plan. It stays in the visitor's browser by default,
   with a FHIR server (MELD) as a setting. New Phase 3a in ROADMAP.md, with rules and untested points in

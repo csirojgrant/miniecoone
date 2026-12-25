@@ -5,8 +5,9 @@ Mark tasks [x] only when the test passes.
 ## Gate 0: licensing (cleared)
 - [x] Owner confirmed on 2026-12-23 that use of NCTS, SNOMED CT-AU and AMT content is approved.
 - [x] Terminology server named by the owner on 2026-12-25: https://r4.ontoserver.csiro.au/fhir.
-- [ ] Check that server from a browser page: no sign-in, calls from another site allowed (CORS), and
-      SNOMED CT-AU with AMT present. Scheduled sessions need network access to it first.
+- [x] Check that server from a browser page: no sign-in, calls from another site allowed (CORS), and
+      SNOMED CT-AU with AMT present. Passed 2026-12-25 in Chromium (`/reference/terminology-server.md`).
+- [ ] Repeat the check from the published site, and in Safari and Firefox.
 
 ## Phase 1: skeleton (placeholder data only)
 - [x] App shell with four views and the teaching panel.
@@ -28,13 +29,13 @@ Mark tasks [x] only when the test passes.
 - [ ] Code the patient details: sex at birth, gender, pronouns, Indigenous status and ethnicity
       (`/reference/patient-coding.md`). Does not depend on Gate 2.
       Test: every value is a code from its value set, or a stated reason for having none.
-- [ ] Code the problems, medicines and visit reasons from the AU Patient Summary value sets. Needs the
-      server check in Gate 0.
+- [ ] Code the problems, medicines and visit reasons from the AU Patient Summary value sets.
       Test: every code is active and in its value set for a recorded release.
-- [ ] Find the owner's set of concepts to exclude when moving through the AMT, held on the R4 server.
-      Test: it is named in `/reference/amt-tables.md`, with its member count and what it leaves out.
-- [ ] Live provider (needs the server check in Gate 0).
-      Test: recorded responses replay correctly; errors and timeouts show a clear message.
+- [x] Find the owner's set of concepts to exclude when moving through the AMT, held on the R4 server.
+      Likely match in `/reference/terminology-server.md`; the owner still has to confirm it before it is used.
+- [ ] Live provider, with the server address as a setting (`/reference/terminology-server.md`).
+      Test: recorded responses replay correctly; errors and timeouts show a clear message; HTTP 429 is
+      retried after a wait.
 - [ ] Cached provider.
       Test: gives the same answers as the live provider for the same terminology version.
 - [ ] Toggle and teaching text in the medications view, with a link to the Ontoserver workbook.
@@ -84,6 +85,6 @@ Start after the patient details are coded. See `/reference/patient-data-storage.
       published site, and send a random sample of terminology requests. Log the random seed so a
       failure can be repeated, and keep the number of calls small.
       Test: a planted failure opens one issue with the seed, request and screenshot; a repeat adds to
-      that issue instead of opening another; one retry stops a brief outage from opening an issue.
+      that issue instead of opening another; a timeout or HTTP 429 does not open one.
 - [ ] "Report a problem" link that opens a GitHub issue with the view and approach filled in.
       Test: the link holds no patient or personal details.

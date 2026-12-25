@@ -38,7 +38,7 @@ Implementers, clinical informaticians and analysts. Explain plainly and show the
   for NCTS, SNOMED CT-AU and AMT content. Use placeholder codes until the live and cached
   providers are built.
 - Terminology server: the owner named https://r4.ontoserver.csiro.au/fhir (R4) on 2026-12-25. Keep the
-  address in one setting. No sign-in may be needed, because the site cannot hold secrets.
+  address in one setting (`/reference/terminology-server.md`). No sign-in may be needed, because the site cannot hold secrets.
 - Reuse the owner's work on flattening AMT into relational-style tables (`/reference/amt-tables.md`).
 - This repository is public. Do not commit full AMT tables, or names of people, organisations or internal
   projects from the owner's source material.
