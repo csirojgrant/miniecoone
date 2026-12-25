@@ -8,6 +8,31 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-25 (session 2)
+- Done: the two conditions the owner set at Gate 1.
+  - A dark mode button. It follows the device's setting until someone chooses, then remembers the choice.
+  - "How this works" now opens and closes. It starts closed, and the view uses the spare room on desktop.
+- Done: the owner's new requirements are in CLAUDE.md and ROADMAP.md, with background in `/reference`:
+  - `amt-tables.md`: how to flatten the AMT, from the owner's earlier work, without its internal details.
+  - `patient-coding.md`: standard codes for patient details, from the AU Patient Summary and AU Base.
+    Most are SNOMED CT; pronouns are LOINC. No ethnicity value set was found there.
+  - `value-lists.md`: Reference Set against ValueSet, and three ways to add local items (Phase 3).
+  - A daily check that opens GitHub issues (Phase 6). GitHub Actions can do this, so no other service is
+    needed. It must wait for publishing, because scheduled jobs run only from the default branch.
+- Tests: `npm test`, 32 of 32 pass (4 new, 28 existing), including text contrast in both modes. Chromium only.
+- Checked: the owner's full AMT tables for release 20261130 join with no orphaned rows.
+- Not checked: https://r4.ontoserver.csiro.au/fhir. This session's network settings blocked it.
+- Gate 1 passed: the owner approved the layout, and then the ten patients.
+- Next: Phase 2, table design for the flattened AMT. It needs no server, so it can start now. It ends at Gate 2.
+  While Gate 2 is open, code the patient details.
+- Waiting on owner: no gate is open.
+  - Needed before the server check and the live provider: let scheduled sessions reach
+    r4.ontoserver.csiro.au (cloud environment, network access).
+  - Needed before "exclude" can be used in AMT queries: the name or code of that set of concepts. A session
+    with access to the server can look for it first.
+  - To settle at Gate 2: may full AMT tables be in this public repository? Recommendation: no. Keep small
+    worked examples here and fetch the rest from the server.
+
 ## 2026-12-25
 - Done: one interface for terminology access (`js/terminology.js`) with a mock provider behind it.
   It asks three questions: look up a code, check a code against a value set, and search a value set.

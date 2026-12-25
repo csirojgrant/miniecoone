@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terminology teaching EHR</title>
   <link rel="icon" href="data:,">
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -12,7 +13,10 @@
   <p class="notice" id="demo-notice"><strong>Demonstration only, not for clinical use.</strong> All data is made up.</p>
 
   <header class="site-header">
-    <p class="site-name">Terminology teaching EHR</p>
+    <div class="site-bar">
+      <p class="site-name">Terminology teaching EHR</p>
+      <button type="button" id="theme" class="theme" aria-pressed="false">Dark mode</button>
+    </div>
     <nav aria-label="Views">
       <ul id="nav"></ul>
     </nav>
@@ -22,7 +26,12 @@
     <main id="view" tabindex="-1">
       <noscript>This demonstration needs JavaScript to show its views.</noscript>
     </main>
-    <aside id="teaching" aria-labelledby="teaching-title" tabindex="-1"></aside>
+    <aside id="teaching" aria-labelledby="teaching-title">
+      <details>
+        <summary><h2 id="teaching-title">How this works</h2></summary>
+        <div id="teaching-body"></div>
+      </details>
+    </aside>
   </div>
 </body>
 </html>

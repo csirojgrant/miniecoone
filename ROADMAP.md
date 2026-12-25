@@ -4,7 +4,9 @@ Mark tasks [x] only when the test passes.
 
 ## Gate 0: licensing (cleared)
 - [x] Owner confirmed on 2026-12-23 that use of NCTS, SNOMED CT-AU and AMT content is approved.
-- [ ] Before the live provider: choose a terminology server the public site can call without secrets.
+- [x] Terminology server named by the owner on 2026-12-25: https://r4.ontoserver.csiro.au/fhir.
+- [ ] Check that server from a browser page: no sign-in, calls from another site allowed (CORS), and
+      SNOMED CT-AU with AMT present. Scheduled sessions need network access to it first.
 
 ## Phase 1: skeleton (placeholder data only)
 - [x] App shell with four views and the teaching panel.
@@ -13,20 +15,40 @@ Mark tasks [x] only when the test passes.
       Test: passes schema validation and covers the agreed variation.
 - [x] One interface for terminology access, with a mock provider.
       Test: views never call a server directly.
-- **GATE 1:** owner reviews layout and patients.
+- [x] Gate 1 conditions: dark mode toggle, and a collapsible "How this works".
+      Test: both work from the keyboard, are remembered, and text contrast passes in both modes.
+- **GATE 1 (passed 2026-12-25):** layout approved on those two conditions, and the ten patients
+  approved. A clinician should still check their conditions, medicines and doses before publishing.
 
 ## Phase 2: medication library
-- [ ] Table design for the flattened AMT, based on `/reference`.
+- [ ] Table design for the flattened AMT, based on `/reference/amt-tables.md`. Use small worked examples
+      only (olanzapine, and buprenorphine + naloxone).
       Test: fixtures load with no orphaned rows.
 - **GATE 2:** owner approves the table design and the use cases to demonstrate.
-- [ ] Live provider (needs a server choice).
+- [ ] Code the patient details: sex at birth, gender, pronouns, Indigenous status and ethnicity
+      (`/reference/patient-coding.md`). Does not depend on Gate 2.
+      Test: every value is a code from its value set, or a stated reason for having none.
+- [ ] Code the problems, medicines and visit reasons from the AU Patient Summary value sets. Needs the
+      server check in Gate 0.
+      Test: every code is active and in its value set for a recorded release.
+- [ ] Find the owner's set of concepts to exclude when moving through the AMT, held on the R4 server.
+      Test: it is named in `/reference/amt-tables.md`, with its member count and what it leaves out.
+- [ ] Live provider (needs the server check in Gate 0).
       Test: recorded responses replay correctly; errors and timeouts show a clear message.
 - [ ] Cached provider.
       Test: gives the same answers as the live provider for the same terminology version.
-- [ ] Toggle and teaching text in the medications view.
+- [ ] Toggle and teaching text in the medications view, with a link to the Ontoserver workbook.
 - **GATE 3:** owner reviews one complete view before the pattern is copied.
 
-## Phase 3: mapping styles
+## Phase 3: value lists and mapping styles
+- [ ] Add `system` to every search answer, so local and national codes cannot be confused.
+      Test: two entries with the same code in different systems stay separate.
+- [ ] Reference Set field: one list where every entry is SNOMED CT. Proposed: a problem list field.
+      Test: every entry comes from the Reference Set, and nothing local can be added.
+- [ ] ValueSet with local items, three ways: authored in FHIR, extended response, and transformed then
+      extended (`/reference/value-lists.md`). Proposed: the appointment reason.
+      Test: all three give the screen the same list, and a code clash or missing `system` is caught
+      in the authored one and shown as a risk in the others.
 - [ ] Two local mapping styles for different use cases, each with stated rules.
       Test: at least one example where the "right" map differs.
 - **GATE 4:** owner checks clinical and terminology correctness.
@@ -39,3 +61,12 @@ Mark tasks [x] only when the test passes.
 ## Phase 5: polish
 - [ ] Accessibility, plain-language review, README.
 - **GATE 5:** owner approves publishing.
+
+## Phase 6: daily check (after publishing)
+- [ ] GitHub Actions job, once a day: open a random sample of views, patients and approaches on the
+      published site, and send a random sample of terminology requests. Log the random seed so a
+      failure can be repeated, and keep the number of calls small.
+      Test: a planted failure opens one issue with the seed, request and screenshot; a repeat adds to
+      that issue instead of opening another; one retry stops a brief outage from opening an issue.
+- [ ] "Report a problem" link that opens a GitHub issue with the view and approach filled in.
+      Test: the link holds no patient or personal details.

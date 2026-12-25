@@ -2,12 +2,16 @@ import {
   APPROACHES, DEFAULT_APPROACH, DEFAULT_PATIENT, DEFAULT_VIEW, OPERATION_LABELS, VIEWS,
 } from './content.js';
 import { describePatient, fullName, loadPatients } from './patients.js';
+import { readPreference, savePreference } from './preferences.js';
 import { openTerminology } from './terminology.js';
 import { ROWS } from './views.js';
 
 const nav = document.getElementById('nav');
 const main = document.getElementById('view');
-const teaching = document.getElementById('teaching');
+const teaching = document.querySelector('#teaching details');
+const teachingTitle = document.getElementById('teaching-title');
+const teachingBody = document.getElementById('teaching-body');
+const themeButton = document.getElementById('theme');
 
 // The approach last used in each view. The menu links to it, so moving between views keeps it.
 const lastUsed = {};
@@ -116,7 +120,8 @@ function renderView(viewId, approachId, patientId) {
   const view = VIEWS[viewId];
   const jump = el('button', { type: 'button', className: 'jump' }, 'Go to the explanation');
   jump.addEventListener('click', () => {
-    teaching.focus({ preventScroll: true });
+    teaching.open = true;
+    teaching.querySelector('summary').focus({ preventScroll: true });
     teaching.scrollIntoView();
   });
   main.replaceChildren(
@@ -167,8 +172,8 @@ async function fillContent(viewId, approachId, patientId) {
 function renderTeaching(viewId, approachId) {
   const view = VIEWS[viewId];
   const section = (heading, ...body) => [el('h3', {}, heading), ...body];
-  teaching.replaceChildren(
-    el('h2', { id: 'teaching-title' }, `How this works: ${APPROACHES[approachId].label}`),
+  teachingTitle.textContent = `How this works: ${APPROACHES[approachId].label}`;
+  teachingBody.replaceChildren(
     el('p', { className: 'status' }, 'Not connected to a server yet. All three approaches get the same made-up answers for now.'),
     ...section('What was called just now', el('p', { id: 'called' }, 'Waiting for an answer.')),
     ...section('What this approach will call', el('p', {}, view.calls[approachId])),
@@ -187,6 +192,26 @@ function renderTeaching(viewId, approachId) {
     ),
   );
 }
+
+// The explanation starts closed, so the views can be used without it. The choice is remembered.
+teaching.open = readPreference('teaching') === 'open';
+teaching.addEventListener('toggle', () => savePreference('teaching', teaching.open ? 'open' : 'closed'));
+
+function showTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+}
+
+showTheme(document.documentElement.dataset.theme);
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  showTheme(theme);
+  savePreference('theme', theme);
+});
+// Follow the device until a choice is made here.
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ({ matches }) => {
+  if (!readPreference('theme')) showTheme(matches ? 'dark' : 'light');
+});
 
 let shown = null;
 

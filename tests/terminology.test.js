@@ -73,7 +73,7 @@ test('in the browser, every view and approach only reads the site’s own two da
       await page.getByRole('heading', { level: 1, name: VIEWS[viewId].title }).waitFor();
       await page.getByRole('heading', { level: 2, name: APPROACHES[approachId].label }).waitFor();
       await page.locator('#view[aria-busy="false"] tbody tr').first().waitFor();
-      assert.match(await page.locator('#called').innerText(), /^Asked the mock terminology to /);
+      assert.match(await page.locator('#called').textContent(), /^Asked the mock terminology to /);
     }
   }
   assert.deepEqual([...requested].sort(), [`${base}data/mock-terminology.json`, `${base}data/patients.json`]);
@@ -172,13 +172,13 @@ test('the patient chosen is kept between views, in the address and on Back', asy
 
   await page.goto(`${base}#/record/live/DEMO-PT01`);
   await reaches('No problems recorded');
-  assert.equal(await page.locator('#called').innerText(), 'Nothing. There were no codes to ask about.');
+  assert.equal(await page.locator('#called').textContent(), 'Nothing. There were no codes to ask about.');
 });
 
 test('a clear message shows when the terminology or the patients do not load', async (t) => {
   const page = await open(t, '#/record', (p) => p.route('**/mock-terminology.json', (r) => r.abort()));
   assert.match(await page.getByRole('alert').innerText(), /terminology did not answer/);
-  assert.match(await page.locator('#called').innerText(), /did not answer/);
+  assert.match(await page.locator('#called').textContent(), /did not answer/);
   await page.unroute('**/mock-terminology.json');
   await page.getByRole('link', { name: 'Medications', exact: true }).click();
   await page.locator('#content', { hasText: 'Apixaban' }).waitFor();
