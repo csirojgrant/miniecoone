@@ -1,0 +1,1080 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions",
+  "version": "0.1.1",
+  "name": "SubstanceGrouperExclusions",
+  "title": "Substance grouper exclusions (clinically irrelevant ancestor substances)",
+  "status": "draft",
+  "experimental": true,
+  "expansion": {
+    "identifier": "urn:uuid:f49aedcf-2784-442e-800a-a8cbf728612f",
+    "timestamp": "2026-12-26T05:42:57+10:00",
+    "total": 210,
+    "parameter": [
+      {
+        "name": "used-codesystem",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      },
+      {
+        "name": "version",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      },
+      {
+        "name": "displayLanguage",
+        "valueCode": "*"
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "311439002",
+        "display": "Agrochemical"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "259105007",
+        "display": "Agrochemical biocide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "421144001",
+        "display": "Aliphatic amine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "419001004",
+        "display": "Alkaloid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "438394008",
+        "display": "Alkanolamine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "399854009",
+        "display": "Allergen specific antibody"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "404273000",
+        "display": "Allergen specific IgE"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "411093007",
+        "display": "Allergen specific immunoglobulin"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "372622007",
+        "display": "Alpha adrenergic receptor agonist"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767108006",
+        "display": "Aluminium and/or aluminium compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "41433005",
+        "display": "Aluminium compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1381482002",
+        "display": "Amphetamine metabolite"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "31414002",
+        "display": "Amide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "299987008",
+        "display": "Amide and/or amide derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "43201005",
+        "display": "Amine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "301457005",
+        "display": "Amine and/or amine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "52518006",
+        "display": "Amino acid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "55816008",
+        "display": "Amino alcohol"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "428699004",
+        "display": "Aminopyrimidine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "68498002",
+        "display": "Antibody"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "116641006",
+        "display": "Antibody by target"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "422209006",
+        "display": "Aralkylamine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "34862004",
+        "display": "Aromatic hydrocarbon"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "417422007",
+        "display": "Azetidine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "300903003",
+        "display": "Azole"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "373236000",
+        "display": "Azole antifungal"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "427936007",
+        "display": "Benzhydryl derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "420898009",
+        "display": "Benzimidazole"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767716009",
+        "display": "Benzoic acid and/or benzoic acid derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "424563009",
+        "display": "Benzopyran"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1363127000",
+        "display": "Biguanide hypoglycaemic agent"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "255640000",
+        "display": "Biocide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "115668003",
+        "display": "Biological substance"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "261226001",
+        "display": "Blood component"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "256906008",
+        "display": "Blood material"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "91720002",
+        "display": "Body substance"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "304105001",
+        "display": "Butyric acid and/or butyric acid derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767180001",
+        "display": "Carbon and/or carbon compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "18989009",
+        "display": "Carbon compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "259094000",
+        "display": "Carbonate"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "42907009",
+        "display": "Carboxylic acid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767530001",
+        "display": "Carboxylic acid and/or carboxylic acid derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "771357006",
+        "display": "Cellular transport inhibitor"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "441900009",
+        "display": "Chemical"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "312415009",
+        "display": "Chemical categorised by structure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "406769001",
+        "display": "Dihydropyridine derivative calcium channel blocker"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "414000001",
+        "display": "Dipeptide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "410942007",
+        "display": "Drug or medicament"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "387851005",
+        "display": "Drug specific IgE"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "33008008",
+        "display": "Dust"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "771387000",
+        "display": "Effector"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "418534004",
+        "display": "Eicosanoid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "419968005",
+        "display": "Electrolyte cation"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "399830004",
+        "display": "Entire immunoglobulin"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "90668006",
+        "display": "Enzyme"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "407312007",
+        "display": "Enzyme inhibitor"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767617007",
+        "display": "Ethanolamine and/or ethanolamine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "373248002",
+        "display": "Ethanolamine derivative antihistamine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "278423000",
+        "display": "Fumes"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "300064005",
+        "display": "Glycol and/or glycol derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "406764006",
+        "display": "Guanine nucleoside analogue"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "116280007",
+        "display": "Heterocyclic compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "87568004",
+        "display": "Hormone"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "103022008",
+        "display": "Hormone antagonist"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "769166001",
+        "display": "Hydrazine and/or hydrazine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "80382003",
+        "display": "Hydrocarbon"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "427117001",
+        "display": "Hydrolase inhibitor"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "35098001",
+        "display": "Imidazole"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "112133008",
+        "display": "Immunoglobulin"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "48583005",
+        "display": "Immunoglobulin E"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "70095009",
+        "display": "Immunoglobulin isotype"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "399771004",
+        "display": "Immunoglobulin structure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "106181007",
+        "display": "Immunologic substance"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "259357003",
+        "display": "Inborn errors of metabolism marker"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "419847008",
+        "display": "Indirect acting anticoagulant"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "312435005",
+        "display": "Industrial and household substance"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "79007002",
+        "display": "Industrial product"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "58295004",
+        "display": "Inorganic chemical"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "77611000",
+        "display": "Inorganic dust"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "259541002",
+        "display": "Intermediary product of metabolism"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "438701005",
+        "display": "Isoquinoline"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "33638001",
+        "display": "Isotope"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "65436002",
+        "display": "Light metal"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "70106000",
+        "display": "Lipid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "421363009",
+        "display": "Magnesium aspartate"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "31539008",
+        "display": "Magnesium compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "88617009",
+        "display": "Magnesium isotope"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "419831006",
+        "display": "Magnesium orotate"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "66389008",
+        "display": "Magnesium oxide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "31731008",
+        "display": "Magnesium phosphate"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "12689001",
+        "display": "Magnesium radioisotope"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "387202002",
+        "display": "Magnesium sulfate"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "260769002",
+        "display": "Material"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767279008",
+        "display": "Metabolite"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "425620007",
+        "display": "Metal"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767098004",
+        "display": "Metal and/or metal compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "278946006",
+        "display": "Metal dust"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "72551001",
+        "display": "Metal fumes"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "289939000",
+        "display": "Metallic material"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "130055001",
+        "display": "Methyltransferase"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "289915005",
+        "display": "Minerals and ores"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "771388005",
+        "display": "Molecular messenger"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "766762007",
+        "display": "Morphinan"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "373699000",
+        "display": "Morphinan opioid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "766763002",
+        "display": "Morphinane alkaloid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "260786008",
+        "display": "Natural material"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "373285005",
+        "display": "Naturally occurring alkaloid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "300066007",
+        "display": "Nitrile"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767307008",
+        "display": "Nitrogen and/or nitrogen compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "11257001",
+        "display": "Nitrogen compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "714629005",
+        "display": "Nucleoside analogue"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "765174005",
+        "display": "Organic acid and/or organic acid derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "259456008",
+        "display": "Organic acid metabolism disorder marker"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "41175001",
+        "display": "Organic compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767844004",
+        "display": "Organic cyclic compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "289958009",
+        "display": "Organic natural material"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "299979007",
+        "display": "Organic nitrogen compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "89309003",
+        "display": "Organic sulfur compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "68101005",
+        "display": "Oxidoreductase"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "39933002",
+        "display": "Pancreatic hormone"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "52642002",
+        "display": "Peptide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "412127001",
+        "display": "Peptide hydrolase inhibitor"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "59545008",
+        "display": "Pesticide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "78772008",
+        "display": "Phenanthrene"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "373704008",
+        "display": "Phenanthrene derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "429890005",
+        "display": "Phenethylamine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "48070003",
+        "display": "Phenylpiperidine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "78447009",
+        "display": "Phospholipid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "426432005",
+        "display": "Phosphotransferase inhibitor"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "301054007",
+        "display": "Phytochemical"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "771456001",
+        "display": "Piperazine and/or piperazine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "111038004",
+        "display": "Piperazine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "123682001",
+        "display": "Piperidine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "372521009",
+        "display": "Piperidine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "45695000",
+        "display": "Plant alkaloid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "58505008",
+        "display": "Plant isoquinoline alkaloid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "256248008",
+        "display": "Plant material"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "62873003",
+        "display": "Plant product"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "395835001",
+        "display": "Plasma protein"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767362004",
+        "display": "Platinum and/or platinum compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "417174002",
+        "display": "Polycyclic compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "70354003",
+        "display": "Polypeptide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "37276002",
+        "display": "Polypeptide hormone"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767364003",
+        "display": "Potassium and/or potassium compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "126090008",
+        "display": "Pregnane"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "441338003",
+        "display": "Propanolamine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767714007",
+        "display": "Propionic acid and/or propionic acid derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "259273007",
+        "display": "Propylamine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "418517007",
+        "display": "Prostaglandin group E"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "418226006",
+        "display": "Prostanoid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "88878007",
+        "display": "Protein"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "735252001",
+        "display": "Protein and/or protein derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "768844001",
+        "display": "Purine and/or purine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "770949007",
+        "display": "Pyrazole and/or pyrazole derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "363521001",
+        "display": "Pyrazole derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "300067003",
+        "display": "Pyridine and/or pyridine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "301451006",
+        "display": "Pyrimidine and/or pyrimidine derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "115667008",
+        "display": "Pyrrole"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "771380003",
+        "display": "Receptor agonist"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "771382006",
+        "display": "Receptor antagonist"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "14120002",
+        "display": "Rodenticide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "407135000",
+        "display": "Salicylate specific IgE"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "372660003",
+        "display": "Saluretic agent"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "102719009",
+        "display": "Saturated fatty acid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "290016003",
+        "display": "Silicon and/or silicon compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "91410008",
+        "display": "Silicon compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "138875005",
+        "display": "SNOMED CT Concept"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "78910004",
+        "display": "Solid substance"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "112113009",
+        "display": "Steroid hormone"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "105590001",
+        "display": "Substance"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "115669006",
+        "display": "Substance categorised by physical state"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "312413002",
+        "display": "Substance categorised by structure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "312412007",
+        "display": "Substance categorised functionally"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "766739005",
+        "display": "Substance categorized by disposition"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "771351007",
+        "display": "Substance with adrenergic receptor antagonist mechanism of action"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "53041004",
+        "display": "Substance with alcohol structure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1157051009",
+        "display": "Substance with benzene structure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1149501006",
+        "display": "Substance with ether structure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "764142009",
+        "display": "Substance with sigma-1 receptor agonist mechanism of action"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1197605003",
+        "display": "Substance with triazole structure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "415664003",
+        "display": "Substituted amide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "438901003",
+        "display": "Sugar acid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "387406002",
+        "display": "Sulfonamide"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "363549008",
+        "display": "Sulfone"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767407009",
+        "display": "Sulfur and/or sulfur compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "111064005",
+        "display": "Sulfur compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "281618008",
+        "display": "Suspended air particulates"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "428162000",
+        "display": "Thiazole"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "45542006",
+        "display": "Thiosulfate salt"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "44121006",
+        "display": "Transferase"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767261009",
+        "display": "Tricyclic compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "259582002",
+        "display": "Unesterified fatty acid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "21625008",
+        "display": "Unsaturated fatty acid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "412053006",
+        "display": "Urea and/or urea derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "427634008",
+        "display": "Tetrazole"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "772778005",
+        "display": "Acetamide and/or acetamide derivative"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "766776008",
+        "display": "Substance with phenol structure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "17047000",
+        "display": "Aniline"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767523007",
+        "display": "Halogen and/or halogen compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767403008",
+        "display": "Sodium and/or sodium compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "767205003",
+        "display": "Chlorine and/or chlorine compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1003736004",
+        "display": "Mammalian milk based food"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1003941001",
+        "display": "Thermoplastic polymer"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "102707001",
+        "display": "Aliphatic carboxylic acid, C10-C26"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "102708006",
+        "display": "Aliphatic carboxylic acid, C14-C26"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "10466005",
+        "display": "Phosphide compound"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "45120003",
+        "display": "Ester"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "102703002",
+        "display": "Esterified fatty acid"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "430502001",
+        "display": "Carboxylic ester"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "771577000",
+        "display": "Lactam"
+      }
+    ]
+  }
+}

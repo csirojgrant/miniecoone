@@ -22,12 +22,12 @@ Mark tasks [x] only when the test passes.
   approved. A clinician should still check their conditions, medicines and doses before publishing.
 
 ## Phase 2: medication library
-- [ ] Save the resources the demonstrator depends on, starting with Substance grouper exclusions, using a
+- [x] Save the resources the demonstrator depends on, starting with Substance grouper exclusions, using a
       script that can be run again (`/reference/save-and-restore.md`). Read-only calls.
       Test: each saved item has its address, version, release, date and count, and is valid FHIR; a second run
       reports what changed.
 - [ ] Licence notices for SNOMED CT-AU, AMT and LOINC, with the release, on the site and in the repository.
-      Do this before any real code is shown.
+      Do this before any real code is shown. `data/saved/NOTICE.md` covers the saved files only.
       Test: the notices show in every view, with wording taken from each licence.
 - [ ] Table design for the flattened AMT, based on `/reference/amt-tables.md`. Use small worked examples
       only (olanzapine, and buprenorphine + naloxone).

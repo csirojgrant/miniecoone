@@ -1,0 +1,28 @@
+# Notices for the saved terminology content
+
+This folder holds small extracts for a teaching demonstration. They are not for clinical use, and the
+repository's own licence does not cover them. Each file's `copyright` field, where it has one, also applies.
+
+## SNOMED CT-AU, including the Australian Medicines Terminology
+Wording from clause 8.3.1 of the
+[Australian National Terminology Licence Agreement](https://www.healthterminologies.gov.au/library/DH_2400_2016_AustralianNationalTerminologyLicenceAgreement_v20160809.pdf):
+
+> This material includes materials licensed from the Australian Digital Health Agency on condition that all users
+> comply, with respect to those licensed materials, with the terms and conditions on which the Australian Digital
+> Health Agency makes those licensed material available.
+
+Wording from the copyright statement of the Agency's own value sets:
+
+> This resource includes SNOMED Clinical Terms™ (SNOMED CT®) which is used by permission of the International
+> Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT®, was originally
+> created by The College of American Pathologists. “SNOMED” and “SNOMED CT” are registered trademarks of the IHTSDO.
+
+## LOINC
+Wording from the copyright statement of the Agency's Australian Pronouns value set:
+
+> This material contains content from LOINC (http://loinc.org). LOINC is copyright 1995-2024, Regenstrief Institute,
+> Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under
+> the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+
+## Releases
+`index.json` gives the release each file was checked against, and the date it was saved.

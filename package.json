@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node tests/serve.js",
+    "save-terminology": "node scripts/save-terminology.js",
     "test": "node --test tests/*.test.js"
   },
   "devDependencies": {

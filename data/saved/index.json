@@ -1,0 +1,145 @@
+{
+  "items": [
+    {
+      "name": "substance-grouper-exclusions",
+      "type": "ValueSet",
+      "url": "https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions",
+      "address": "https://r4.ontoserver.csiro.au/fhir/ValueSet/aehrc-substance-grouper-exclusions",
+      "version": "0.1.1",
+      "date": "2026-11-26",
+      "release": "20261231",
+      "codeSystems": [
+        "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      ],
+      "count": 210,
+      "saved": "2026-12-26",
+      "definition": "substance-grouper-exclusions.json",
+      "expansion": "substance-grouper-exclusions.expansion.json"
+    },
+    {
+      "name": "biological-sex",
+      "type": "ValueSet",
+      "url": "https://healthterminologies.gov.au/fhir/ValueSet/biological-sex-1",
+      "address": "https://r4.ontoserver.csiro.au/fhir/ValueSet/9ff82545-2a2f-4fd8-8845-30edf07bf2bd",
+      "version": "1.1.0",
+      "date": "2024-11-30",
+      "release": "20261231",
+      "codeSystems": [
+        "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231",
+        "http://terminology.hl7.org/CodeSystem/data-absent-reason|5.0.0-ballot"
+      ],
+      "count": 8,
+      "saved": "2026-12-26",
+      "definition": "biological-sex.json",
+      "expansion": "biological-sex.expansion.json"
+    },
+    {
+      "name": "gender-identity-response",
+      "type": "ValueSet",
+      "url": "https://healthterminologies.gov.au/fhir/ValueSet/gender-identity-response-1",
+      "address": "https://r4.ontoserver.csiro.au/fhir/ValueSet/91e8d86c-dde2-4d23-a7f6-313ec31f32d3",
+      "version": "1.1.0",
+      "date": "2024-02-29",
+      "release": "20261231",
+      "codeSystems": [
+        "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231",
+        "http://terminology.hl7.org/CodeSystem/data-absent-reason|5.0.0-ballot"
+      ],
+      "count": 6,
+      "saved": "2026-12-26",
+      "definition": "gender-identity-response.json",
+      "expansion": "gender-identity-response.expansion.json"
+    },
+    {
+      "name": "australian-pronouns",
+      "type": "ValueSet",
+      "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1",
+      "address": "https://r4.ontoserver.csiro.au/fhir/ValueSet/australian-pronouns-1",
+      "version": "1.0.0",
+      "date": "2024-02-29",
+      "release": null,
+      "codeSystems": [
+        "http://loinc.org|2.83",
+        "http://terminology.hl7.org/CodeSystem/data-absent-reason|5.0.0-ballot"
+      ],
+      "count": 7,
+      "saved": "2026-12-26",
+      "definition": "australian-pronouns.json",
+      "expansion": "australian-pronouns.expansion.json"
+    },
+    {
+      "name": "australian-indigenous-status",
+      "type": "ValueSet",
+      "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1",
+      "address": "https://r4.ontoserver.csiro.au/fhir/ValueSet/australian-indigenous-status-1",
+      "version": "1.0.2",
+      "date": "2020-05-31",
+      "release": null,
+      "codeSystems": [
+        "https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1|1.0.5"
+      ],
+      "count": 5,
+      "saved": "2026-12-26",
+      "definition": "australian-indigenous-status.json",
+      "expansion": "australian-indigenous-status.expansion.json"
+    },
+    {
+      "name": "australian-indigenous-status-codes",
+      "type": "CodeSystem",
+      "url": "https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1",
+      "address": "https://r4.ontoserver.csiro.au/fhir/CodeSystem/d02039a6-e2ff-440b-80a3-ceeb071a0bd3",
+      "version": "1.0.5",
+      "date": "2025-08-31",
+      "release": null,
+      "codeSystems": [],
+      "count": 5,
+      "saved": "2026-12-26",
+      "definition": "australian-indigenous-status-codes.json"
+    },
+    {
+      "name": "clinical-condition",
+      "type": "ValueSet",
+      "url": "https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1",
+      "address": "https://r4.ontoserver.csiro.au/fhir/ValueSet/clinical-condition-1",
+      "version": "1.0.2",
+      "date": "2020-05-31",
+      "release": "20261231",
+      "codeSystems": [
+        "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      ],
+      "count": 133967,
+      "saved": "2026-12-26",
+      "definition": "clinical-condition.json"
+    },
+    {
+      "name": "australian-medication",
+      "type": "ValueSet",
+      "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1",
+      "address": "https://r4.ontoserver.csiro.au/fhir/ValueSet/australian-medication-1",
+      "version": "1.0.2",
+      "date": "2020-05-31",
+      "release": "20261231",
+      "codeSystems": [
+        "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      ],
+      "count": 173028,
+      "saved": "2026-12-26",
+      "definition": "australian-medication.json"
+    },
+    {
+      "name": "reason-for-encounter",
+      "type": "ValueSet",
+      "url": "https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1",
+      "address": "https://r4.ontoserver.csiro.au/fhir/ValueSet/reason-for-encounter-1",
+      "version": "1.0.0",
+      "date": "2021-03-31",
+      "release": "20261231",
+      "codeSystems": [
+        "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      ],
+      "count": 199048,
+      "saved": "2026-12-26",
+      "definition": "reason-for-encounter.json"
+    }
+  ]
+}

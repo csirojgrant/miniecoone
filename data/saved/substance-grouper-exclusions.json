@@ -1,0 +1,866 @@
+{
+  "resourceType": "ValueSet",
+  "id": "aehrc-substance-grouper-exclusions",
+  "meta": {
+    "versionId": "7",
+    "lastUpdated": "2026-11-26T20:46:45.028+10:00"
+  },
+  "url": "https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions",
+  "version": "0.1.1",
+  "name": "SubstanceGrouperExclusions",
+  "title": "Substance grouper exclusions (clinically irrelevant ancestor substances)",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-11-26",
+  "publisher": "CSIRO AEHRC",
+  "description": "SNOMED CT substance concepts to remove from ancestor-grouper expansions such as >(<MP>.<<127489000 |Has active ingredient|). Membership is exact (no descendants). Used via ValueSet.compose.exclude.valueSet.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "311439002",
+            "display": "Agrochemical"
+          },
+          {
+            "code": "259105007",
+            "display": "Agrochemical biocide"
+          },
+          {
+            "code": "421144001",
+            "display": "Aliphatic amine"
+          },
+          {
+            "code": "419001004",
+            "display": "Alkaloid"
+          },
+          {
+            "code": "438394008",
+            "display": "Alkanolamine"
+          },
+          {
+            "code": "399854009",
+            "display": "Allergen specific antibody"
+          },
+          {
+            "code": "404273000",
+            "display": "Allergen specific IgE"
+          },
+          {
+            "code": "411093007",
+            "display": "Allergen specific immunoglobulin"
+          },
+          {
+            "code": "372622007",
+            "display": "Alpha adrenergic receptor agonist"
+          },
+          {
+            "code": "767108006",
+            "display": "Aluminium and/or aluminium compound"
+          },
+          {
+            "code": "41433005",
+            "display": "Aluminium compound"
+          },
+          {
+            "code": "1381482002",
+            "display": "Amphetamine metabolite"
+          },
+          {
+            "code": "31414002",
+            "display": "Amide"
+          },
+          {
+            "code": "299987008",
+            "display": "Amide and/or amide derivative"
+          },
+          {
+            "code": "43201005",
+            "display": "Amine"
+          },
+          {
+            "code": "301457005",
+            "display": "Amine and/or amine derivative"
+          },
+          {
+            "code": "52518006",
+            "display": "Amino acid"
+          },
+          {
+            "code": "55816008",
+            "display": "Amino alcohol"
+          },
+          {
+            "code": "428699004",
+            "display": "Aminopyrimidine"
+          },
+          {
+            "code": "68498002",
+            "display": "Antibody"
+          },
+          {
+            "code": "116641006",
+            "display": "Antibody by target"
+          },
+          {
+            "code": "422209006",
+            "display": "Aralkylamine"
+          },
+          {
+            "code": "34862004",
+            "display": "Aromatic hydrocarbon"
+          },
+          {
+            "code": "417422007",
+            "display": "Azetidine derivative"
+          },
+          {
+            "code": "300903003",
+            "display": "Azole"
+          },
+          {
+            "code": "373236000",
+            "display": "Azole antifungal"
+          },
+          {
+            "code": "427936007",
+            "display": "Benzhydryl derivative"
+          },
+          {
+            "code": "420898009",
+            "display": "Benzimidazole"
+          },
+          {
+            "code": "767716009",
+            "display": "Benzoic acid and/or benzoic acid derivative"
+          },
+          {
+            "code": "424563009",
+            "display": "Benzopyran"
+          },
+          {
+            "code": "1363127000",
+            "display": "Biguanide hypoglycaemic agent"
+          },
+          {
+            "code": "255640000",
+            "display": "Biocide"
+          },
+          {
+            "code": "115668003",
+            "display": "Biological substance"
+          },
+          {
+            "code": "261226001",
+            "display": "Blood component"
+          },
+          {
+            "code": "256906008",
+            "display": "Blood material"
+          },
+          {
+            "code": "91720002",
+            "display": "Body substance"
+          },
+          {
+            "code": "304105001",
+            "display": "Butyric acid and/or butyric acid derivative"
+          },
+          {
+            "code": "767180001",
+            "display": "Carbon and/or carbon compound"
+          },
+          {
+            "code": "18989009",
+            "display": "Carbon compound"
+          },
+          {
+            "code": "259094000",
+            "display": "Carbonate"
+          },
+          {
+            "code": "42907009",
+            "display": "Carboxylic acid"
+          },
+          {
+            "code": "767530001",
+            "display": "Carboxylic acid and/or carboxylic acid derivative"
+          },
+          {
+            "code": "771357006",
+            "display": "Cellular transport inhibitor"
+          },
+          {
+            "code": "441900009",
+            "display": "Chemical"
+          },
+          {
+            "code": "312415009",
+            "display": "Chemical categorised by structure"
+          },
+          {
+            "code": "406769001",
+            "display": "Dihydropyridine derivative calcium channel blocker"
+          },
+          {
+            "code": "414000001",
+            "display": "Dipeptide"
+          },
+          {
+            "code": "410942007",
+            "display": "Drug or medicament"
+          },
+          {
+            "code": "387851005",
+            "display": "Drug specific IgE"
+          },
+          {
+            "code": "33008008",
+            "display": "Dust"
+          },
+          {
+            "code": "771387000",
+            "display": "Effector"
+          },
+          {
+            "code": "418534004",
+            "display": "Eicosanoid"
+          },
+          {
+            "code": "419968005",
+            "display": "Electrolyte cation"
+          },
+          {
+            "code": "399830004",
+            "display": "Entire immunoglobulin"
+          },
+          {
+            "code": "90668006",
+            "display": "Enzyme"
+          },
+          {
+            "code": "407312007",
+            "display": "Enzyme inhibitor"
+          },
+          {
+            "code": "767617007",
+            "display": "Ethanolamine and/or ethanolamine derivative"
+          },
+          {
+            "code": "373248002",
+            "display": "Ethanolamine derivative antihistamine"
+          },
+          {
+            "code": "278423000",
+            "display": "Fumes"
+          },
+          {
+            "code": "300064005",
+            "display": "Glycol and/or glycol derivative"
+          },
+          {
+            "code": "406764006",
+            "display": "Guanine nucleoside analogue"
+          },
+          {
+            "code": "116280007",
+            "display": "Heterocyclic compound"
+          },
+          {
+            "code": "87568004",
+            "display": "Hormone"
+          },
+          {
+            "code": "103022008",
+            "display": "Hormone antagonist"
+          },
+          {
+            "code": "769166001",
+            "display": "Hydrazine and/or hydrazine derivative"
+          },
+          {
+            "code": "80382003",
+            "display": "Hydrocarbon"
+          },
+          {
+            "code": "427117001",
+            "display": "Hydrolase inhibitor"
+          },
+          {
+            "code": "35098001",
+            "display": "Imidazole"
+          },
+          {
+            "code": "112133008",
+            "display": "Immunoglobulin"
+          },
+          {
+            "code": "48583005",
+            "display": "Immunoglobulin E"
+          },
+          {
+            "code": "70095009",
+            "display": "Immunoglobulin isotype"
+          },
+          {
+            "code": "399771004",
+            "display": "Immunoglobulin structure"
+          },
+          {
+            "code": "106181007",
+            "display": "Immunologic substance"
+          },
+          {
+            "code": "259357003",
+            "display": "Inborn errors of metabolism marker"
+          },
+          {
+            "code": "419847008",
+            "display": "Indirect acting anticoagulant"
+          },
+          {
+            "code": "312435005",
+            "display": "Industrial and household substance"
+          },
+          {
+            "code": "79007002",
+            "display": "Industrial product"
+          },
+          {
+            "code": "58295004",
+            "display": "Inorganic chemical"
+          },
+          {
+            "code": "77611000",
+            "display": "Inorganic dust"
+          },
+          {
+            "code": "259541002",
+            "display": "Intermediary product of metabolism"
+          },
+          {
+            "code": "438701005",
+            "display": "Isoquinoline"
+          },
+          {
+            "code": "33638001",
+            "display": "Isotope"
+          },
+          {
+            "code": "65436002",
+            "display": "Light metal"
+          },
+          {
+            "code": "70106000",
+            "display": "Lipid"
+          },
+          {
+            "code": "421363009",
+            "display": "Magnesium aspartate"
+          },
+          {
+            "code": "31539008",
+            "display": "Magnesium compound"
+          },
+          {
+            "code": "88617009",
+            "display": "Magnesium isotope"
+          },
+          {
+            "code": "419831006",
+            "display": "Magnesium orotate"
+          },
+          {
+            "code": "66389008",
+            "display": "Magnesium oxide"
+          },
+          {
+            "code": "31731008",
+            "display": "Magnesium phosphate"
+          },
+          {
+            "code": "12689001",
+            "display": "Magnesium radioisotope"
+          },
+          {
+            "code": "387202002",
+            "display": "Magnesium sulfate"
+          },
+          {
+            "code": "260769002",
+            "display": "Material"
+          },
+          {
+            "code": "767279008",
+            "display": "Metabolite"
+          },
+          {
+            "code": "425620007",
+            "display": "Metal"
+          },
+          {
+            "code": "767098004",
+            "display": "Metal and/or metal compound"
+          },
+          {
+            "code": "278946006",
+            "display": "Metal dust"
+          },
+          {
+            "code": "72551001",
+            "display": "Metal fumes"
+          },
+          {
+            "code": "289939000",
+            "display": "Metallic material"
+          },
+          {
+            "code": "130055001",
+            "display": "Methyltransferase"
+          },
+          {
+            "code": "289915005",
+            "display": "Minerals and ores"
+          },
+          {
+            "code": "771388005",
+            "display": "Molecular messenger"
+          },
+          {
+            "code": "766762007",
+            "display": "Morphinan"
+          },
+          {
+            "code": "373699000",
+            "display": "Morphinan opioid"
+          },
+          {
+            "code": "766763002",
+            "display": "Morphinane alkaloid"
+          },
+          {
+            "code": "260786008",
+            "display": "Natural material"
+          },
+          {
+            "code": "373285005",
+            "display": "Naturally occurring alkaloid"
+          },
+          {
+            "code": "300066007",
+            "display": "Nitrile"
+          },
+          {
+            "code": "767307008",
+            "display": "Nitrogen and/or nitrogen compound"
+          },
+          {
+            "code": "11257001",
+            "display": "Nitrogen compound"
+          },
+          {
+            "code": "714629005",
+            "display": "Nucleoside analogue"
+          },
+          {
+            "code": "765174005",
+            "display": "Organic acid and/or organic acid derivative"
+          },
+          {
+            "code": "259456008",
+            "display": "Organic acid metabolism disorder marker"
+          },
+          {
+            "code": "41175001",
+            "display": "Organic compound"
+          },
+          {
+            "code": "767844004",
+            "display": "Organic cyclic compound"
+          },
+          {
+            "code": "289958009",
+            "display": "Organic natural material"
+          },
+          {
+            "code": "299979007",
+            "display": "Organic nitrogen compound"
+          },
+          {
+            "code": "89309003",
+            "display": "Organic sulfur compound"
+          },
+          {
+            "code": "68101005",
+            "display": "Oxidoreductase"
+          },
+          {
+            "code": "39933002",
+            "display": "Pancreatic hormone"
+          },
+          {
+            "code": "52642002",
+            "display": "Peptide"
+          },
+          {
+            "code": "412127001",
+            "display": "Peptide hydrolase inhibitor"
+          },
+          {
+            "code": "59545008",
+            "display": "Pesticide"
+          },
+          {
+            "code": "78772008",
+            "display": "Phenanthrene"
+          },
+          {
+            "code": "373704008",
+            "display": "Phenanthrene derivative"
+          },
+          {
+            "code": "429890005",
+            "display": "Phenethylamine derivative"
+          },
+          {
+            "code": "48070003",
+            "display": "Phenylpiperidine derivative"
+          },
+          {
+            "code": "78447009",
+            "display": "Phospholipid"
+          },
+          {
+            "code": "426432005",
+            "display": "Phosphotransferase inhibitor"
+          },
+          {
+            "code": "301054007",
+            "display": "Phytochemical"
+          },
+          {
+            "code": "771456001",
+            "display": "Piperazine and/or piperazine derivative"
+          },
+          {
+            "code": "111038004",
+            "display": "Piperazine derivative"
+          },
+          {
+            "code": "123682001",
+            "display": "Piperidine"
+          },
+          {
+            "code": "372521009",
+            "display": "Piperidine derivative"
+          },
+          {
+            "code": "45695000",
+            "display": "Plant alkaloid"
+          },
+          {
+            "code": "58505008",
+            "display": "Plant isoquinoline alkaloid"
+          },
+          {
+            "code": "256248008",
+            "display": "Plant material"
+          },
+          {
+            "code": "62873003",
+            "display": "Plant product"
+          },
+          {
+            "code": "395835001",
+            "display": "Plasma protein"
+          },
+          {
+            "code": "767362004",
+            "display": "Platinum and/or platinum compound"
+          },
+          {
+            "code": "417174002",
+            "display": "Polycyclic compound"
+          },
+          {
+            "code": "70354003",
+            "display": "Polypeptide"
+          },
+          {
+            "code": "37276002",
+            "display": "Polypeptide hormone"
+          },
+          {
+            "code": "767364003",
+            "display": "Potassium and/or potassium compound"
+          },
+          {
+            "code": "126090008",
+            "display": "Pregnane"
+          },
+          {
+            "code": "441338003",
+            "display": "Propanolamine"
+          },
+          {
+            "code": "767714007",
+            "display": "Propionic acid and/or propionic acid derivative"
+          },
+          {
+            "code": "259273007",
+            "display": "Propylamine"
+          },
+          {
+            "code": "418517007",
+            "display": "Prostaglandin group E"
+          },
+          {
+            "code": "418226006",
+            "display": "Prostanoid"
+          },
+          {
+            "code": "88878007",
+            "display": "Protein"
+          },
+          {
+            "code": "735252001",
+            "display": "Protein and/or protein derivative"
+          },
+          {
+            "code": "768844001",
+            "display": "Purine and/or purine derivative"
+          },
+          {
+            "code": "770949007",
+            "display": "Pyrazole and/or pyrazole derivative"
+          },
+          {
+            "code": "363521001",
+            "display": "Pyrazole derivative"
+          },
+          {
+            "code": "300067003",
+            "display": "Pyridine and/or pyridine derivative"
+          },
+          {
+            "code": "301451006",
+            "display": "Pyrimidine and/or pyrimidine derivative"
+          },
+          {
+            "code": "115667008",
+            "display": "Pyrrole"
+          },
+          {
+            "code": "771380003",
+            "display": "Receptor agonist"
+          },
+          {
+            "code": "771382006",
+            "display": "Receptor antagonist"
+          },
+          {
+            "code": "14120002",
+            "display": "Rodenticide"
+          },
+          {
+            "code": "407135000",
+            "display": "Salicylate specific IgE"
+          },
+          {
+            "code": "372660003",
+            "display": "Saluretic agent"
+          },
+          {
+            "code": "102719009",
+            "display": "Saturated fatty acid"
+          },
+          {
+            "code": "290016003",
+            "display": "Silicon and/or silicon compound"
+          },
+          {
+            "code": "91410008",
+            "display": "Silicon compound"
+          },
+          {
+            "code": "138875005",
+            "display": "SNOMED CT Concept"
+          },
+          {
+            "code": "78910004",
+            "display": "Solid substance"
+          },
+          {
+            "code": "112113009",
+            "display": "Steroid hormone"
+          },
+          {
+            "code": "105590001",
+            "display": "Substance"
+          },
+          {
+            "code": "115669006",
+            "display": "Substance categorised by physical state"
+          },
+          {
+            "code": "312413002",
+            "display": "Substance categorised by structure"
+          },
+          {
+            "code": "312412007",
+            "display": "Substance categorised functionally"
+          },
+          {
+            "code": "766739005",
+            "display": "Substance categorized by disposition"
+          },
+          {
+            "code": "771351007",
+            "display": "Substance with adrenergic receptor antagonist mechanism of action"
+          },
+          {
+            "code": "53041004",
+            "display": "Substance with alcohol structure"
+          },
+          {
+            "code": "1157051009",
+            "display": "Substance with benzene structure"
+          },
+          {
+            "code": "1149501006",
+            "display": "Substance with ether structure"
+          },
+          {
+            "code": "764142009",
+            "display": "Substance with sigma-1 receptor agonist mechanism of action"
+          },
+          {
+            "code": "1197605003",
+            "display": "Substance with triazole structure"
+          },
+          {
+            "code": "415664003",
+            "display": "Substituted amide"
+          },
+          {
+            "code": "438901003",
+            "display": "Sugar acid"
+          },
+          {
+            "code": "387406002",
+            "display": "Sulfonamide"
+          },
+          {
+            "code": "363549008",
+            "display": "Sulfone"
+          },
+          {
+            "code": "767407009",
+            "display": "Sulfur and/or sulfur compound"
+          },
+          {
+            "code": "111064005",
+            "display": "Sulfur compound"
+          },
+          {
+            "code": "281618008",
+            "display": "Suspended air particulates"
+          },
+          {
+            "code": "428162000",
+            "display": "Thiazole"
+          },
+          {
+            "code": "45542006",
+            "display": "Thiosulfate salt"
+          },
+          {
+            "code": "44121006",
+            "display": "Transferase"
+          },
+          {
+            "code": "767261009",
+            "display": "Tricyclic compound"
+          },
+          {
+            "code": "259582002",
+            "display": "Unesterified fatty acid"
+          },
+          {
+            "code": "21625008",
+            "display": "Unsaturated fatty acid"
+          },
+          {
+            "code": "412053006",
+            "display": "Urea and/or urea derivative"
+          },
+          {
+            "code": "427634008",
+            "display": "Tetrazole"
+          },
+          {
+            "code": "772778005",
+            "display": "Acetamide and/or acetamide derivative"
+          },
+          {
+            "code": "766776008",
+            "display": "Substance with phenol structure"
+          },
+          {
+            "code": "17047000",
+            "display": "Aniline"
+          },
+          {
+            "code": "767523007",
+            "display": "Halogen and/or halogen compound"
+          },
+          {
+            "code": "767403008",
+            "display": "Sodium and/or sodium compound"
+          },
+          {
+            "code": "767205003",
+            "display": "Chlorine and/or chlorine compound"
+          },
+          {
+            "code": "1003736004",
+            "display": "Mammalian milk based food"
+          },
+          {
+            "code": "1003941001",
+            "display": "Thermoplastic polymer"
+          },
+          {
+            "code": "102707001",
+            "display": "Aliphatic carboxylic acid, C10-C26"
+          },
+          {
+            "code": "102708006",
+            "display": "Aliphatic carboxylic acid, C14-C26"
+          },
+          {
+            "code": "10466005",
+            "display": "Phosphide compound"
+          },
+          {
+            "code": "45120003",
+            "display": "Ester"
+          },
+          {
+            "code": "102703002",
+            "display": "Esterified fatty acid"
+          },
+          {
+            "code": "430502001",
+            "display": "Carboxylic ester"
+          },
+          {
+            "code": "771577000",
+            "display": "Lactam"
+          }
+        ]
+      }
+    ]
+  }
+}

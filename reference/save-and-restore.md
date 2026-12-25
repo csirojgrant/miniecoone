@@ -26,6 +26,17 @@ With each saved item, record its address, version, the SNOMED CT-AU release, the
 concepts. Report changes between copies for a person to review. Never test for a fixed count on a list that is
 still changing.
 
+## How to save
+`npm run save-terminology` saves what is listed in `scripts/saved-items.json` to `data/saved/`, and prints what
+changed since the last save. Add `-- --check` to see the changes without saving. It only reads from the server.
+
+- `index.json` holds the address, version, release, date and count for each item. `saved` is the date the
+  content last changed, not the date it was last checked.
+- `<name>.json` is the resource as the server holds it. `<name>.expansion.json` is its members, kept only for
+  lists marked `members: true`. Never mark a large list that way.
+- An item that is missing, empty or refused is reported as failed, and its saved copy is kept.
+- The site does not read these files yet. The cached provider will.
+
 ## Licence limits
 Read on 2026-12-25. This is a plain reading, not legal advice.
 

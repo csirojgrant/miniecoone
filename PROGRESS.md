@@ -8,6 +8,27 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-26
+- Done: `npm run save-terminology` saves the resources the demonstrator depends on to `data/saved/`, and reports
+  what changed since the last save. It only reads from the server. How it works is in
+  `/reference/save-and-restore.md`.
+  - Nine items saved, all against SNOMED CT-AU 20261231 where they use it. Substance grouper exclusions (210
+    concepts, version 0.1.1), the four small patient-detail lists and the Indigenous status codes are saved with
+    their members. Problems, medicines and visit reasons are saved as definitions and counts only.
+  - A second run against the real server reported no changes. A server that is wiped, empty or busy is
+    reported, and the saved copy is kept.
+  - `data/saved/NOTICE.md` carries licence wording for these files. The site still shows no real codes.
+- Tests: `npm test`, 39 of 39 pass (7 new, 32 existing). The new ones use the official FHIR R4 schema and need no
+  server. The R4 server's own `$validate` also found no issues in the 14 saved resources.
+- For the licence notices task:
+  - Clause 8.3.2 also asks for the version and date of the SNOMED CT International release inside
+    SNOMED CT-AU 20261231. That has not been looked up yet.
+  - The Australian Pronouns statement includes a line limiting use to "personal, non-commercial use or use within
+    your organisation", beside its Creative Commons licence. Read it before the pronouns are shown.
+  - loinc.org refused this session (HTTP 403), so the LOINC wording comes from that statement.
+- Next: Phase 2, licence notices on the site. Then the AMT table design, which ends at Gate 2.
+- Waiting on owner: nothing blocks the next session. No gate is open.
+
 ## 2026-12-25 (session 5)
 - Done: recorded the owner's answers to both questions in session 4.
   - The exclusion set is Substance grouper exclusions. It is still growing, so it is refreshed, not fixed.

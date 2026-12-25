@@ -1,0 +1,56 @@
+{
+  "resourceType": "ValueSet",
+  "id": "reason-for-encounter-1",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2021-05-17T13:57:53.968+10:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset",
+      "https://healthterminologies.gov.au/fhir/StructureDefinition/composed-value-set-4"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><h2>Reason For Encounter</h2><tt>https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1</tt><p>The Reason For Encounter value set includes values that can be used to represent the reason an encounter takes place.</p></div>"
+  },
+  "url": "https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:1.2.36.1.2001.1004.201.10210"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "ReasonForEncounter",
+  "title": "Reason For Encounter",
+  "status": "active",
+  "experimental": false,
+  "date": "2021-03-31",
+  "publisher": "Australian Digital Health Agency",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "email",
+          "value": "help@digitalhealth.gov.au"
+        }
+      ]
+    }
+  ],
+  "description": "The Reason For Encounter value set includes values that can be used to represent the reason an encounter takes place.",
+  "copyright": "Copyright © 2021 Australian Digital Health Agency - All rights reserved. Except for the material identified below, this content is licensed under a Creative Commons Attribution 4.0 International License. See https://creativecommons.org/licenses/by/4.0/. \n\nThis resource includes SNOMED Clinical Terms™ (SNOMED CT®) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. “SNOMED” and “SNOMED CT” are registered trademarks of the IHTSDO. \n\nThe rights to use and implement or implementation of SNOMED CT content are limited to the extent it is necessary to allow for the end use of this material.  No further rights are granted in respect of the International Release and no further use of any SNOMED CT content by any other party is permitted. \n\nAll copies of this resource must include this copyright statement and all information contained in this statement.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "filter": [
+          {
+            "property": "constraint",
+            "op": "=",
+            "value": "^ 32570581000036105|Problem/Diagnosis reference set| OR ^ 32570141000036105|Procedure foundation reference set| OR ^ 1244621000168103|Australian emergency department reference set|"
+          }
+        ]
+      }
+    ]
+  }
+}
