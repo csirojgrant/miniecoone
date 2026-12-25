@@ -8,6 +8,16 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-25 (session 3)
+- Done: added the owner's choice on patient data to the plan. It stays in the visitor's browser by default,
+  with a FHIR server (MELD) as a setting. New Phase 3a in ROADMAP.md, with rules and untested points in
+  `/reference/patient-data-storage.md`. Planning only: no code changed and no tests run.
+- Next: unchanged. Phase 2, table design for the flattened AMT.
+- Waiting on owner: no gate is open. Added to the list in session 2:
+  - A MELD address for the save trial, when Phase 3a reaches it. Do not put it in this repository.
+  - Two suggestions to decide: a "focus on one step" setting, and a check against the AU Patient Summary
+    on a public Sparked server. Recommendation: yes to both, after the browser version works.
+
 ## 2026-12-25 (session 2)
 - Done: the two conditions the owner set at Gate 1.
   - A dark mode button. It follows the device's setting until someone chooses, then remembers the choice.

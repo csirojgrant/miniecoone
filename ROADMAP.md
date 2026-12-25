@@ -53,6 +53,23 @@ Mark tasks [x] only when the test passes.
       Test: at least one example where the "right" map differs.
 - **GATE 4:** owner checks clinical and terminology correctness.
 
+## Phase 3a: patient data as FHIR (does not depend on Gates 2 to 4)
+Start after the patient details are coded. See `/reference/patient-data-storage.md`.
+- [ ] Turn the ten patients into FHIR R4 resources, modelled on the AU Patient Summary.
+      Test: every detail in the local file is in the resources or listed as left out, and they are valid FHIR R4.
+- [ ] One storage interface with a browser provider: save, read back and reset.
+      Test: a saved change survives a reload, reset restores the ten patients, and nothing leaves the browser.
+- [ ] Trial a save to a FHIR server from a browser page, with synthetic data. Needs an address from the
+      owner that is not committed.
+      Test: a create and a read back work, or the reason they do not is written down.
+- [ ] FHIR server provider, with the address as a setting. Needs the trial above.
+      Test: recorded responses replay correctly; a wrong address or failed save shows a clear message; no
+      address is in the repository.
+- [ ] A short form that makes a FHIR resource, then shows it being saved and read back.
+      Test: it works in both modes, and shows the id, version and time.
+- [ ] Owner to decide: a "show everything or focus on one step" setting, and a button that checks a
+      resource against the AU Patient Summary on a public server.
+
 ## Phase 4: maintenance
 - [ ] Monthly refresh job with a change report.
       Test: a fixture with an inactivated code is flagged with candidate replacements.

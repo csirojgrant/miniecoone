@@ -23,6 +23,8 @@ Implementers, clinical informaticians and analysts. Explain plainly and show the
   Side by side on desktop, top and bottom on mobile. It is collapsible and starts closed, so the views
   can be used without it.
 - Light and dark mode.
+- Patient data as FHIR resources, kept in the visitor's browser by default, with a FHIR server such as
+  MELD as a setting (`/reference/patient-data-storage.md`). Never commit a server address for patient data.
 - A contrast between a field filled from a pure Reference Set and one filled from a ValueSet that needs
   local items added, with the strict and the lighter ways to add them (`/reference/value-lists.md`).
 - Links to the Ontoserver exercise workbook for people who want to learn more. It is inspiration, not a
