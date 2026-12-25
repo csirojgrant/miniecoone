@@ -23,13 +23,19 @@ Alternative: `https://tx.ontoserver.csiro.au/fhir`.
 - In the daily check, a 429 or a timeout means "try later", not a content fault.
 
 ## Not checked
-The published site's real address, Safari, Firefox, a full table build, and whether CSIRO agrees to a public
-site relying on a development server.
+The published site's real address, Safari, Firefox and a full table build.
+
+## Use by the public site
+CSIRO is happy for the public site to use this development server, but may wipe it at any time (owner,
+2026-12-25). See `save-and-restore.md`.
 
 ## Concepts to exclude
-Very likely `https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions`: 210 concepts, draft version
-0.1.1, on r4 only. The owner has not confirmed it.
+Substance grouper exclusions, confirmed by the owner on 2026-12-25. Its canonical address is
+`https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions`, and it can be read at
+`https://r4.ontoserver.csiro.au/fhir/ValueSet/aehrc-substance-grouper-exclusions`. It is on r4 only.
 
+- It is work in progress: 210 concepts in draft version 0.1.1, and it may grow to about 500 by the end of March
+  2027. Refresh it, and record its version and date. Never rely on a fixed count.
 - It removes broad substance groups from the ancestors of a medicine's active ingredient. For olanzapine that
   leaves 4 of 13.
 - Use it only there, by sending a ValueSet with the query in `compose.include` and this set in

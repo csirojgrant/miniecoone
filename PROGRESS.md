@@ -8,6 +8,18 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-25 (session 5)
+- Done: recorded the owner's answers to both questions in session 4.
+  - The exclusion set is Substance grouper exclusions. It is still growing, so it is refreshed, not fixed.
+  - The public site may use the R4 development server, which may be wiped at any time. Saving and restoring
+    is now a requirement, with its own tasks and `/reference/save-and-restore.md`.
+- Licence check: public pages and saved copies may hold small extracts, not a substantial portion, and need
+  notices. Full AMT tables therefore stay out of this repository, which settles that Gate 2 question.
+- Planning only: no code changed and no tests run.
+- Next: Phase 2, save the resources the demonstrator depends on, because the server could be wiped. Then the
+  licence notices, then the AMT table design.
+- Waiting on owner: nothing. No gate is open.
+
 ## 2026-12-25 (session 4)
 - Done: recorded the terminology server check in `/reference/terminology-server.md`. The R4 server works from a
   Chromium page without sign-in, and holds the AMT, LOINC and the patient value sets. Scheduled sessions

@@ -22,6 +22,13 @@ Mark tasks [x] only when the test passes.
   approved. A clinician should still check their conditions, medicines and doses before publishing.
 
 ## Phase 2: medication library
+- [ ] Save the resources the demonstrator depends on, starting with Substance grouper exclusions, using a
+      script that can be run again (`/reference/save-and-restore.md`). Read-only calls.
+      Test: each saved item has its address, version, release, date and count, and is valid FHIR; a second run
+      reports what changed.
+- [ ] Licence notices for SNOMED CT-AU, AMT and LOINC, with the release, on the site and in the repository.
+      Do this before any real code is shown.
+      Test: the notices show in every view, with wording taken from each licence.
 - [ ] Table design for the flattened AMT, based on `/reference/amt-tables.md`. Use small worked examples
       only (olanzapine, and buprenorphine + naloxone).
       Test: fixtures load with no orphaned rows.
@@ -32,12 +39,13 @@ Mark tasks [x] only when the test passes.
 - [ ] Code the problems, medicines and visit reasons from the AU Patient Summary value sets.
       Test: every code is active and in its value set for a recorded release.
 - [x] Find the owner's set of concepts to exclude when moving through the AMT, held on the R4 server.
-      Likely match in `/reference/terminology-server.md`; the owner still has to confirm it before it is used.
+      Substance grouper exclusions, confirmed by the owner on 2026-12-25 (`/reference/terminology-server.md`).
 - [ ] Live provider, with the server address as a setting (`/reference/terminology-server.md`).
       Test: recorded responses replay correctly; errors and timeouts show a clear message; HTTP 429 is
       retried after a wait.
-- [ ] Cached provider.
-      Test: gives the same answers as the live provider for the same terminology version.
+- [ ] Cached provider, holding only the codes the demonstrator shows.
+      Test: gives the same answers as the live provider for the same terminology version, and every view works
+      with the server unreachable or empty.
 - [ ] Toggle and teaching text in the medications view, with a link to the Ontoserver workbook.
 - **GATE 3:** owner reviews one complete view before the pattern is copied.
 
@@ -72,7 +80,10 @@ Start after the patient details are coded. See `/reference/patient-data-storage.
       resource against the AU Patient Summary on a public server.
 
 ## Phase 4: maintenance
-- [ ] Monthly refresh job with a change report.
+- [ ] Restore: load the saved resources onto a test FHIR server, not the CSIRO one.
+      Test: starting from an empty server, the demonstrator's own lists expand to the saved answers. This needs
+      a server that already holds SNOMED CT-AU.
+- [ ] Monthly refresh job with a change report, including the exclusion set.
       Test: a fixture with an inactivated code is flagged with candidate replacements.
 - [ ] Extend the toggle to patient record and appointments.
 
