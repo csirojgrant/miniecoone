@@ -8,6 +8,24 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-27
+- Done: licence notices for SNOMED CT-AU, AMT and LOINC, with their releases, at the foot of every view and in a
+  new `NOTICE.md`. The site still shows no real codes.
+  - SNOMED CT-AU 20261231 contains the December 2026 International Edition, 20261201. This settles the clause
+    8.3.2 question from 2026-12-26. Sources are in `NOTICE.md`.
+  - The new tests compare the notices with the releases in `data/saved/index.json`, so a refresh that brings a new
+    release fails until the notices are updated. The International Edition must be looked up by hand.
+- Tests: `npm test`, 42 of 42 pass (3 new, 39 existing). Chromium only.
+- Left, so the task is not ticked: the LOINC wording comes from the Agency's Australian Pronouns statement, with
+  the years 1995-2024. loinc.org refused this session again (HTTP 403), so it is not checked against the licence.
+- Next: Phase 2, table design for the flattened AMT, which ends at Gate 2. It uses no LOINC.
+- Waiting on owner: no gate is open, and nothing blocks the next session. Needed before pronouns are shown:
+  - Open https://loinc.org/license/ and send the copyright notice it asks for, to finish this task.
+  - May the public site show the Australian Pronouns list? Its statement gives a Creative Commons licence, but also
+    limits some material to "personal, non-commercial use or use within your organisation", without saying which.
+    Options: (A) ask the Agency; (B) show it with its statement; (C) keep the site's own words, uncoded.
+    Recommendation: A, and C until there is an answer. The list itself is already in `data/saved/`.
+
 ## 2026-12-26
 - Done: `npm run save-terminology` saves the resources the demonstrator depends on to `data/saved/`, and reports
   what changed since the last save. It only reads from the server. How it works is in

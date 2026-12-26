@@ -135,8 +135,13 @@ dl { margin: 0; }
 dt { font-weight: 700; }
 dd { margin: 0 0 0.75rem; max-width: 65ch; }
 
+footer { padding: 1rem; border-top: 1px solid var(--line); font-size: 0.875rem; overflow-wrap: break-word; }
+footer h2 { font-size: 1.125rem; }
+footer a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); }
+blockquote { margin: 0 0 1rem; padding-left: 0.75rem; max-width: 65ch; border-left: 3px solid var(--line); }
+
 @media (min-width: 60rem) {
-  .notice, .site-header, main, aside { padding-left: 2rem; padding-right: 2rem; }
+  .notice, .site-header, main, aside, footer { padding-left: 2rem; padding-right: 2rem; }
   nav ul { display: flex; margin-left: -0.75rem; }
   .layout { grid-template-columns: minmax(0, 1fr) 17rem; min-height: calc(100vh - 9rem); }
   .layout:has(details[open]) { grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr); }

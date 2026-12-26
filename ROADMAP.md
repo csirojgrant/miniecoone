@@ -27,8 +27,10 @@ Mark tasks [x] only when the test passes.
       Test: each saved item has its address, version, release, date and count, and is valid FHIR; a second run
       reports what changed.
 - [ ] Licence notices for SNOMED CT-AU, AMT and LOINC, with the release, on the site and in the repository.
-      Do this before any real code is shown. `data/saved/NOTICE.md` covers the saved files only.
+      Do this before any real code is shown.
       Test: the notices show in every view, with wording taken from each licence.
+      Built, and SNOMED CT-AU and AMT are done. Left: check the LOINC wording against its own licence, which
+      refuses scheduled sessions. Do not show LOINC codes until then. The next task does not depend on it.
 - [ ] Table design for the flattened AMT, based on `/reference/amt-tables.md`. Use small worked examples
       only (olanzapine, and buprenorphine + naloxone).
       Test: fixtures load with no orphaned rows.
