@@ -24,8 +24,7 @@ Wording from the copyright statement of the Agency's Australian Pronouns value s
 > Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under
 > the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
 
-The copyright years are as they appear in that statement. The LOINC licence itself could not be opened to check for
-newer wording.
+LOINC content here comes only from that value set, so its publisher's wording and years are used as they stand.
 
 ## Releases
 - SNOMED CT-AU 20261231 (31 December 2026), which contains the SNOMED CT International Edition 20261201

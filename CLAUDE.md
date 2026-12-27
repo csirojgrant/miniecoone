@@ -42,6 +42,9 @@ Implementers, clinical informaticians and analysts. Explain plainly and show the
   CSIRO may wipe this server at any time, so the site must work from saved copies, and what it depends on
   must be restorable (`/reference/save-and-restore.md`). Never write to it without the owner's go-ahead.
   No sign-in may be needed, because the site cannot hold secrets.
+- National lists: use the published reference sets and value sets served openly at
+  https://tx.ontoserver.csiro.au/fhir, including the LOINC codes in them (owner, 2026-12-27). Do not use LOINC.org
+  directly yet, or any source that needs a client ID and secret (`/reference/terminology-server.md`).
 - Reuse the owner's work on flattening AMT into relational-style tables (`/reference/amt-tables.md`).
 - This repository is public. Do not commit full AMT tables, or names of people, organisations or internal
   projects from the owner's source material.

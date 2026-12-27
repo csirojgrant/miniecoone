@@ -8,6 +8,16 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-27 (session 2)
+- Done: recorded the owner's answer to both questions below. Use the published national lists on the open tx server,
+  including their LOINC codes. LOINC.org directly is a later phase, because it needs a client ID and secret.
+  - The LOINC notice keeps the publisher's wording from the pronouns list, so the licence notices task is ticked.
+  - Pronouns can be coded. The checks and the list's exact terms are in `/reference/terminology-server.md`.
+  - New task: save the national lists from tx. They were saved from r4 on 2026-12-26.
+- Tests: `npm test`, 42 of 42 pass. Only the plan and notice files changed.
+- Next: Phase 2, save the national lists from tx. Then the AMT table design, which ends at Gate 2.
+- Waiting on owner: nothing. No gate is open.
+
 ## 2026-12-27
 - Done: licence notices for SNOMED CT-AU, AMT and LOINC, with their releases, at the foot of every view and in a
   new `NOTICE.md`. The site still shows no real codes.

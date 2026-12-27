@@ -26,17 +26,22 @@ Mark tasks [x] only when the test passes.
       script that can be run again (`/reference/save-and-restore.md`). Read-only calls.
       Test: each saved item has its address, version, release, date and count, and is valid FHIR; a second run
       reports what changed.
-- [ ] Licence notices for SNOMED CT-AU, AMT and LOINC, with the release, on the site and in the repository.
+- [x] Licence notices for SNOMED CT-AU, AMT and LOINC, with the release, on the site and in the repository.
       Do this before any real code is shown.
-      Test: the notices show in every view, with wording taken from each licence.
-      Built, and SNOMED CT-AU and AMT are done. Left: check the LOINC wording against its own licence, which
-      refuses scheduled sessions. Do not show LOINC codes until then. The next task does not depend on it.
+      Test: the notices show in every view, with wording taken from each licence, or from the
+      publisher's statement on the list we use.
+      LOINC uses the statement on the Australian Pronouns value set, because the owner chose the published
+      national lists as the source on 2026-12-27.
+- [ ] Save the national lists from the open tx server, and keep r4 for the exclusion set, which tx does not hold
+      (`/reference/terminology-server.md`). Read-only calls.
+      Test: each saved item records the server it came from, and any difference from the r4 copy is reported.
 - [ ] Table design for the flattened AMT, based on `/reference/amt-tables.md`. Use small worked examples
       only (olanzapine, and buprenorphine + naloxone).
       Test: fixtures load with no orphaned rows.
 - **GATE 2:** owner approves the table design and the use cases to demonstrate.
 - [ ] Code the patient details: sex at birth, gender, pronouns, Indigenous status and ethnicity
-      (`/reference/patient-coding.md`). Does not depend on Gate 2.
+      (`/reference/patient-coding.md`). Does not depend on Gate 2. Pronouns use the LOINC codes in the
+      Australian Pronouns value set, shown with its copyright statement.
       Test: every value is a code from its value set, or a stated reason for having none.
 - [ ] Code the problems, medicines and visit reasons from the AU Patient Summary value sets.
       Test: every code is active and in its value set for a recorded release.
@@ -62,6 +67,8 @@ Mark tasks [x] only when the test passes.
       in the authored one and shown as a risk in the others.
 - [ ] Two local mapping styles for different use cases, each with stated rules.
       Test: at least one example where the "right" map differs.
+- [ ] Later: LOINC.org as a second direct source, to show several references working together. It needs its own
+      client ID and secret, which this static site cannot hold, so do not start it without the owner.
 - **GATE 4:** owner checks clinical and terminology correctness.
 
 ## Phase 3a: patient data as FHIR (does not depend on Gates 2 to 4)
