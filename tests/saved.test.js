@@ -1,16 +1,17 @@
 // Roadmap test for the saved resources: each has its address, version, release, date and count, and is valid
-// FHIR R4, and a second run reports what changed. Nothing here calls a server.
+// FHIR R4, a second run reports what changed, and national lists come from the open tx server with any difference
+// from another server's copy reported. Nothing here calls a server.
 import assert from 'node:assert/strict';
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import Ajv from 'ajv';
-import { describe, saveTerminology } from '../scripts/save-terminology.js';
+import { compareWithServer, describe, saveTerminology } from '../scripts/save-terminology.js';
 
 const root = new URL('../', import.meta.url);
 const load = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
-const { items } = await load('scripts/saved-items.json');
+const { items, servers } = await load('scripts/saved-items.json');
 const index = await load('data/saved/index.json');
 const isFhir = new Ajv({ strict: false }).compile(await load('tests/fhir-r4-terminology.schema.json'));
 
@@ -34,6 +35,16 @@ test('every listed item is saved with its address, version, release, date and co
     const usesSnomed = entry.codeSystems.some((uri) => uri.startsWith('http://snomed.info/sct|'));
     if (usesSnomed) assert.match(entry.release, /^\d{8}$/, entry.name);
     else assert.equal(entry.release, null, entry.name);
+  }
+});
+
+test('national lists come from tx, the exclusion set from r4, and each item records its server', () => {
+  assert.equal(servers.tx, 'https://tx.ontoserver.csiro.au/fhir');
+  for (const [i, entry] of index.items.entries()) {
+    const national = entry.url.startsWith('https://healthterminologies.gov.au/');
+    assert.equal(items[i].server, national ? 'tx' : 'r4', entry.name);
+    assert.equal(entry.server, servers[items[i].server], entry.name);
+    assert.ok(entry.address.startsWith(`${entry.server}/`), entry.name);
   }
 });
 
@@ -68,14 +79,14 @@ test('the FHIR check refuses a wrong field, a wrong type and a missing status', 
 });
 
 // A made-up server with one list, so changes can be planted.
-const SERVER = 'https://example.org/fhir';
+const SERVERS = { main: 'https://example.org/fhir', other: 'https://other.example.org/fhir' };
 const URL_ = 'https://example.org/ValueSet/fruit';
 const SYSTEM = 'http://snomed.info/sct';
-const LISTED = [{ name: 'fruit', type: 'ValueSet', url: URL_, members: true }];
+const LISTED = [{ name: 'fruit', server: 'main', type: 'ValueSet', url: URL_, members: true }];
 
-function fakeServer({ concepts, version = '1', release = '20261130', saved = 'one' }) {
+function fakeServer({ concepts, version = '1', release = '20261130', saved = 'one', id = 'fruit', title }) {
   const definition = {
-    resourceType: 'ValueSet', id: 'fruit', meta: { versionId: saved }, url: URL_, version, status: 'draft', date: '2026-01-01',
+    resourceType: 'ValueSet', id, meta: { versionId: saved }, url: URL_, ...(title && { title }), version, status: 'draft', date: '2026-01-01',
     compose: { include: [{ system: SYSTEM, concept: concepts.map(({ code }) => ({ code })) }] },
   };
   const expansion = {
@@ -98,13 +109,16 @@ async function setUp(t) {
   const directory = await mkdtemp(join(tmpdir(), 'saved-'));
   t.after(() => rm(directory, { recursive: true }));
   const run = (fetchFn, options) => saveTerminology({
-    server: SERVER, items: LISTED, directory, today: '2026-12-26', fetchFn, pause: async () => {}, ...options,
+    servers: SERVERS, items: LISTED, directory, today: '2026-12-26', fetchFn, pause: async () => {}, ...options,
+  });
+  const compare = (fetchFn, against = 'other', listed = LISTED) => compareWithServer({
+    servers: SERVERS, items: listed, directory, today: '2027-01-26', fetchFn, pause: async () => {}, against,
   });
   const contents = async () => Object.fromEntries(await Promise.all(
     (await readdir(directory)).map(async (name) => [name, await readFile(join(directory, name), 'utf8')]),
   ));
   await run(fakeServer({ concepts: [APPLE, PEAR] }));
-  return { run, contents };
+  return { run, compare, contents };
 }
 
 test('a second run with no change says so and leaves the files alone', async (t) => {
@@ -130,7 +144,7 @@ test('a second run reports concepts added, removed, renamed and made inactive, a
   assert.equal(describe(checked), text);
   for (const line of [
     'version: 1 to 2',
-    'definition changed',
+    'definition changed: version, compose',
     `added: ${SYSTEM}|C Plum`,
     `removed: ${SYSTEM}|B Pear`,
     `renamed: ${SYSTEM}|A "Apple" to "Red apple"`,
@@ -140,6 +154,35 @@ test('a second run reports concepts added, removed, renamed and made inactive, a
 
   const [entry] = JSON.parse((await contents())['index.json']).items;
   assert.deepEqual([entry.version, entry.release, entry.saved], ['2', '20261231', '2027-01-26']);
+});
+
+test('a difference from another server\'s copy is reported, and nothing is saved', async (t) => {
+  const { compare, contents } = await setUp(t);
+  const before = await contents();
+  const asked = [];
+  const same = fakeServer({ concepts: [APPLE, PEAR], id: 'their-own-id', saved: 'two' });
+  const [unchanged] = await compare(async (url) => { asked.push(url); return same(url); });
+  assert.deepEqual(unchanged.changes, [`server: ${SERVERS.main} to ${SERVERS.other}`]);
+  assert.ok(asked.length && asked.every((url) => url.startsWith(`${SERVERS.other}/`)), asked.join());
+
+  const text = describe(await compare(fakeServer({ concepts: [APPLE, PLUM], title: 'Fruit' })));
+  for (const line of ['definition changed: compose, title', `added: ${SYSTEM}|C Plum`, `removed: ${SYSTEM}|B Pear`]) {
+    assert.ok(text.includes(line), `missing: ${line}\n${text}`);
+  }
+  assert.deepEqual(await contents(), before);
+
+  assert.deepEqual(await compare(same, 'main'), [], 'an item is not compared with its own server');
+  assert.match((await compare(same, 'unknown'))[0].error, /no address for the server "unknown"/);
+});
+
+test('moving an item to another server reports the move and saves it', async (t) => {
+  const { run, contents } = await setUp(t);
+  const moved = [{ ...LISTED[0], server: 'other' }];
+  const [{ changes }] = await run(fakeServer({ concepts: [APPLE, PEAR] }), { items: moved, today: '2027-01-26' });
+  assert.deepEqual(changes, [`server: ${SERVERS.main} to ${SERVERS.other}`]);
+  const [entry] = JSON.parse((await contents())['index.json']).items;
+  assert.deepEqual([entry.server, entry.address, entry.saved],
+    [SERVERS.other, `${SERVERS.other}/ValueSet/fruit`, '2027-01-26']);
 });
 
 test('a wiped, empty or failing server is reported, and the saved copy is kept', async (t) => {

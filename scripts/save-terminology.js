@@ -3,13 +3,15 @@
 //
 //   npm run save-terminology            save, and report changes
 //   npm run save-terminology -- --check report changes without saving
+//   npm run save-terminology -- --against r4
+//                                       report how the saved copies differ from another server, without saving
 //
-// What to save is listed in saved-items.json. Lists marked `members: false` are too large for this
+// What to save, and which server each item comes from, is listed in saved-items.json. Lists marked `members: false` are too large for this
 // repository, so only their definition and number of concepts are kept.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isDeepStrictEqual } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 
 const SNOMED = 'http://snomed.info/sct';
 const TIMEOUT_MS = 60_000;
@@ -75,9 +77,11 @@ function releaseOf(codeSystems) {
   return snomed?.match(/\/version\/(\d{8})$/)?.[1] ?? null;
 }
 
-// `meta` holds the server's own save time, which changes when the same content is loaded again.
-function withoutMeta({ meta, ...rest }) {
-  return rest;
+// Names the fields that differ. `meta` holds the server's own save time, which changes when the same content is
+// loaded again, and `id` is given by each server and is already reported as part of the address.
+function changedFields(before, after) {
+  return [...new Set([...Object.keys(before), ...Object.keys(after)])]
+    .filter((field) => !['meta', 'id'].includes(field) && !isDeepStrictEqual(before[field], after[field]));
 }
 
 function compareMembers(before, after) {
@@ -103,13 +107,16 @@ function compareMembers(before, after) {
 function compareItem(before, after) {
   if (!before) return ['saved for the first time'];
   const changes = [];
-  for (const [field, label] of [['address', 'address'], ['version', 'version'], ['date', 'date'], ['count', 'number of concepts']]) {
+  // Another server always means another address, so only the server is reported then.
+  const place = before.entry.server === after.entry.server ? 'address' : 'server';
+  for (const [field, label] of [[place, place], ['version', 'version'], ['date', 'date'], ['count', 'number of concepts']]) {
     if (before.entry[field] !== after.entry[field]) changes.push(`${label}: ${before.entry[field]} to ${after.entry[field]}`);
   }
   if (!isDeepStrictEqual(before.entry.codeSystems, after.entry.codeSystems)) {
     changes.push(`code system versions: ${before.entry.codeSystems.join(', ')} to ${after.entry.codeSystems.join(', ')}`);
   }
-  if (!isDeepStrictEqual(withoutMeta(before.definition), withoutMeta(after.definition))) changes.push('definition changed');
+  const fields = changedFields(before.definition, after.definition);
+  if (fields.length) changes.push(`definition changed: ${fields.join(', ')}`);
   if (after.expanded) {
     changes.push(...(before.expanded
       ? compareMembers(before.expanded.expansion.contains, after.expanded.expansion.contains)
@@ -138,9 +145,10 @@ async function readSavedItem(directory, entry) {
 const toText = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 // Returns one { name, changes } or { name, error } for each item. An item that fails keeps its saved copy,
-// and an item that has not changed is left alone, including its date.
+// and an item that has not changed is left alone, including its date. `servers` gives the address for each
+// server name used in `items`.
 export async function saveTerminology({
-  server, items, directory, today, check = false, fetchFn = fetch, pause = wait,
+  servers, items, directory, today, check = false, fetchFn = fetch, pause = wait,
 }) {
   const index = await readSaved(directory, 'index.json') ?? { items: [] };
   const entries = new Map(index.items.map((entry) => [entry.name, entry]));
@@ -149,12 +157,15 @@ export async function saveTerminology({
 
   for (const item of items) {
     try {
+      const server = servers[item.server];
+      if (!server) throw new Error(`no address for the server "${item.server}"`);
       const fetchItem = item.type === 'CodeSystem' ? fetchCodeSystem : fetchValueSet;
       const { address, definition, count, codeSystems, expanded } = await fetchItem(server, item, { fetchFn, pause });
       const entry = {
         name: item.name,
         type: item.type,
         url: item.url,
+        server,
         address,
         version: definition.version ?? null,
         date: definition.date ?? null,
@@ -193,6 +204,16 @@ export async function saveTerminology({
   return report;
 }
 
+// Reports how the saved copies differ from what another server holds. Saves nothing.
+// Items that already come from that server are left out.
+export async function compareWithServer({ against, items, ...options }) {
+  const others = items.filter((item) => item.server !== against);
+  const report = await saveTerminology({
+    ...options, items: others.map((item) => ({ ...item, server: against })), check: true,
+  });
+  return report.filter(({ name }) => others.some((item) => item.name === name));
+}
+
 export function describe(report) {
   return report.flatMap(({ name, count, changes, error }) => {
     if (error) return [`FAILED ${name}: ${error}. Any saved copy was kept.`];
@@ -202,14 +223,17 @@ export function describe(report) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { server, items } = JSON.parse(await readFile(new URL('saved-items.json', import.meta.url), 'utf8'));
-  const report = await saveTerminology({
-    server,
+  const { values } = parseArgs({ options: { check: { type: 'boolean' }, against: { type: 'string' } } });
+  const { servers, items } = JSON.parse(await readFile(new URL('saved-items.json', import.meta.url), 'utf8'));
+  const options = {
+    servers,
     items,
     directory: fileURLToPath(new URL('../data/saved/', import.meta.url)),
     today: new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Brisbane' }).format(new Date()),
-    check: process.argv.includes('--check'),
-  });
+  };
+  const report = values.against
+    ? await compareWithServer({ ...options, against: values.against })
+    : await saveTerminology({ ...options, check: values.check });
   console.log(describe(report));
   if (report.some((item) => item.error)) process.exitCode = 1;
 }

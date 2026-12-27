@@ -2,8 +2,8 @@
   "resourceType": "ValueSet",
   "id": "australian-indigenous-status-1",
   "meta": {
-    "versionId": "1",
-    "lastUpdated": "2021-05-17T13:57:34.737+10:00",
+    "versionId": "3",
+    "lastUpdated": "2026-01-12T15:49:13.595+10:00",
     "profile": [
       "http://hl7.org/fhir/StructureDefinition/shareablevalueset",
       "https://healthterminologies.gov.au/fhir/StructureDefinition/composed-value-set-4"
@@ -13,6 +13,12 @@
     "status": "generated",
     "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><h2>Australian Indigenous Status</h2><tt>https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1</tt><p>The Australian Indigenous Status value set includes values to support the representation of a person's Indigenous status. That is, whether a person identifies as being of Aboriginal or Torres Strait Islander origin. The values are those concepts defined in the Australian Indigenous Status code system (https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1).</p></div>"
   },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/tools/StructureDefinition/web-source",
+      "valueUrl": "https://api.healthterminologies.gov.au/integration/R4/fhir/ValueSet/australian-indigenous-status-1"
+    }
+  ],
   "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1",
   "identifier": [
     {

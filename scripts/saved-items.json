@@ -1,14 +1,17 @@
 {
-  "server": "https://r4.ontoserver.csiro.au/fhir",
+  "servers": {
+    "tx": "https://tx.ontoserver.csiro.au/fhir",
+    "r4": "https://r4.ontoserver.csiro.au/fhir"
+  },
   "items": [
-    { "name": "substance-grouper-exclusions", "type": "ValueSet", "url": "https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions", "members": true },
-    { "name": "biological-sex", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/biological-sex-1", "members": true },
-    { "name": "gender-identity-response", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/gender-identity-response-1", "members": true },
-    { "name": "australian-pronouns", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1", "members": true },
-    { "name": "australian-indigenous-status", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1", "members": true },
-    { "name": "australian-indigenous-status-codes", "type": "CodeSystem", "url": "https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1" },
-    { "name": "clinical-condition", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1", "members": false },
-    { "name": "australian-medication", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1", "members": false },
-    { "name": "reason-for-encounter", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1", "members": false }
+    { "name": "substance-grouper-exclusions", "server": "r4", "type": "ValueSet", "url": "https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions", "members": true },
+    { "name": "biological-sex", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/biological-sex-1", "members": true },
+    { "name": "gender-identity-response", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/gender-identity-response-1", "members": true },
+    { "name": "australian-pronouns", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1", "members": true },
+    { "name": "australian-indigenous-status", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1", "members": true },
+    { "name": "australian-indigenous-status-codes", "server": "tx", "type": "CodeSystem", "url": "https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1" },
+    { "name": "clinical-condition", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1", "members": false },
+    { "name": "australian-medication", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1", "members": false },
+    { "name": "reason-for-encounter", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1", "members": false }
   ]
 }

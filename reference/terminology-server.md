@@ -34,6 +34,12 @@ Checked that day with read-only calls:
   codes (2.83) and four reasons for no answer.
 - `https://api.healthterminologies.gov.au/fhir` refuses calls without credentials (HTTP 403), so do not use it.
 
+Saved from tx and compared with the r4 copies on 2026-12-28:
+- The codes, names, counts, list versions and SNOMED CT-AU and LOINC releases are the same.
+- tx uses version 4.3.0 of the HL7 reasons for no answer, and r4 uses 5.0.0-ballot. The four reasons are the same.
+- Two lists have an extra field on tx giving their web address. Some have a different id on each server, so
+  find a list by its canonical address, never by its id.
+
 The pronouns list carries this sentence, with no conditions after it: "You may download, display, print and reproduce
 any material for your personal, non-commercial use or use within your organisation subject to the following terms and
 conditions:". It does not say which material it covers. The rest is under CC BY 4.0, apart from the LOINC and HL7

@@ -14,8 +14,8 @@
   "experimental": false,
   "copyright": "Copyright © 2024 Australian Digital Health Agency - All rights reserved. Except for the material identified below, this content is licensed under a Creative Commons Attribution 4.0 International License. See https://creativecommons.org/licenses/by/4.0/. \n\nThis material contains content from LOINC (http://loinc.org). LOINC is copyright 1995-2024, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.\n\nThis material contains information which is protected by copyright. You may download, display, print and reproduce any material for your personal, non-commercial use or use within your organisation subject to the following terms and conditions: \n\nThis resource also includes all or a portion of material from the HL7 Terminology (THO). THO is copyright ©1989+ Health Level Seven International and is made available under the CC0 designation. For more licensing information see: https://terminology.hl7.org/license.",
   "expansion": {
-    "identifier": "urn:uuid:d93714be-fd58-439a-b16b-6c4da136773f",
-    "timestamp": "2026-12-26T05:42:59+10:00",
+    "identifier": "urn:uuid:497eecf0-4801-4a02-bbab-505c255de7d9",
+    "timestamp": "2026-12-28T05:41:10+10:00",
     "total": 7,
     "parameter": [
       {
@@ -28,11 +28,11 @@
       },
       {
         "name": "used-codesystem",
-        "valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason|5.0.0-ballot"
+        "valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason|4.3.0"
       },
       {
         "name": "version",
-        "valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason|5.0.0-ballot"
+        "valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason|4.3.0"
       },
       {
         "name": "displayLanguage",

@@ -14,8 +14,8 @@
   "experimental": false,
   "copyright": "Copyright © 2022 Australian Digital Health Agency - All rights reserved. Except for the material identified below, this content is licensed under a Creative Commons Attribution 4.0 International License. See https://creativecommons.org/licenses/by/4.0/.\n\n\"This resource includes SNOMED Clinical Terms™ (SNOMED CT®) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT®, was originally created by The College of American Pathologists. “SNOMED” and “SNOMED CT” are registered trademarks of the IHTSDO. \n\nThe rights to use and implement or implementation of SNOMED CT content are limited to the extent it is necessary to allow for the end use of this material.  No further rights are granted in respect of the International Release and no further use of any SNOMED CT content by any other party is permitted. \n\nThis resource includes material that is based on Australian Institute of Health and Welfare material. This resource includes material that is based on Australian Bureau of Statistics data. \n\nThis resource also includes all or a portion of material from the HL7 Terminology (THO). THO is copyright ©1989+ Health Level Seven International and is made available under the CC0 designation. For more licensing information see: https://terminology.hl7.org/license.",
   "expansion": {
-    "identifier": "urn:uuid:216dd501-c464-4b1e-af1f-9f8515bd2550",
-    "timestamp": "2026-12-26T05:42:59+10:00",
+    "identifier": "urn:uuid:4729e507-2845-43a7-8319-44de6a2b7276",
+    "timestamp": "2026-12-28T05:41:09+10:00",
     "total": 6,
     "parameter": [
       {
@@ -28,11 +28,11 @@
       },
       {
         "name": "used-codesystem",
-        "valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason|5.0.0-ballot"
+        "valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason|4.3.0"
       },
       {
         "name": "version",
-        "valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason|5.0.0-ballot"
+        "valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason|4.3.0"
       },
       {
         "name": "displayLanguage",

@@ -8,6 +8,20 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-28
+- Done: the national lists are now saved from the open tx server: seven value sets and the Indigenous status codes.
+  The exclusion set still comes from r4. `data/saved/index.json` records the server for each item.
+  - Nothing a user would see differs between tx and r4: same codes, names, counts and releases. The small
+    differences behind the scenes are in `/reference/terminology-server.md`.
+  - `npm run save-terminology -- --against r4` repeats that comparison at any time, without saving.
+  - The change report now names the fields that changed in a definition.
+- Tests: `npm test`, 45 of 45 pass (3 new, 42 existing). Chromium only. A second run against the real servers
+  reported no changes.
+- Limits: for problems, medicines and visit reasons, only the definition and the count were compared, because
+  the full lists are too large to keep here.
+- Next: Phase 2, table design for the flattened AMT, which ends at Gate 2.
+- Waiting on owner: nothing. No gate is open.
+
 ## 2026-12-27 (session 2)
 - Done: recorded the owner's answer to both questions below. Use the published national lists on the open tx server,
   including their LOINC codes. LOINC.org directly is a later phase, because it needs a client ID and secret.

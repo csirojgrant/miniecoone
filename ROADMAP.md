@@ -32,7 +32,7 @@ Mark tasks [x] only when the test passes.
       publisher's statement on the list we use.
       LOINC uses the statement on the Australian Pronouns value set, because the owner chose the published
       national lists as the source on 2026-12-27.
-- [ ] Save the national lists from the open tx server, and keep r4 for the exclusion set, which tx does not hold
+- [x] Save the national lists from the open tx server, and keep r4 for the exclusion set, which tx does not hold
       (`/reference/terminology-server.md`). Read-only calls.
       Test: each saved item records the server it came from, and any difference from the r4 copy is reported.
 - [ ] Table design for the flattened AMT, based on `/reference/amt-tables.md`. Use small worked examples

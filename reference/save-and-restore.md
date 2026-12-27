@@ -28,9 +28,15 @@ still changing.
 
 ## How to save
 `npm run save-terminology` saves what is listed in `scripts/saved-items.json` to `data/saved/`, and prints what
-changed since the last save. Add `-- --check` to see the changes without saving. It only reads from the server.
+changed since the last save. It only reads from the servers.
 
-- `index.json` holds the address, version, release, date and count for each item. `saved` is the date the
+- Each item in the list names its server: `tx` for the national lists, `r4` for the exclusion set. The addresses are
+  at the top of that file.
+- Add `-- --check` to see the changes without saving.
+- Add `-- --against r4` to see how the saved copies differ from r4, the fallback, without saving. Items that already
+  come from r4 are left out.
+
+- `index.json` holds the server, address, version, release, date and count for each item. `saved` is the date the
   content last changed, not the date it was last checked.
 - `<name>.json` is the resource as the server holds it. `<name>.expansion.json` is its members, kept only for
   lists marked `members: true`. Never mark a large list that way.
