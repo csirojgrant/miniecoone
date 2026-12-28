@@ -8,6 +8,12 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-29 (session 2)
+- Done: Gate 2 passed. The owner approved the table design and the four use cases (option A in the entry below).
+  Only the plan files changed, so no tests were run.
+- Next: Phase 2, code the patient details. The live and cached providers are no longer held up by a gate.
+- Waiting on owner: nothing. No gate is open.
+
 ## 2026-12-29
 - Done: the design for the flattened AMT tables, in `data/amt/tables.json`, with small worked examples in
   `data/amt/examples.json` (olanzapine tablets, and buprenorphine + naloxone; 73 rows). `js/amt-tables.js` checks

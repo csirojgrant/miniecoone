@@ -20,8 +20,8 @@ SNOMED CT-AU release content. The owner holds them. Scheduled sessions can read 
 There are also pack levels: MPP 929360081000036101, TPP 929360041000036105, CTPP 929360051000036108.
 Tell the levels apart by reference set membership, never by position in the hierarchy.
 
-## Proposed tables
-Waiting for the owner's approval at Gate 2. The exact columns, types and links are in `data/amt/tables.json`.
+## The tables
+Approved by the owner at Gate 2 on 2026-12-29. The exact columns, types and links are in `data/amt/tables.json`.
 
 | Table | Columns | Why |
 |---|---|---|
@@ -56,7 +56,9 @@ every row is the same in releases 20261130 and 20261231.
 `js/amt-tables.js` checks tables against the design and lists every problem, such as an orphaned row, a code with a
 wrong check digit, or a value without a unit. The owner's full tables for 20261130 (75,719 rows) also pass it.
 
-## Proposed use cases to demonstrate
+## Use cases to demonstrate
+Approved with the tables.
+
 1. **Find by medicine name**, then narrow to a product, then to a brand. Stop at the level that is known.
 2. **Start from a brand** and find its medicine name, without reading either from the product name.
 3. **Show strength and form from the data**, beside a name that words them differently (0.5 mg and 500 microgram).
