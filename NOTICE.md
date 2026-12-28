@@ -1,8 +1,8 @@
 # Notices
 
 The licence in `LICENSE` covers this project's own work. It does not cover the terminology content in this repository,
-which is held as small extracts in `data/saved/` for a teaching demonstration and is not for clinical use. Each file's
-`copyright` field there, where it has one, also applies. The same notices are shown in every view of the site.
+which is held as small extracts in `data/saved/` and `data/amt/` for a teaching demonstration and is not for clinical
+use. Each file's `copyright` field there, where it has one, also applies. The same notices are shown in every view of the site.
 
 ## SNOMED CT-AU, including the Australian Medicines Terminology
 Wording from clause 8.3.1 of the
@@ -37,3 +37,4 @@ LOINC content here comes only from that value set, so its publisher's wording an
 - LOINC 2.83.
 
 `data/saved/index.json` gives the release each file was checked against, and the date it was saved.
+`data/amt/examples.json` lists the releases its rows were checked against.

@@ -1,0 +1,93 @@
+{
+  "description": "Design of the flattened AMT tables. The reasons are in reference/amt-tables.md, and small worked examples are in examples.json. Every column must have a value unless it is marked optional. A table with usedBy needs each of its rows to be used by at least one of those tables.",
+  "types": {
+    "code": "A SNOMED CT concept identifier, kept as text",
+    "text": "Words to show, never to take apart",
+    "decimal": "A number kept as text, so that 0 and 2.5 stay exactly as released",
+    "sequence": "A whole number, starting at 1",
+    "release": "A SNOMED CT-AU release date, YYYYMMDD, kept as text",
+    "flag": "true or false"
+  },
+  "tables": {
+    "MP": {
+      "holds": "Medicine names, such as Olanzapine",
+      "key": ["mp_code"],
+      "columns": {
+        "mp_code": { "type": "code" },
+        "mp_name": { "type": "text" },
+        "current": { "type": "flag" },
+        "first_release": { "type": "release" },
+        "last_release": { "type": "release" }
+      }
+    },
+    "MPUU": {
+      "holds": "Medicines with a strength and form, but no brand",
+      "key": ["mpuu_code"],
+      "usedBy": ["MPUU_MP"],
+      "columns": {
+        "mpuu_code": { "type": "code" },
+        "mpuu_name": { "type": "text" },
+        "dose_form_code": { "type": "code", "references": "NAMES", "optional": true },
+        "current": { "type": "flag" },
+        "first_release": { "type": "release" },
+        "last_release": { "type": "release" }
+      }
+    },
+    "MPUU_MP": {
+      "holds": "Which medicine name each MPUU belongs to, one row per most specific MP",
+      "key": ["mpuu_code", "mp_code"],
+      "columns": {
+        "mpuu_code": { "type": "code", "references": "MPUU" },
+        "mp_code": { "type": "code", "references": "MP" }
+      }
+    },
+    "MPUU_INGREDIENT": {
+      "holds": "Strengths, one row per ingredient of an MPUU",
+      "key": ["mpuu_code", "ingredient_seq"],
+      "columns": {
+        "mpuu_code": { "type": "code", "references": "MPUU" },
+        "ingredient_seq": { "type": "sequence" },
+        "ingredient_code": { "type": "code", "references": "NAMES", "optional": true },
+        "quantity_value": { "type": "decimal", "optional": true },
+        "quantity_unit_code": { "type": "code", "references": "NAMES", "optional": true },
+        "concentration_value": { "type": "decimal", "optional": true },
+        "concentration_unit_code": { "type": "code", "references": "NAMES", "optional": true }
+      }
+    },
+    "TP": {
+      "holds": "Brand names",
+      "key": ["tp_code"],
+      "usedBy": ["TPUU"],
+      "columns": {
+        "tp_code": { "type": "code" },
+        "tp_name": { "type": "text" },
+        "current": { "type": "flag" },
+        "first_release": { "type": "release" },
+        "last_release": { "type": "release" }
+      }
+    },
+    "TPUU": {
+      "holds": "Branded medicines with a strength and form",
+      "key": ["tpuu_code"],
+      "columns": {
+        "tpuu_code": { "type": "code" },
+        "tpuu_name": { "type": "text" },
+        "mpuu_code": { "type": "code", "references": "MPUU" },
+        "tp_code": { "type": "code", "references": "TP" },
+        "dose_form_code": { "type": "code", "references": "NAMES", "optional": true },
+        "current": { "type": "flag" },
+        "first_release": { "type": "release" },
+        "last_release": { "type": "release" }
+      }
+    },
+    "NAMES": {
+      "holds": "Names of dose forms, ingredients and units",
+      "key": ["code"],
+      "usedBy": ["MPUU", "MPUU_INGREDIENT", "TPUU"],
+      "columns": {
+        "code": { "type": "code" },
+        "name": { "type": "text" }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "description": "Small worked examples of the flattened AMT tables designed in tables.json: olanzapine tablets of two brands, and one brand of buprenorphine + naloxone. A teaching extract, not a complete list of products and not for clinical use.",
+  "copyright": "SNOMED CT-AU content, including the AMT. See NOTICE.md in the repository root.",
+  "edition": "http://snomed.info/sct/32506021000036107",
+  "releases": ["20261130", "20261231"],
+  "tables": {
+    "MP": [
+      { "mp_code": "108441004", "mp_name": "Olanzapine", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mp_code": "425741009", "mp_name": "Buprenorphine + naloxone", "current": true, "first_release": "20261130", "last_release": "20261231" }
+    ],
+    "MPUU": [
+      { "mpuu_code": "1361000036106", "mpuu_name": "Olanzapine 20 mg tablet", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "1381000036101", "mpuu_name": "Olanzapine 15 mg tablet", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "22108011000036108", "mpuu_name": "Buprenorphine 2 mg + naloxone 500 microgram sublingual tablet", "dose_form_code": "385084005", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "22109011000036100", "mpuu_name": "Buprenorphine 8 mg + naloxone 2 mg sublingual tablet", "dose_form_code": "385084005", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "22718011000036100", "mpuu_name": "Olanzapine 2.5 mg tablet", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "22719011000036108", "mpuu_name": "Olanzapine 5 mg tablet", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "22720011000036109", "mpuu_name": "Olanzapine 7.5 mg tablet", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "22721011000036102", "mpuu_name": "Olanzapine 10 mg tablet", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "786071000168101", "mpuu_name": "Buprenorphine 4 mg + naloxone 1 mg sublingual film", "dose_form_code": "1230360001", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "786131000168103", "mpuu_name": "Buprenorphine 12 mg + naloxone 3 mg sublingual film", "dose_form_code": "1230360001", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "933220101000036108", "mpuu_name": "Buprenorphine 2 mg + naloxone 500 microgram sublingual film", "dose_form_code": "1230360001", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "mpuu_code": "933220121000036103", "mpuu_name": "Buprenorphine 8 mg + naloxone 2 mg sublingual film", "dose_form_code": "1230360001", "current": true, "first_release": "20261130", "last_release": "20261231" }
+    ],
+    "MPUU_MP": [
+      { "mpuu_code": "1361000036106", "mp_code": "108441004" },
+      { "mpuu_code": "1381000036101", "mp_code": "108441004" },
+      { "mpuu_code": "22108011000036108", "mp_code": "425741009" },
+      { "mpuu_code": "22109011000036100", "mp_code": "425741009" },
+      { "mpuu_code": "22718011000036100", "mp_code": "108441004" },
+      { "mpuu_code": "22719011000036108", "mp_code": "108441004" },
+      { "mpuu_code": "22720011000036109", "mp_code": "108441004" },
+      { "mpuu_code": "22721011000036102", "mp_code": "108441004" },
+      { "mpuu_code": "786071000168101", "mp_code": "425741009" },
+      { "mpuu_code": "786131000168103", "mp_code": "425741009" },
+      { "mpuu_code": "933220101000036108", "mp_code": "425741009" },
+      { "mpuu_code": "933220121000036103", "mp_code": "425741009" }
+    ],
+    "MPUU_INGREDIENT": [
+      { "mpuu_code": "786131000168103", "ingredient_seq": 1, "ingredient_code": "372890007", "quantity_value": "3", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "786131000168103", "ingredient_seq": 2, "ingredient_code": "387173000", "quantity_value": "12", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "786071000168101", "ingredient_seq": 1, "ingredient_code": "372890007", "quantity_value": "1", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "786071000168101", "ingredient_seq": 2, "ingredient_code": "387173000", "quantity_value": "4", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "22721011000036102", "ingredient_seq": 1, "ingredient_code": "386849001", "quantity_value": "10", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "1381000036101", "ingredient_seq": 1, "ingredient_code": "386849001", "quantity_value": "15", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "22718011000036100", "ingredient_seq": 1, "ingredient_code": "386849001", "quantity_value": "2.5", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "1361000036106", "ingredient_seq": 1, "ingredient_code": "386849001", "quantity_value": "20", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "22719011000036108", "ingredient_seq": 1, "ingredient_code": "386849001", "quantity_value": "5", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "22720011000036109", "ingredient_seq": 1, "ingredient_code": "386849001", "quantity_value": "7.5", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "933220101000036108", "ingredient_seq": 1, "ingredient_code": "372890007", "quantity_value": "0.5", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "933220101000036108", "ingredient_seq": 2, "ingredient_code": "387173000", "quantity_value": "2", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "22108011000036108", "ingredient_seq": 1, "ingredient_code": "372890007", "quantity_value": "0.5", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "22108011000036108", "ingredient_seq": 2, "ingredient_code": "387173000", "quantity_value": "2", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "933220121000036103", "ingredient_seq": 1, "ingredient_code": "372890007", "quantity_value": "2", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "933220121000036103", "ingredient_seq": 2, "ingredient_code": "387173000", "quantity_value": "8", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "22109011000036100", "ingredient_seq": 1, "ingredient_code": "372890007", "quantity_value": "2", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null },
+      { "mpuu_code": "22109011000036100", "ingredient_seq": 2, "ingredient_code": "387173000", "quantity_value": "8", "quantity_unit_code": "258684004", "concentration_value": null, "concentration_unit_code": null }
+    ],
+    "TP": [
+      { "tp_code": "20561000168108", "tp_name": "Zyprexa", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tp_code": "2721000168103", "tp_name": "Zypine", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tp_code": "39741000168105", "tp_name": "Suboxone 2/0.5", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tp_code": "7031000168100", "tp_name": "Suboxone 8/2", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tp_code": "786061000168107", "tp_name": "Suboxone 4/1", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tp_code": "786121000168101", "tp_name": "Suboxone 12/3", "current": true, "first_release": "20261130", "last_release": "20261231" }
+    ],
+    "TPUU": [
+      { "tpuu_code": "3201000036101", "tpuu_name": "Zypine 2.5 mg tablet", "mpuu_code": "22718011000036100", "tp_code": "2721000168103", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "3231000036108", "tpuu_name": "Zypine 10 mg tablet", "mpuu_code": "22721011000036102", "tp_code": "2721000168103", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "3271000036105", "tpuu_name": "Zypine 5 mg tablet", "mpuu_code": "22719011000036108", "tp_code": "2721000168103", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "3311000036105", "tpuu_name": "Zypine 7.5 mg tablet", "mpuu_code": "22720011000036109", "tp_code": "2721000168103", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "5108011000036108", "tpuu_name": "Suboxone 2/0.5 sublingual tablet", "mpuu_code": "22108011000036108", "tp_code": "39741000168105", "dose_form_code": "385084005", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "5640011000036104", "tpuu_name": "Suboxone 8/2 sublingual tablet", "mpuu_code": "22109011000036100", "tp_code": "7031000168100", "dose_form_code": "385084005", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "6102011000036108", "tpuu_name": "Zyprexa 2.5 mg tablet", "mpuu_code": "22718011000036100", "tp_code": "20561000168108", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "6103011000036101", "tpuu_name": "Zyprexa 5 mg tablet", "mpuu_code": "22719011000036108", "tp_code": "20561000168108", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "6104011000036104", "tpuu_name": "Zyprexa 7.5 mg tablet", "mpuu_code": "22720011000036109", "tp_code": "20561000168108", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "6105011000036100", "tpuu_name": "Zyprexa 10 mg tablet", "mpuu_code": "22721011000036102", "tp_code": "20561000168108", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "786081000168103", "tpuu_name": "Suboxone 4/1 sublingual film", "mpuu_code": "786071000168101", "tp_code": "786061000168107", "dose_form_code": "1230360001", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "786141000168107", "tpuu_name": "Suboxone 12/3 sublingual film", "mpuu_code": "786131000168103", "tp_code": "786121000168101", "dose_form_code": "1230360001", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "933220091000036104", "tpuu_name": "Suboxone 2/0.5 sublingual film", "mpuu_code": "933220101000036108", "tp_code": "39741000168105", "dose_form_code": "1230360001", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "933220111000036105", "tpuu_name": "Suboxone 8/2 sublingual film", "mpuu_code": "933220121000036103", "tp_code": "7031000168100", "dose_form_code": "1230360001", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "987751000168101", "tpuu_name": "Zyprexa 15 mg tablet", "mpuu_code": "1381000036101", "tp_code": "20561000168108", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" },
+      { "tpuu_code": "987811000168105", "tpuu_name": "Zyprexa 20 mg tablet", "mpuu_code": "1361000036106", "tp_code": "20561000168108", "dose_form_code": "421026006", "current": true, "first_release": "20261130", "last_release": "20261231" }
+    ],
+    "NAMES": [
+      { "code": "1230360001", "name": "Sublingual film" },
+      { "code": "258684004", "name": "mg" },
+      { "code": "372890007", "name": "Naloxone" },
+      { "code": "385084005", "name": "Sublingual tablet" },
+      { "code": "386849001", "name": "Olanzapine" },
+      { "code": "387173000", "name": "Buprenorphine" },
+      { "code": "421026006", "name": "Tablet" }
+    ]
+  }
+}

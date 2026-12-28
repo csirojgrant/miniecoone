@@ -8,6 +8,25 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-29
+- Done: the design for the flattened AMT tables, in `data/amt/tables.json`, with small worked examples in
+  `data/amt/examples.json` (olanzapine tablets, and buprenorphine + naloxone; 73 rows). `js/amt-tables.js` checks
+  tables against the design. The site does not use any of this yet.
+  - The seven tables proposed earlier stay. One rule is new: we number the ingredient rows ourselves, because the
+    server returned them in a different order for each release, which would look like a change.
+  - Every example row is the same on r4 in releases 20261130 and 20261231.
+- Tests: `npm test`, 66 of 66 pass (21 new, 45 existing). Chromium only. Outside the repository, the owner's
+  full tables for 20261130 (75,719 rows) also pass the new checks, with no orphaned rows.
+- Limits: none of the ten patients takes either example medicine. The medicines they do take need rows of their own
+  before the medications view can use these tables.
+- Next: Phase 2, code the patient details. It does not depend on Gate 2.
+- Waiting on owner: **GATE 2 is open.** Both parts are in `/reference/amt-tables.md`.
+  - Question: are the table design and the four use cases right to build on? The use cases are: find by medicine
+    name; start from a brand; show strength and form from the data; and handle a code that leaves a release.
+  - Options: (A) approve both; (B) approve with changes, such as adding packs or dropping a use case; (C) rethink
+    the tables, for example one wide table, which is simpler to read but repeats products with two medicine names.
+  - Recommendation: A. Packs and kits can be added later without changing these tables.
+
 ## 2026-12-28
 - Done: the national lists are now saved from the open tx server: seven value sets and the Indigenous status codes.
   The exclusion set still comes from r4. `data/saved/index.json` records the server for each item.

@@ -35,10 +35,11 @@ Mark tasks [x] only when the test passes.
 - [x] Save the national lists from the open tx server, and keep r4 for the exclusion set, which tx does not hold
       (`/reference/terminology-server.md`). Read-only calls.
       Test: each saved item records the server it came from, and any difference from the r4 copy is reported.
-- [ ] Table design for the flattened AMT, based on `/reference/amt-tables.md`. Use small worked examples
+- [x] Table design for the flattened AMT, based on `/reference/amt-tables.md`. Use small worked examples
       only (olanzapine, and buprenorphine + naloxone).
       Test: fixtures load with no orphaned rows.
-- **GATE 2:** owner approves the table design and the use cases to demonstrate.
+- **GATE 2 (open since 2026-12-29):** owner approves the table design and the use cases to demonstrate. Both are in
+  `/reference/amt-tables.md`, and the question is in PROGRESS.md.
 - [ ] Code the patient details: sex at birth, gender, pronouns, Indigenous status and ethnicity
       (`/reference/patient-coding.md`). Does not depend on Gate 2. Pronouns use the LOINC codes in the
       Australian Pronouns value set, shown with its copyright statement.
