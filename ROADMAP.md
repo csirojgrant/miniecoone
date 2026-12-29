@@ -40,10 +40,14 @@ Mark tasks [x] only when the test passes.
       Test: fixtures load with no orphaned rows.
 - **GATE 2 (passed 2026-12-29):** the owner approved the table design and the four use cases to demonstrate. Both are
   in `/reference/amt-tables.md`.
-- [ ] Code the patient details: sex at birth, gender, pronouns, Indigenous status and ethnicity
+- [x] Code the patient details: sex at birth, gender, pronouns, Indigenous status and ethnicity
       (`/reference/patient-coding.md`). Does not depend on Gate 2. Pronouns use the LOINC codes in the
       Australian Pronouns value set, shown with its copyright statement.
       Test: every value is a code from its value set, or a stated reason for having none.
+      Ethnicity is recorded in words with a stated reason, because its list could not be read.
+- [ ] Code ethnicity from the Australian Bureau of Statistics list (ASCCEG). Its website is closed until 9am on
+      4 January 2027 (AEDT), so do not start before then (`/reference/patient-coding.md`).
+      Test: every group is a code read from the publisher's own list, or says why it has none.
 - [ ] Code the problems, medicines and visit reasons from the AU Patient Summary value sets.
       Test: every code is active and in its value set for a recorded release.
 - [x] Find the owner's set of concepts to exclude when moving through the AMT, held on the R4 server.

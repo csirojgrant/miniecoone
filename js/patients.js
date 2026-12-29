@@ -1,25 +1,14 @@
 // The local system's own data: the synthetic patients, and how their details are worded.
 
-export async function loadPatients() {
-  const response = await fetch('data/patients.json');
-  if (!response.ok) throw new Error(`Patients did not load (${response.status})`);
+async function load(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`${path} did not load (${response.status})`);
   return response.json();
 }
 
-const NOT_ANSWERED = {
-  'dont-know': 'Doesn’t know',
-  'prefer-not-to-answer': 'Prefers not to answer',
-  'not-recorded': 'Not recorded',
-};
-const SEX = { male: 'Male', female: 'Female', 'another-term': 'Another term' };
-const GENDER = {
-  'man-or-male': 'Man or male',
-  'woman-or-female': 'Woman or female',
-  'non-binary': 'Non-binary',
-  'different-term': 'Different term',
-  ...NOT_ANSWERED,
-};
-const VARIATION = { yes: 'Yes', no: 'No', ...NOT_ANSWERED };
+export const loadPatients = () => load('data/patients.json');
+// Links the local answers to national codes. See /reference/patient-coding.md.
+export const loadPatientCoding = () => load('data/patient-coding.json');
 
 export const fullName = ({ name }) => `${name.given} ${name.family}`;
 
@@ -31,14 +20,20 @@ export function ageText(birthDate, today) {
   return months === 1 ? '1 month' : `${months} months`;
 }
 
-// Sex and gender are separate details, and neither is ever worked out from the other.
-export function describePatient(patient, today) {
+// The answer to one detail, with its code, or why it has none, as notes underneath.
+function describeDetail(answer, { answers, whyNoCode }, systems) {
+  const coded = answers[answer] ?? { text: [answer].flat().join(', ') };
+  if (!coded.code) return { text: coded.text, notes: [`No code: ${coded.whyNoCode ?? whyNoCode}`] };
+  const notes = [`${systems[coded.system]}: ${coded.code}`];
+  if (coded.display.toLowerCase() !== coded.text.toLowerCase()) notes.push(`Coded term: ${coded.display}`);
+  return { text: coded.text, notes };
+}
+
+// Every detail is separate, and none is ever worked out from another.
+export function describePatient(patient, today, { systems, details }) {
   return [
-    ['Age', ageText(patient.birthDate, today)],
-    ['Sex recorded at birth', SEX[patient.sexRecordedAtBirth]],
-    ['Gender', GENDER[patient.gender]],
-    ['Pronouns', NOT_ANSWERED[patient.pronouns] ?? patient.pronouns],
-    ['Variation of sex characteristics', VARIATION[patient.variationOfSexCharacteristics]],
+    ['Age', { text: ageText(patient.birthDate, today), notes: [] }],
+    ...Object.entries(details).map(([name, detail]) => [detail.label, describeDetail(patient[name], detail, systems)]),
   ];
 }
 

@@ -65,6 +65,14 @@ export const VIEWS = {
       mapped: 'Will show the local problem name and the national code that the map links it to.',
     },
     why: 'A shared code keeps a problem’s meaning when the record is searched or sent elsewhere.',
+    details: [
+      'Sex at birth, gender, pronouns and Indigenous status have real national codes in every approach. ' +
+        'They come from a small local map, checked against saved copies of the national lists, so no call is made.',
+      'When a list has no match, the record keeps the person’s own answer and says why there is no code. ' +
+        'Choosing the nearest code would change what they said.',
+      'The lists treat silence differently. Gender can say “not asked” or “declined”, but ' +
+        'Indigenous status has one code for every kind of missing answer.',
+    ],
   },
   medications: {
     label: 'Medications',

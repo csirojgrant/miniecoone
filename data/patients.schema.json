@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Synthetic patients",
-  "description": "Made-up patients for the demonstration. Codes are placeholders until the terminology providers are built.",
+  "description": "Made-up patients for the demonstration. Codes for problems, medicines and visit reasons are placeholders. The local answers for patient details are linked to national codes in patient-coding.json.",
   "type": "array",
   "items": { "$ref": "#/$defs/patient" },
   "$defs": {
@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "required": [
         "id", "name", "birthDate", "sexRecordedAtBirth", "gender", "pronouns",
-        "variationOfSexCharacteristics", "problems", "medications", "appointments"
+        "variationOfSexCharacteristics", "indigenousStatus", "ethnicity", "problems", "medications", "appointments"
       ],
       "properties": {
         "id": { "type": "string", "pattern": "^DEMO-PT[0-9]{2}$" },
@@ -29,12 +29,23 @@
           "enum": ["male", "female", "another-term"]
         },
         "gender": {
-          "description": "Current gender as the person describes it. 'prefer-not-to-answer' means they were asked; 'not-recorded' means there is no answer on file.",
-          "enum": ["man-or-male", "woman-or-female", "non-binary", "different-term", "prefer-not-to-answer", "not-recorded"]
+          "description": "Current gender as the person describes it. 'prefer-not-to-answer' means they were asked; 'not-asked' means they were not; 'unknown' means there is no answer on file and nothing says why.",
+          "enum": ["man-or-male", "woman-or-female", "non-binary", "different-term", "prefer-not-to-answer", "not-asked", "unknown"]
         },
-        "pronouns": { "enum": ["she/her", "he/him", "they/them", "not-recorded"] },
+        "pronouns": { "enum": ["she/her", "he/him", "they/them", "prefer-not-to-answer", "not-asked", "unknown"] },
         "variationOfSexCharacteristics": {
-          "enum": ["yes", "no", "dont-know", "prefer-not-to-answer", "not-recorded"]
+          "enum": ["yes", "no", "dont-know", "prefer-not-to-answer", "not-asked", "unknown"]
+        },
+        "indigenousStatus": {
+          "description": "The person's own answer, or a parent's for a young child. Never worked out from ethnicity.",
+          "enum": ["aboriginal", "torres-strait-islander", "both", "neither", "not-stated"]
+        },
+        "ethnicity": {
+          "description": "One or more groups in the person's own words, or why there is no answer.",
+          "oneOf": [
+            { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+            { "enum": ["prefer-not-to-answer", "not-asked", "unknown"] }
+          ]
         },
         "problems": {
           "type": "array",

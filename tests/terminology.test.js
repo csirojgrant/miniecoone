@@ -59,10 +59,10 @@ test('only the providers and the patient loader can use the network, and only th
     }
   }
   const loader = await readFile(new URL('js/patients.js', root), 'utf8');
-  assert.match(loader, /fetch\('data\/patients\.json'\)/);
+  assert.deepEqual(loader.match(/load\('[^']*'\)/g), [`load('data/patients.json')`, `load('data/patient-coding.json')`]);
 });
 
-test('in the browser, every view and approach only reads the site’s own two data files', async (t) => {
+test('in the browser, every view and approach only reads the site’s own three data files', async (t) => {
   const requested = new Set();
   const page = await open(t, '', async (p) => {
     p.on('request', (r) => ['fetch', 'xhr', 'websocket', 'eventsource', 'ping'].includes(r.resourceType()) && requested.add(r.url()));
@@ -76,7 +76,7 @@ test('in the browser, every view and approach only reads the site’s own two da
       assert.match(await page.locator('#called').textContent(), /^Asked the mock terminology to /);
     }
   }
-  assert.deepEqual([...requested].sort(), [`${base}data/mock-terminology.json`, `${base}data/patients.json`]);
+  assert.deepEqual([...requested].sort(), [`${base}data/mock-terminology.json`, `${base}data/patient-coding.json`, `${base}data/patients.json`]);
 });
 
 test('what a view shows about a code comes from the provider', async () => {
@@ -159,8 +159,9 @@ test('the patient chosen is kept between views, in the address and on Back', asy
   await reaches('Migraine');
   assert.ok(page.url().endsWith('#/record/live/DEMO-PT04'));
   const details = await page.locator('.details').innerText();
-  assert.match(details, /Sex recorded at birth\s+Female/);
-  assert.match(details, /Gender\s+Man or male/);
+  assert.match(details, /Sex recorded at birth\s+Female\s+SNOMED CT: 248152002/);
+  assert.match(details, /Gender\s+Man or male\s+SNOMED CT: 446151000124109\s+Coded term: Identifies as male gender/);
+  assert.match(details, /Ethnicity\s+Torres Strait Islander, Irish\s+No code: /);
 
   await page.getByRole('link', { name: 'Medications', exact: true }).click();
   await reaches('Testosterone');
@@ -183,11 +184,13 @@ test('a clear message shows when the terminology or the patients do not load', a
   await page.getByRole('link', { name: 'Medications', exact: true }).click();
   await page.locator('#content', { hasText: 'Apixaban' }).waitFor();
 
-  const other = await browser.newPage();
-  t.after(() => other.close());
-  await other.route('**/patients.json', (r) => r.abort());
-  await other.goto(base);
-  assert.match(await other.getByRole('alert').innerText(), /patient data did not load/);
+  for (const file of ['patients.json', 'patient-coding.json']) {
+    const other = await browser.newPage();
+    t.after(() => other.close());
+    await other.route(`**/${file}`, (r) => r.abort());
+    await other.goto(base);
+    assert.match(await other.getByRole('alert').innerText(), /patient data did not load/, file);
+  }
 });
 
 test('small phone: every patient fits without breaking words', async (t) => {

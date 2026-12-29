@@ -69,6 +69,7 @@ test('the notices show in every view and approach, and without JavaScript', asyn
       assertNotices(await page.locator('#licences').innerText(), `${viewId}/${approachId}`);
     }
   }
+  assert.equal(flat(await page.locator('#pronouns-statement').innerText()).trim(), flat(pronouns).trim(), 'the whole pronouns statement');
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(base);
   assertNotices(await plain.locator('#licences').innerText(), 'without JavaScript');

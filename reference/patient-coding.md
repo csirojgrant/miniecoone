@@ -16,13 +16,29 @@ terminology server before using them.
 | Pronouns | `https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1` | LOINC, not SNOMED CT, taken from this value set and not from LOINC.org: she/her LA29519-8, he/him LA29518-0, they/them LA29520-6 |
 | No answer | none of its own | HL7 data-absent-reason: `asked-declined`, `asked-unknown`, `not-asked`, `unknown` |
 | Indigenous status | `https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1` | Required by AU Base. Not SNOMED CT: 1 Aboriginal but not Torres Strait Islander origin, 2 Torres Strait Islander but not Aboriginal origin, 3 both, 4 neither, 9 not stated |
-| Ethnicity | None in the AU Patient Summary, and no Australian one by title on the server | Find a standard list, such as the ABS classification of cultural and ethnic groups |
+| Ethnicity | No Australian one on tx or r4 | Recorded in words for now. Use the ABS classification of cultural and ethnic groups (ASCCEG) |
 | Variation of sex characteristics | None on these pages or by title on the server | Find a source. Do not work it out from sex at birth |
 | Problems | `https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1` | 133,967 concepts |
 | Medicines | `https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1` | 173,028 concepts |
 | Reason for visit | `https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1` | 199,048 concepts |
 
-To settle when this is built:
-- The patients have no Indigenous status or ethnicity yet. Both need adding, as separate details.
-- "Another term" for sex at birth has no direct match in the value set. Do not turn it into "intersex" unasked.
-- "Not recorded" must become `unknown` or `not-asked`, which mean different things.
+## How it is built (2026-12-30)
+`data/patients.json` keeps the local answers. `data/patient-coding.json` links each answer to a code, or says why there
+is none. The tests compare every code and term with the saved lists in `data/saved/`.
+
+- "Another term" for sex at birth has no code. "Intersex" and "Indeterminate sex" are in the list, but both would say more
+  than the record does.
+- "Not recorded" is now two answers. `not-asked` means nobody asked. `unknown` means there is no answer on file and
+  nothing says why.
+- Indigenous status has one code, 9, for every missing answer, so the reason for silence is lost. Its list has no
+  HL7 reasons for no answer, unlike gender and pronouns.
+- Variation of sex characteristics has no code. A search by title on tx and r4 found no list.
+- Indigenous status and ethnicity are separate questions, and neither is worked out from the other or from a name.
+
+## Ethnicity: what was checked on 2026-12-30
+- By title, tx and r4 hold ethnicity lists from other countries, but no Australian one.
+- SNOMED CT-AU 20261231 has only six concepts at or under "Ethnic group" (372148003), so it cannot code most answers.
+- ASCCEG 2025 is the current ABS release, according to web search results. The ABS website and its data service are
+  closed until 9am on 4 January 2027 (AEDT), so no code was read from it. Other sites copy the codes, but the publisher's own
+  list should be the source.
+- Before adding it, check its licence, how it records more than one group, and its codes for no answer.

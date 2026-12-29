@@ -1,7 +1,7 @@
 # Notices
 
 The licence in `LICENSE` covers this project's own work. It does not cover the terminology content in this repository,
-which is held as small extracts in `data/saved/` and `data/amt/` for a teaching demonstration and is not for clinical
+which is held as small extracts in `data/saved/`, `data/amt/` and `data/patient-coding.json` for a teaching demonstration and is not for clinical
 use. Each file's `copyright` field there, where it has one, also applies. The same notices are shown in every view of the site.
 
 ## SNOMED CT-AU, including the Australian Medicines Terminology

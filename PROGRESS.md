@@ -8,6 +8,34 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-30
+- Done: the patient details now use real codes, shown in the patient record: sex at birth, gender, pronouns and
+  Indigenous status. `data/patient-coding.json` links the local answers to the national lists saved from tx.
+  - All ten patients now have an Indigenous status and an ethnicity.
+  - Where there is no code, the record says why. This covers "Another term" for sex at birth, variation of sex
+    characteristics, and ethnicity.
+  - "Not recorded" is now either "Not asked" or "Not recorded" with the code `unknown`, because they differ.
+  - The full copyright statement for the pronouns list is at the foot of every view.
+- Tests: `npm test`, 69 of 69 pass (3 new, 66 existing). Chromium only.
+- Left: ethnicity has words but no codes. No Australian list is on tx or r4, and the ABS website that publishes one is
+  closed until 4 January 2027. It is now its own task. Details are in `/reference/patient-coding.md`.
+- Next: Phase 2, code the problems, medicines and visit reasons.
+- Waiting on owner: nothing blocks the next session, and no gate is open. Please check when convenient: the Indigenous
+  status and ethnicity given to each made-up patient are drafts.
+
+  | Patient | Indigenous status | Ethnicity |
+  |---|---|---|
+  | Milo | Aboriginal | Not asked |
+  | Priya | Neither | Indian |
+  | Sam | Aboriginal and Torres Strait Islander | Australian |
+  | Theo | Torres Strait Islander | Torres Strait Islander, Irish |
+  | Mei | Neither | Chinese |
+  | Daniel | Not stated | Prefers not to answer |
+  | Alex | Neither | Not recorded |
+  | Helen | Neither | Greek |
+  | Joan | Neither | English, Scottish |
+  | Arthur | Neither | Italian |
+
 ## 2026-12-29 (session 2)
 - Done: Gate 2 passed. The owner approved the table design and the four use cases (option A in the entry below).
   Only the plan files changed, so no tests were run.

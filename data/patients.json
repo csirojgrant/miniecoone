@@ -4,9 +4,11 @@
     "name": { "given": "Milo", "family": "Banksia" },
     "birthDate": "2026-04-10",
     "sexRecordedAtBirth": "male",
-    "gender": "not-recorded",
-    "pronouns": "not-recorded",
-    "variationOfSexCharacteristics": "not-recorded",
+    "gender": "not-asked",
+    "pronouns": "not-asked",
+    "variationOfSexCharacteristics": "not-asked",
+    "indigenousStatus": "aboriginal",
+    "ethnicity": "not-asked",
     "problems": [],
     "medications": [],
     "appointments": [
@@ -25,6 +27,8 @@
     "gender": "woman-or-female",
     "pronouns": "she/her",
     "variationOfSexCharacteristics": "no",
+    "indigenousStatus": "neither",
+    "ethnicity": ["Indian"],
     "problems": [
       { "text": "Asthma", "code": "DEMO-P1", "status": "current" },
       { "text": "Eczema", "code": "DEMO-P2", "status": "current" }
@@ -49,6 +53,8 @@
     "gender": "non-binary",
     "pronouns": "they/them",
     "variationOfSexCharacteristics": "no",
+    "indigenousStatus": "both",
+    "ethnicity": ["Australian"],
     "problems": [
       { "text": "Generalised anxiety disorder", "code": "DEMO-P3", "status": "current" },
       { "text": "Iron deficiency anaemia", "code": "DEMO-P4", "status": "resolved" }
@@ -77,6 +83,8 @@
     "gender": "man-or-male",
     "pronouns": "he/him",
     "variationOfSexCharacteristics": "no",
+    "indigenousStatus": "torres-strait-islander",
+    "ethnicity": ["Torres Strait Islander", "Irish"],
     "problems": [
       { "text": "Gender-affirming hormone therapy", "code": "DEMO-P6", "status": "current" },
       { "text": "Migraine", "code": "DEMO-P5", "status": "current" }
@@ -100,6 +108,8 @@
     "gender": "woman-or-female",
     "pronouns": "she/her",
     "variationOfSexCharacteristics": "no",
+    "indigenousStatus": "neither",
+    "ethnicity": ["Chinese"],
     "problems": [
       { "text": "Pregnancy", "code": "DEMO-P7", "status": "current" },
       { "text": "Gestational diabetes", "code": "DEMO-P8", "status": "current" }
@@ -121,8 +131,10 @@
     "birthDate": "1984-05-09",
     "sexRecordedAtBirth": "male",
     "gender": "prefer-not-to-answer",
-    "pronouns": "not-recorded",
+    "pronouns": "unknown",
     "variationOfSexCharacteristics": "prefer-not-to-answer",
+    "indigenousStatus": "not-stated",
+    "ethnicity": "prefer-not-to-answer",
     "problems": [
       { "text": "Depression", "code": "DEMO-P9", "status": "current" },
       { "text": "Low back pain", "code": "DEMO-P10", "status": "resolved" }
@@ -140,6 +152,8 @@
     "gender": "woman-or-female",
     "pronouns": "she/her",
     "variationOfSexCharacteristics": "yes",
+    "indigenousStatus": "neither",
+    "ethnicity": "unknown",
     "problems": [
       { "text": "Hypothyroidism", "code": "DEMO-P11", "status": "current" },
       { "text": "Osteopenia", "code": "DEMO-P12", "status": "current" }
@@ -163,6 +177,8 @@
     "gender": "woman-or-female",
     "pronouns": "she/her",
     "variationOfSexCharacteristics": "no",
+    "indigenousStatus": "neither",
+    "ethnicity": ["Greek"],
     "problems": [
       { "text": "Type 2 diabetes", "code": "DEMO-P13", "status": "current" },
       { "text": "Hypertension", "code": "DEMO-P14", "status": "current" },
@@ -189,6 +205,8 @@
     "gender": "woman-or-female",
     "pronouns": "she/her",
     "variationOfSexCharacteristics": "no",
+    "indigenousStatus": "neither",
+    "ethnicity": ["English", "Scottish"],
     "problems": [
       { "text": "Atrial fibrillation", "code": "DEMO-P15", "status": "current" },
       { "text": "Heart failure", "code": "DEMO-P16", "status": "current" },
@@ -224,6 +242,8 @@
     "gender": "man-or-male",
     "pronouns": "he/him",
     "variationOfSexCharacteristics": "no",
+    "indigenousStatus": "neither",
+    "ethnicity": ["Italian"],
     "problems": [
       { "text": "Chronic obstructive pulmonary disease", "code": "DEMO-P19", "status": "current" },
       { "text": "Alzheimer disease", "code": "DEMO-P20", "status": "current" },

@@ -1,7 +1,7 @@
 import {
   APPROACHES, DEFAULT_APPROACH, DEFAULT_PATIENT, DEFAULT_VIEW, OPERATION_LABELS, VIEWS,
 } from './content.js';
-import { describePatient, fullName, loadPatients } from './patients.js';
+import { describePatient, fullName, loadPatientCoding, loadPatients } from './patients.js';
 import { readPreference, savePreference } from './preferences.js';
 import { openTerminology } from './terminology.js';
 import { ROWS } from './views.js';
@@ -17,6 +17,7 @@ const themeButton = document.getElementById('theme');
 const lastUsed = {};
 
 let patients = [];
+let patientCoding;
 // The patient last opened, shared by the views that show one patient.
 let lastPatient = DEFAULT_PATIENT;
 
@@ -91,18 +92,21 @@ function renderPatientPicker(viewId, patientId) {
   return el('div', { className: 'picker' }, el('label', { htmlFor: 'patient' }, 'Patient'), select);
 }
 
+// Lets a long term such as she/her/her/hers/herself wrap after a slash, not inside a word.
+const wrapAtSlash = (text) => text.split(/(?<=\/)/).flatMap((part, i) => (i ? [el('wbr'), part] : [part]));
+const withNotes = ({ text, notes }) => [text, ...notes.map((note) => el('span', { className: 'note' }, ...wrapAtSlash(note)))];
+
 function renderDetails(patient) {
   return el(
     'dl',
     { className: 'details' },
-    ...describePatient(patient, new Date()).map(([label, value]) =>
-      el('div', {}, el('dt', {}, label), el('dd', {}, value))),
+    ...describePatient(patient, new Date(), patientCoding).map(([label, value]) =>
+      el('div', {}, el('dt', {}, label), el('dd', {}, ...withNotes(value)))),
   );
 }
 
 function renderCell(cell) {
-  const { text, notes } = typeof cell === 'string' ? { text: cell, notes: [] } : cell;
-  return el('td', {}, text, ...notes.map((note) => el('span', { className: 'note' }, note)));
+  return el('td', {}, ...withNotes(typeof cell === 'string' ? { text: cell, notes: [] } : cell));
 }
 
 function renderTable(view, rows) {
@@ -178,6 +182,7 @@ function renderTeaching(viewId, approachId) {
     ...section('What was called just now', el('p', { id: 'called' }, 'Waiting for an answer.')),
     ...section('What this approach will call', el('p', {}, view.calls[approachId])),
     ...section('Why', el('p', {}, view.why)),
+    ...(view.details ? section('Patient details', ...view.details.map((text) => el('p', {}, text))) : []),
     ...section('Trade-off', el('p', {}, APPROACHES[approachId].tradeoff)),
     ...section(
       'The options for this view',
@@ -242,7 +247,7 @@ function render() {
 }
 
 try {
-  patients = await loadPatients();
+  [patients, patientCoding] = await Promise.all([loadPatients(), loadPatientCoding()]);
   window.addEventListener('hashchange', render);
   render();
 } catch (error) {
