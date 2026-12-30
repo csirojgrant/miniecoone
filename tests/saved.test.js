@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import Ajv from 'ajv';
-import { compareWithServer, describe, saveTerminology } from '../scripts/save-terminology.js';
+import { codesUsed, compareWithServer, describe, saveTerminology } from '../scripts/save-terminology.js';
 
 const root = new URL('../', import.meta.url);
 const load = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
@@ -59,6 +59,11 @@ test('saved files are valid FHIR R4 and agree with the index', async () => {
     assert.equal(definition.version, entry.version);
     assert.equal(definition.date, entry.date);
     assert.equal(Boolean(entry.expansion), items[i].members === true, `${entry.name}: members saved only when listed`);
+    assert.equal(Boolean(entry.used), Boolean(items[i].usedBy), `${entry.name}: used members saved only when listed`);
+    if (entry.used) {
+      expected.push(entry.used);
+      assertFhir(await load(`data/saved/${entry.used}`), entry.used);
+    }
     if (!entry.expansion) continue;
     const expanded = await load(`data/saved/${entry.expansion}`);
     expected.push(entry.expansion);
@@ -173,6 +178,38 @@ test('a difference from another server\'s copy is reported, and nothing is saved
 
   assert.deepEqual(await compare(same, 'main'), [], 'an item is not compared with its own server');
   assert.match((await compare(same, 'unknown'))[0].error, /no address for the server "unknown"/);
+});
+
+test('for a large list, only the members the patients use are asked for, saved and compared', async (t) => {
+  assert.deepEqual(codesUsed([
+    { problems: [{ code: 'B' }, { whyNoCode: 'none fits' }], medications: [], appointments: [{ reason: { code: 'C' } }] },
+    { problems: [{ code: 'A' }, { code: 'B' }], medications: [], appointments: [] },
+  ]), { problems: ['A', 'B'], medications: [], visitReasons: ['C'] });
+
+  const { run, contents } = await setUp(t);
+  const items = [{ ...LISTED[0], members: false, usedBy: 'problems' }];
+  const list = fakeServer({ concepts: [APPLE, PEAR, PLUM] });
+  const bodies = [];
+  const server = (...members) => async (url, { body } = {}) => {
+    if (!body) return list(url);
+    bodies.push(JSON.parse(body));
+    return Response.json({ resourceType: 'ValueSet', status: 'draft', expansion: {
+      timestamp: '2026-12-31', contains: members.map((c) => ({ system: SYSTEM, ...c })),
+    } });
+  };
+  const used = { problems: ['A', 'B'] };
+  await run(server(PEAR, APPLE), { items, used });
+  assert.deepEqual(bodies[0].parameter[0].resource.compose.include,
+    [{ system: SYSTEM, concept: [{ code: 'A' }, { code: 'B' }], valueSet: [URL_] }]);
+  const saved = await contents();
+  assert.deepEqual(JSON.parse(saved['fruit.used.json']).expansion.contains.map((c) => c.code), ['A', 'B']);
+  assert.equal(describe(await run(server(APPLE, PEAR), { items, used })), 'fruit: no change (3 concepts)');
+
+  const text = describe(await run(server({ ...APPLE, inactive: true }), { items, used, check: true }));
+  assert.ok(text.includes(`now inactive, needs review: ${SYSTEM}|A Apple`), text);
+  assert.ok(text.includes(`removed: ${SYSTEM}|B Pear`), text);
+  assert.match((await run(server(), { items, used }))[0].error, /none of the codes used/);
+  assert.deepEqual(await contents(), saved);
 });
 
 test('moving an item to another server reports the move and saves it', async (t) => {

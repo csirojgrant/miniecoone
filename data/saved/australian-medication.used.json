@@ -1,0 +1,177 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "134251000036103"
+          },
+          {
+            "code": "1449811000168106"
+          },
+          {
+            "code": "21393011000036106"
+          },
+          {
+            "code": "21966011000036105"
+          },
+          {
+            "code": "22803011000036106"
+          },
+          {
+            "code": "22940011000036103"
+          },
+          {
+            "code": "23106011000036104"
+          },
+          {
+            "code": "23151011000036103"
+          },
+          {
+            "code": "23277011000036106"
+          },
+          {
+            "code": "23281011000036106"
+          },
+          {
+            "code": "23599011000036100"
+          },
+          {
+            "code": "23605011000036107"
+          },
+          {
+            "code": "23638011000036107"
+          },
+          {
+            "code": "50999011000036104"
+          },
+          {
+            "code": "5848011000036106"
+          },
+          {
+            "code": "62023011000036106"
+          },
+          {
+            "code": "923985011000036108"
+          }
+        ],
+        "valueSet": [
+          "https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1"
+        ]
+      }
+    ]
+  },
+  "expansion": {
+    "identifier": "urn:uuid:fcf2beea-6724-4f0a-8204-b050605e4017",
+    "timestamp": "2026-12-31T05:48:35+10:00",
+    "total": 17,
+    "parameter": [
+      {
+        "name": "used-codesystem",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      },
+      {
+        "name": "version",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      },
+      {
+        "name": "displayLanguage",
+        "valueCode": "*"
+      },
+      {
+        "name": "used-valueset",
+        "valueUri": "https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1|1.0.2"
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "134251000036103",
+        "display": "Apixaban 5 mg tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1449811000168106",
+        "display": "Folic acid 500 microgram + iodine 150 microgram tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "21393011000036106",
+        "display": "Testosterone undecanoate"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "21966011000036105",
+        "display": "Perindopril arginine 5 mg tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "22803011000036106",
+        "display": "Donepezil hydrochloride 10 mg tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "22940011000036103",
+        "display": "Salbutamol 100 microgram/actuation inhalation, actuation"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "23106011000036104",
+        "display": "Furosemide 40 mg tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "23151011000036103",
+        "display": "Fluticasone propionate 50 microgram/actuation inhalation, actuation"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "23277011000036106",
+        "display": "Tiotropium 18 microgram powder for inhalation, 1 capsule"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "23281011000036106",
+        "display": "Bisoprolol fumarate 2.5 mg tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "23599011000036100",
+        "display": "Sertraline 50 mg tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "23605011000036107",
+        "display": "Metformin hydrochloride 500 mg modified release tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "23638011000036107",
+        "display": "Estradiol 50 microgram/24 hours patch"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "50999011000036104",
+        "display": "Levothyroxine sodium 75 microgram tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "5848011000036106",
+        "display": "Panadol Osteo 665 mg modified release tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "62023011000036106",
+        "display": "Ferrous sulfate 325 mg (iron 105 mg) modified release tablet"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "923985011000036108",
+        "display": "Denosumab 60 mg/mL injection, syringe"
+      }
+    ]
+  }
+}

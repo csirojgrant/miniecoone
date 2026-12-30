@@ -35,6 +35,26 @@ is none. The tests compare every code and term with the saved lists in `data/sav
 - Variation of sex characteristics has no code. A search by title on tx and r4 found no list.
 - Indigenous status and ethnicity are separate questions, and neither is worked out from the other or from a name.
 
+## Problems, medicines and visit reasons (2026-12-31)
+Each entry in `data/patients.json` holds a SNOMED CT-AU code, or `whyNoCode`. `codeNote` says what a code leaves out or
+adds. All were matched by hand on tx, release 20261231, and none has been checked by a clinician. The members used are
+saved in `data/saved/*.used.json`, so a refresh reports any that become inactive, are renamed or leave their list.
+
+Rule used: never choose a code that says more than the record. A broader code is allowed, with a note. If neither
+fits, there is no code.
+
+| Record | Choice | Why |
+|---|---|---|
+| Gender-affirming hormone therapy | No code | No such term was found. General hormone therapy procedures are not in Clinical Condition, and its nearby terms describe hormone replacement events or identity |
+| Heart failure review | No code | The list has an annual review, a medicine review, and monitoring of congestive heart failure |
+| Asthma review, Diabetes review | Asthma monitoring, Diabetic monitoring | The reviews in the list are annual or for medicines |
+| Infant health check | Child health check | Broader: any age of child |
+| Thyroid blood test results | Discussion about result of investigation | Broader: any test |
+| Ventolin 100 microgram inhaler | Salbutamol, no brand | Two Ventolin products fit, with and without a counter |
+| Testosterone undecanoate injection | Medicine name only | An ampoule and a vial both fit |
+| Fluticasone 50 microgram inhaler | Inhalation, not powder | The directions mention a spacer |
+| Ferrous sulfate 325 mg tablet | Modified release tablet | The only tablet of that strength without another ingredient |
+
 ## Ethnicity: what was checked on 2026-12-30
 - By title, tx and r4 hold ethnicity lists from other countries, but no Australian one.
 - SNOMED CT-AU 20261231 has only six concepts at or under "Ethnic group" (372148003), so it cannot code most answers.

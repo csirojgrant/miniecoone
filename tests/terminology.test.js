@@ -88,8 +88,9 @@ test('what a view shows about a code comes from the provider', async () => {
     });
     const rows = await ROWS[viewId]({ patients, patient, terminology, today });
     assert.ok(rows.length > 0);
-    assert.equal(terminology.calls.length, rows.length, viewId);
-    for (const row of rows) assert.ok(JSON.stringify(row).includes(answer.display), viewId);
+    const coded = rows.filter((row) => !JSON.stringify(row).includes('No code: '));
+    assert.equal(terminology.calls.length, coded.length, viewId);
+    for (const row of coded) assert.ok(JSON.stringify(row).includes(answer.display), viewId);
   }
 });
 
@@ -100,22 +101,22 @@ test('a provider missing a method is refused by name', () => {
 
 test('mock provider: known, unknown and inactive codes', async () => {
   const mock = newMock();
-  assert.deepEqual(await mock.lookup('DEMO-P1'), { found: true, display: 'Asthma', active: true });
+  assert.deepEqual(await mock.lookup('195967001'), { found: true, display: 'Asthma', active: true });
   assert.deepEqual(await mock.lookup('DEMO-X'), { found: false });
   assert.equal((await mock.lookup('DEMO-L3')).active, false);
-  assert.equal((await mock.validateCode('DEMO-M6', 'medicines')).valid, true);
-  assert.deepEqual(await mock.validateCode('DEMO-P1', 'medicines'), { valid: false });
+  assert.equal((await mock.validateCode('23599011000036100', 'medicines')).valid, true);
+  assert.deepEqual(await mock.validateCode('195967001', 'medicines'), { valid: false });
   assert.deepEqual(await mock.validateCode('DEMO-X', 'medicines'), { valid: false });
-  assert.deepEqual(await mock.search(' ASTHMA', 'visit-reasons'), [{ code: 'DEMO-R2', display: 'Asthma review' }]);
+  assert.deepEqual(await mock.search(' ASTHMA', 'visit-reasons'), [{ code: '275908000', display: 'Asthma monitoring' }]);
   assert.deepEqual((await mock.search('', 'formulary')).map((c) => c.code), ['DEMO-L1', 'DEMO-L2'], 'inactive codes are left out');
   assert.equal(mock.calls.length, 8);
 });
 
-test('mock codes are unique placeholders, and cover every patient and library code', () => {
+test('mock codes are unique, only the library has placeholders, and they cover every patient and library code', () => {
   const sets = new Map(concepts.map((c) => [c.code, c.valueSet]));
   assert.equal(sets.size, concepts.length);
-  for (const { code } of concepts) assert.match(code, /^DEMO-[RPML][0-9]+$/);
-  const check = (code, valueSet) => assert.equal(sets.get(code), valueSet, code);
+  for (const { code, valueSet } of concepts) assert.match(code, valueSet === 'formulary' ? /^DEMO-L[0-9]+$/ : /^[0-9]+$/);
+  const check = (code, valueSet) => code && assert.equal(sets.get(code), valueSet, code);
   for (const p of patients) {
     p.problems.forEach((x) => check(x.code, 'problems'));
     p.medications.forEach((x) => check(x.code, 'medicines'));
@@ -130,13 +131,30 @@ test('an inactive or unknown code is flagged and left as it is', async () => {
     'Example item 3', 'Example discontinued pack', { text: 'DEMO-L3', notes: ['Inactive: needs review'] },
   ]);
   const patient = {
-    problems: [{ text: 'Old entry', code: 'DEMO-P999', status: 'current' }],
-    medications: [{ text: 'Old medicine', code: 'DEMO-M999', directions: 'None', status: 'ceased' }],
+    problems: [{ text: 'Old entry', code: '999999', status: 'current' }],
+    medications: [{ text: 'Old medicine', code: '999998', directions: 'None', status: 'ceased' }],
   };
   const [problem] = await ROWS.record({ patient, terminology: newMock() });
-  assert.deepEqual(problem, [{ text: 'Old entry', notes: [] }, 'Current', { text: 'DEMO-P999', notes: ['Code not found'] }]);
+  assert.deepEqual(problem, [{ text: 'Old entry', notes: ['SNOMED CT: 999999', 'Code not found'] }, 'Current']);
+  const inactive = createTerminology({ name: 'test', lookup: () => ({ found: true, active: false }), validateCode() {}, search() {} });
+  assert.deepEqual((await ROWS.record({ patient, terminology: inactive }))[0][0].notes, ['SNOMED CT: 999999', 'Inactive: needs review']);
   const [medicine] = await ROWS.medications({ patient, terminology: newMock() });
-  assert.deepEqual(medicine[2], { text: 'DEMO-M999', notes: ['Not in the medicines list'] });
+  assert.deepEqual(medicine, [
+    { text: 'Old medicine', notes: ['SNOMED CT: 999998', 'Not in the medicines list'] }, { text: 'None', notes: ['Ceased'] },
+  ]);
+});
+
+test('an entry with no code says why, and nothing is asked about it', async () => {
+  const terminology = newMock();
+  const patient = {
+    problems: [{ text: 'A treatment', whyNoCode: 'the list covers conditions', status: 'current' }],
+    medications: [{ text: 'A brand', code: '21393011000036106', codeNote: 'The brand is left out.', directions: 'None', status: 'current' }],
+  };
+  assert.deepEqual(await ROWS.record({ patient, terminology }),
+    [[{ text: 'A treatment', notes: ['No code: the list covers conditions'] }, 'Current']]);
+  assert.equal(terminology.calls.length, 0);
+  const [[medicine]] = await ROWS.medications({ patient, terminology });
+  assert.deepEqual(medicine.notes, ['SNOMED CT: 21393011000036106', 'Coded term: Testosterone undecanoate', 'The brand is left out.']);
 });
 
 test('ages and appointment days', () => {

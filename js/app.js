@@ -114,7 +114,7 @@ function renderTable(view, rows) {
   return el(
     'table',
     {},
-    el('caption', {}, 'Made-up data with placeholder codes'),
+    el('caption', {}, view.caption),
     el('thead', {}, el('tr', {}, ...view.columns.map((c) => el('th', { scope: 'col' }, c)))),
     el('tbody', {}, ...rows.map((row) => el('tr', {}, ...row.map(renderCell)))),
   );
@@ -178,10 +178,11 @@ function renderTeaching(viewId, approachId) {
   const section = (heading, ...body) => [el('h3', {}, heading), ...body];
   teachingTitle.textContent = `How this works: ${APPROACHES[approachId].label}`;
   teachingBody.replaceChildren(
-    el('p', { className: 'status' }, 'Not connected to a server yet. All three approaches get the same made-up answers for now.'),
+    el('p', { className: 'status' }, 'Not connected to a server yet. All three approaches get the same answers from a small stored list for now.'),
     ...section('What was called just now', el('p', { id: 'called' }, 'Waiting for an answer.')),
     ...section('What this approach will call', el('p', {}, view.calls[approachId])),
     ...section('Why', el('p', {}, view.why)),
+    ...(view.matching ? section('How the codes were chosen', ...view.matching.map((text) => el('p', {}, text))) : []),
     ...(view.details ? section('Patient details', ...view.details.map((text) => el('p', {}, text))) : []),
     ...section('Trade-off', el('p', {}, APPROACHES[approachId].tradeoff)),
     ...section(

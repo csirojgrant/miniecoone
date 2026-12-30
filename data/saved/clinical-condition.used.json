@@ -1,0 +1,209 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "11687002"
+          },
+          {
+            "code": "13645005"
+          },
+          {
+            "code": "195967001"
+          },
+          {
+            "code": "21897009"
+          },
+          {
+            "code": "239873007"
+          },
+          {
+            "code": "26929004"
+          },
+          {
+            "code": "279039007"
+          },
+          {
+            "code": "312894000"
+          },
+          {
+            "code": "35489007"
+          },
+          {
+            "code": "37796009"
+          },
+          {
+            "code": "38341003"
+          },
+          {
+            "code": "40930008"
+          },
+          {
+            "code": "43116000"
+          },
+          {
+            "code": "433144002"
+          },
+          {
+            "code": "44054006"
+          },
+          {
+            "code": "49436004"
+          },
+          {
+            "code": "5913000"
+          },
+          {
+            "code": "64859006"
+          },
+          {
+            "code": "77386006"
+          },
+          {
+            "code": "84114007"
+          },
+          {
+            "code": "87522002"
+          }
+        ],
+        "valueSet": [
+          "https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1"
+        ]
+      }
+    ]
+  },
+  "expansion": {
+    "identifier": "urn:uuid:2c491317-fe5a-4355-946f-2f573320dfbc",
+    "timestamp": "2026-12-31T05:48:33+10:00",
+    "total": 21,
+    "parameter": [
+      {
+        "name": "used-codesystem",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      },
+      {
+        "name": "version",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      },
+      {
+        "name": "displayLanguage",
+        "valueCode": "*"
+      },
+      {
+        "name": "used-valueset",
+        "valueUri": "https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1|1.0.2"
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "11687002",
+        "display": "Gestational diabetes mellitus"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "13645005",
+        "display": "COPD"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "195967001",
+        "display": "Asthma"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "21897009",
+        "display": "Generalised anxiety disorder"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "239873007",
+        "display": "Osteoarthritis of knee"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "26929004",
+        "display": "Alzheimer's disease"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "279039007",
+        "display": "Low back pain"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "312894000",
+        "display": "Osteopenia"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "35489007",
+        "display": "Depression"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "37796009",
+        "display": "Migraine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "38341003",
+        "display": "Hypertension"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "40930008",
+        "display": "Hypothyroidism"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "43116000",
+        "display": "Eczema"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "433144002",
+        "display": "Chronic kidney disease stage 3"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "44054006",
+        "display": "Type 2 diabetes"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "49436004",
+        "display": "Atrial fibrillation"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "5913000",
+        "display": "Fracture of neck of femur"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "64859006",
+        "display": "Osteoporosis"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "77386006",
+        "display": "Pregnant"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "84114007",
+        "display": "Heart failure"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "87522002",
+        "display": "Iron deficiency anaemia"
+      }
+    ]
+  }
+}

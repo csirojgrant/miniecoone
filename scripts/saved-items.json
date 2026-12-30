@@ -10,8 +10,8 @@
     { "name": "australian-pronouns", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1", "members": true },
     { "name": "australian-indigenous-status", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-indigenous-status-1", "members": true },
     { "name": "australian-indigenous-status-codes", "server": "tx", "type": "CodeSystem", "url": "https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1" },
-    { "name": "clinical-condition", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1", "members": false },
-    { "name": "australian-medication", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1", "members": false },
-    { "name": "reason-for-encounter", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1", "members": false }
+    { "name": "clinical-condition", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1", "members": false, "usedBy": "problems" },
+    { "name": "australian-medication", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1", "members": false, "usedBy": "medications" },
+    { "name": "reason-for-encounter", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1", "members": false, "usedBy": "visitReasons" }
   ]
 }

@@ -40,6 +40,9 @@ changed since the last save. It only reads from the servers.
   content last changed, not the date it was last checked.
 - `<name>.json` is the resource as the server holds it. `<name>.expansion.json` is its members, kept only for
   lists marked `members: true`. Never mark a large list that way.
+- `<name>.used.json` holds only the members of a large list that the patients use, for lists with `usedBy`. Run the
+  script again after changing a code in `data/patients.json`. This check is a POST, because the question is itself a
+  ValueSet, but it stores nothing on the server.
 - An item that is missing, empty or refused is reported as failed, and its saved copy is kept.
 - The site does not read these files yet. The cached provider will.
 

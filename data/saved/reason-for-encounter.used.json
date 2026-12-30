@@ -1,0 +1,105 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1304231001"
+          },
+          {
+            "code": "170742000"
+          },
+          {
+            "code": "171149006"
+          },
+          {
+            "code": "182836005"
+          },
+          {
+            "code": "243788004"
+          },
+          {
+            "code": "275908000"
+          },
+          {
+            "code": "401061005"
+          },
+          {
+            "code": "424619006"
+          }
+        ],
+        "valueSet": [
+          "https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1"
+        ]
+      }
+    ]
+  },
+  "expansion": {
+    "identifier": "urn:uuid:e8795e15-9cc7-4673-a877-4ddd7b8483ec",
+    "timestamp": "2026-12-31T05:48:36+10:00",
+    "total": 8,
+    "parameter": [
+      {
+        "name": "used-codesystem",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      },
+      {
+        "name": "version",
+        "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
+      },
+      {
+        "name": "displayLanguage",
+        "valueCode": "*"
+      },
+      {
+        "name": "used-valueset",
+        "valueUri": "https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1|1.0.0"
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "1304231001",
+        "display": "Discussion about result of investigation"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "170742000",
+        "display": "Diabetic monitoring"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "171149006",
+        "display": "Cervical screen"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "182836005",
+        "display": "Review of medicine"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "243788004",
+        "display": "Child health check"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "275908000",
+        "display": "Asthma monitoring"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "401061005",
+        "display": "Mental health review"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "424619006",
+        "display": "Prenatal visit"
+      }
+    ]
+  }
+}

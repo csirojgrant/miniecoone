@@ -1,4 +1,4 @@
-// Wording for the views and the teaching panel, and the placeholder formulary. No real codes.
+// Wording for the views and the teaching panel, and the placeholder formulary.
 
 export const APPROACHES = {
   live: {
@@ -43,7 +43,8 @@ export const VIEWS = {
     label: 'Appointments',
     title: 'Upcoming appointments',
     intro: 'Who is coming in, and the coded reason for each visit.',
-    columns: ['When', 'Patient', 'Reason for visit', 'Code'],
+    columns: ['When', 'Patient', 'Reason for visit'],
+    caption: 'Made-up patients with SNOMED CT-AU codes',
     empty: 'No upcoming appointments.',
     calls: {
       live: 'Will search a value set of visit reasons on the server as the user types (ValueSet $expand).',
@@ -51,12 +52,18 @@ export const VIEWS = {
       mapped: 'Will look up the clinic’s own booking reason in a local map table. No server call.',
     },
     why: 'A coded reason lets the clinic group and count visits without relying on free text.',
+    matching: [
+      'Each reason was matched by hand to the national Reason for Encounter list. Some codes are broader than the ' +
+        'clinic’s words, and the note under the reason says what was lost.',
+      'Heart failure review has no code. The nearest terms all add something the clinic did not record.',
+    ],
   },
   record: {
     label: 'Patient record',
     title: 'Patient record',
     intro: 'One patient’s problem list, with a code for each problem.',
-    columns: ['Problem', 'Status', 'Code'],
+    columns: ['Problem', 'Status'],
+    caption: 'Made-up patients with SNOMED CT-AU codes',
     empty: 'No problems recorded for this patient.',
     onePatient: true,
     calls: {
@@ -65,6 +72,12 @@ export const VIEWS = {
       mapped: 'Will show the local problem name and the national code that the map links it to.',
     },
     why: 'A shared code keeps a problem’s meaning when the record is searched or sent elsewhere.',
+    matching: [
+      'Each problem was matched by hand to the national Clinical Condition list. The record keeps its own words, and ' +
+        'the coded term shows underneath when it differs.',
+      'Gender-affirming hormone therapy has no code. It is a treatment, and choosing a condition instead would record ' +
+        'something nobody said.',
+    ],
     details: [
       'Sex at birth, gender, pronouns and Indigenous status have real national codes in every approach. ' +
         'They come from a small local map, checked against saved copies of the national lists, so no call is made.',
@@ -78,7 +91,8 @@ export const VIEWS = {
     label: 'Medications',
     title: 'Medications',
     intro: 'What one patient is taking, linked to a medicine code.',
-    columns: ['Medicine', 'Directions', 'Code'],
+    columns: ['Medicine', 'Directions'],
+    caption: 'Made-up patients with AMT codes',
     empty: 'No medicines recorded for this patient.',
     onePatient: true,
     calls: {
@@ -87,12 +101,19 @@ export const VIEWS = {
       mapped: 'Will translate the local medicine name to a national code using a local map table.',
     },
     why: 'Medicines need a code at the right level of detail, and that level differs by use case.',
+    matching: [
+      'Each medicine was matched by hand to the national Australian Medication list, and coded only as far as the record is ' +
+        'known. Panadol Osteo has a brand code. Testosterone has only a medicine name, because an ampoule and a vial both fit.',
+      'Priya’s Ventolin and Arthur’s salbutamol share one code, because two Ventolin inhalers fit and the record does not ' +
+        'say which. That is good for finding everyone on salbutamol, but not for supplying a brand.',
+    ],
   },
   library: {
     label: 'Medication library',
     title: 'Medication library',
     intro: 'The local formulary, and how each item links to the national medicines terminology.',
     columns: ['Local item', 'Linked to', 'Code'],
+    caption: 'Made-up items with placeholder codes',
     empty: 'The library is empty.',
     calls: {
       live: 'Will ask the server how a product relates to its packs and ingredients (CodeSystem $lookup).',

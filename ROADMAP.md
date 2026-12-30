@@ -48,8 +48,9 @@ Mark tasks [x] only when the test passes.
 - [ ] Code ethnicity from the Australian Bureau of Statistics list (ASCCEG). Its website is closed until 9am on
       4 January 2027 (AEDT), so do not start before then (`/reference/patient-coding.md`).
       Test: every group is a code read from the publisher's own list, or says why it has none.
-- [ ] Code the problems, medicines and visit reasons from the AU Patient Summary value sets.
+- [x] Code the problems, medicines and visit reasons from the AU Patient Summary value sets.
       Test: every code is active and in its value set for a recorded release.
+      Two entries have no code, with the reason stated (`/reference/patient-coding.md`).
 - [x] Find the owner's set of concepts to exclude when moving through the AMT, held on the R4 server.
       Substance grouper exclusions, confirmed by the owner on 2026-12-25 (`/reference/terminology-server.md`).
 - [ ] Live provider, with the server address as a setting (`/reference/terminology-server.md`).

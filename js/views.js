@@ -4,15 +4,26 @@
 import { FORMULARY } from './content.js';
 import { addWorkingDays, fullName } from './patients.js';
 
-// Keeps the words in the record, and adds the terminology's term when it is worded differently.
-function termCell(recorded, { display }, ...notes) {
-  if (display && display.toLowerCase() !== recorded.toLowerCase()) notes.push(`Coded term: ${display}`);
-  return { text: recorded, notes };
+const INACTIVE = 'Inactive: needs review';
+
+// Keeps the words in the record, with the code underneath so a long one fits on a phone. Then the terminology's
+// term when it is worded differently, and anything a reader should know about the choice of code.
+function termCell({ text, code, codeNote, whyNoCode }, { display, active }, known, unknownNote) {
+  if (!code) return { text, notes: [`No code: ${whyNoCode}`] };
+  const notes = [`SNOMED CT: ${code}`];
+  if (!known) notes.push(unknownNote);
+  else if (!active) notes.push(INACTIVE);
+  if (display && display.toLowerCase() !== text.toLowerCase()) notes.push(`Coded term: ${display}`);
+  if (codeNote) notes.push(codeNote);
+  return { text, notes };
 }
+
+// An entry with no code has nothing to ask about.
+const ask = async (code, question) => (code ? question(code) : {});
 
 function codeCell(code, known, active, unknownNote) {
   if (!known) return { text: code, notes: [unknownNote] };
-  return { text: code, notes: active ? [] : ['Inactive: needs review'] };
+  return { text: code, notes: active ? [] : [INACTIVE] };
 }
 
 const day = new Intl.DateTimeFormat('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -23,34 +34,33 @@ export const ROWS = {
       .flatMap((patient) => patient.appointments.map((appointment) => ({ patient, ...appointment })))
       .sort((a, b) => a.workingDaysAhead - b.workingDaysAhead || a.time.localeCompare(b.time));
     return Promise.all(booked.map(async ({ patient, workingDaysAhead, time, reason }) => {
-      const answer = await terminology.lookup(reason.code);
+      const answer = await ask(reason.code, terminology.lookup);
       return [
         { text: day.format(addWorkingDays(today, workingDaysAhead)), notes: [time] },
         fullName(patient),
-        termCell(reason.text, answer),
-        codeCell(reason.code, answer.found, answer.active, 'Code not found'),
+        termCell(reason, answer, answer.found, 'Code not found'),
       ];
     }));
   },
 
   record({ patient, terminology }) {
-    return Promise.all(patient.problems.map(async ({ text, code, status }) => {
-      const answer = await terminology.lookup(code);
+    return Promise.all(patient.problems.map(async (problem) => {
+      const { code, status } = problem;
+      const answer = await ask(code, terminology.lookup);
       return [
-        termCell(text, answer),
+        termCell(problem, answer, answer.found, 'Code not found'),
         status === 'current' ? 'Current' : 'Resolved',
-        codeCell(code, answer.found, answer.active, 'Code not found'),
       ];
     }));
   },
 
   medications({ patient, terminology }) {
-    return Promise.all(patient.medications.map(async ({ text, code, directions, status }) => {
-      const answer = await terminology.validateCode(code, 'medicines');
+    return Promise.all(patient.medications.map(async (medicine) => {
+      const { code, directions, status } = medicine;
+      const answer = await ask(code, (known) => terminology.validateCode(known, 'medicines'));
       return [
-        termCell(text, answer, ...(status === 'ceased' ? ['Ceased'] : [])),
-        directions,
-        codeCell(code, answer.valid, answer.active, 'Not in the medicines list'),
+        termCell(medicine, answer, answer.valid, 'Not in the medicines list'),
+        { text: directions, notes: status === 'ceased' ? ['Ceased'] : [] },
       ];
     }));
   },

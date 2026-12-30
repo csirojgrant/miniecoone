@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import Ajv from 'ajv/dist/2020.js';
+import { codesUsed } from '../scripts/save-terminology.js';
 
 const load = async (name) => JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url)));
 const patients = await load('patients.json');
@@ -22,9 +23,11 @@ test('patients match the schema', () => {
   assert.ok(validate(patients), JSON.stringify(validate.errors, null, 2));
 });
 
-test('the schema rejects a real-looking code, an extra field and a missing gender', () => {
+test('the schema rejects a placeholder code, no code without a reason, an extra field and a missing gender', () => {
   const broken = [
-    (p) => { p.problems[0].code = '12345678'; },
+    (p) => { p.problems[0].code = 'DEMO-P1'; },
+    (p) => { delete p.problems[0].code; },
+    (p) => { p.problems[0].whyNoCode = 'it also has a code'; },
     (p) => { p.phone = '000'; },
     (p) => { delete p.gender; },
   ];
@@ -82,20 +85,50 @@ test('histories run from empty to complex', () => {
   some('more than one appointment', (p) => p.appointments.length > 1);
 });
 
-test('each placeholder code has one meaning, and some are shared between patients', () => {
-  const meanings = new Map();
+// Roadmap test: every code is active and in its value set for a recorded release.
+test('every problem, medicine and visit reason is an active code from its value set, or says why it has none', async () => {
+  const { items } = await load('saved/index.json');
+  const { items: listed } = JSON.parse(await readFile(new URL('../scripts/saved-items.json', import.meta.url)));
+  const { concepts } = await load('mock-terminology.json');
+  const used = codesUsed(patients);
+  const shownAs = { problems: 'problems', medications: 'medicines', visitReasons: 'visit-reasons' };
+  assert.deepEqual(listed.flatMap((item) => item.usedBy ?? []).sort(), Object.keys(used).sort());
+  for (const { name, url, usedBy } of listed.filter((item) => item.usedBy)) {
+    const entry = items.find((item) => item.name === name);
+    assert.match(entry.release, /^\d{8}$/, name);
+    const saved = await load(`saved/${entry.used}`);
+    const [{ system, valueSet }] = saved.compose.include;
+    assert.deepEqual([system, valueSet], ['http://snomed.info/sct', [url]], name);
+    const releases = saved.expansion.parameter.filter((p) => p.name === 'used-codesystem').map((p) => p.valueUri);
+    assert.deepEqual(releases, entry.codeSystems, `${name}: checked against another release`);
+    const members = saved.expansion.contains;
+    assert.deepEqual(members.map((m) => m.code).sort(), used[usedBy], `${name}: run npm run save-terminology`);
+    assert.deepEqual(members.filter((m) => m.inactive), [], `${name} has inactive codes`);
+    // What the site shows is the saved term.
+    assert.deepEqual(
+      concepts.filter((c) => c.valueSet === shownAs[usedBy]).map(({ code, display }) => `${code} ${display}`).sort(),
+      members.map(({ code, display }) => `${code} ${display}`).sort(), name);
+  }
+});
+
+test('the same words always get the same code and note, and some codes are shared between patients', () => {
+  const choices = new Map();
+  const wordings = new Map();
   const owners = new Map();
   for (const p of patients) {
-    for (const { code, text } of [...p.problems, ...p.medications, ...p.appointments.map((a) => a.reason)]) {
-      assert.equal(meanings.get(code) ?? text, text, `${code} has two meanings`);
-      meanings.set(code, text);
+    for (const { text, code, codeNote, whyNoCode } of [...p.problems, ...p.medications, ...p.appointments.map((a) => a.reason)]) {
+      const choice = JSON.stringify({ code, codeNote, whyNoCode });
+      assert.equal(choices.get(text) ?? choice, choice, `${text} is coded in two ways`);
+      choices.set(text, choice);
+      if (!code) continue;
+      wordings.set(code, (wordings.get(code) ?? new Set()).add(text));
       owners.set(code, (owners.get(code) ?? new Set()).add(p.id));
     }
   }
-  assert.equal(new Set(meanings.values()).size, meanings.size, 'one meaning has two codes');
-  for (const kind of ['P', 'M']) {
-    assert.ok([...owners].some(([code, ids]) => code.startsWith(`DEMO-${kind}`) && ids.size > 1), `no shared ${kind} code`);
-  }
+  // Two wordings under one code is a deliberate example. Any other could be a mistake.
+  assert.deepEqual([...wordings.values()].filter((texts) => texts.size > 1).map((texts) => [...texts]),
+    [['Ventolin 100 microgram inhaler', 'Salbutamol 100 microgram inhaler']]);
+  assert.ok([...owners.values()].some((ids) => ids.size > 1));
 });
 
 // Roadmap test: every value is a code from its value set, or a stated reason for having none.

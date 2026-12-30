@@ -8,6 +8,24 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2026-12-31
+- Done: problems, medicines and visit reasons now use real SNOMED CT-AU codes, including AMT codes for the medicines.
+  Every code is active and in its national list for release 20261231, checked on tx.
+  - 47 of the 49 different entries have a code. "Gender-affirming hormone therapy" and "Heart failure review" have none,
+    and the screen says why.
+  - Where a code is broader than the record, or a choice was made, a note says so. The full list and the rule
+    used are in `/reference/patient-coding.md`.
+  - The code now sits under the words instead of in its own column, because AMT codes were too wide for a small phone.
+  - `npm run save-terminology` also saves and compares the codes the patients use.
+- Tests: `npm test`, 72 of 72 pass (3 new, 69 existing, some updated for real codes). Chromium only. A second save run
+  reported no changes.
+- Limits: all three approaches still share one small stored list. The medication library still has placeholders.
+- Next: Phase 2, the live provider. Ethnicity stays blocked until the ABS website reopens on 4 January 2027.
+- Waiting on owner: nothing blocks the next session, and no gate is open. Please check when convenient:
+  - Is Ventolin right as salbutamol without the brand? It keeps the record honest, but loses the brand in the code.
+    Recommendation: keep it, because it shows how the best code depends on the use.
+  - A clinician should check the matches before the site is published.
+
 ## 2026-12-30
 - Done: the patient details now use real codes, shown in the patient record: sex at birth, gender, pronouns and
   Indigenous status. `data/patient-coding.json` links the local answers to the national lists saved from tx.

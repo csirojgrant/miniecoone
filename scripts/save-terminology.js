@@ -1,5 +1,5 @@
 // Saves the terminology resources the demonstrator depends on, and reports what changed since the last
-// save. Every call is a GET, so nothing is written to the server. See /reference/save-and-restore.md.
+// save. Every call only reads, so nothing is written to the server. See /reference/save-and-restore.md.
 //
 //   npm run save-terminology            save, and report changes
 //   npm run save-terminology -- --check report changes without saving
@@ -7,7 +7,8 @@
 //                                       report how the saved copies differ from another server, without saving
 //
 // What to save, and which server each item comes from, is listed in saved-items.json. Lists marked `members: false` are too large for this
-// repository, so only their definition and number of concepts are kept.
+// repository, so only their definition, their number of concepts, and the members that the patients use are kept.
+// `usedBy` names the part of the patient records that uses the list.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,10 +22,11 @@ const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 const keyOf = ({ system, code }) => `${system}|${code}`;
 
 // Waits and tries again when the server is busy (HTTP 429). Any other failure is reported at once.
-async function getJson(url, { fetchFn, pause }) {
+async function getJson(url, { fetchFn, pause, body }) {
   for (let attempt = 1; ; attempt += 1) {
     const response = await fetchFn(url, {
-      headers: { accept: 'application/fhir+json' },
+      headers: { accept: 'application/fhir+json', ...(body && { 'content-type': 'application/fhir+json' }) },
+      ...(body && { method: 'POST', body: JSON.stringify(body) }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (response.ok) return response.json();
@@ -48,6 +50,32 @@ async function readDefinition(server, { type, url }, version, options) {
   return { address, definition: await getJson(address, options) };
 }
 
+// The codes the patients use from each large list, in order.
+export function codesUsed(patients) {
+  const collect = (pick) => [...new Set(patients.flatMap(pick).flatMap(({ code }) => code ?? []))].sort();
+  return {
+    problems: collect((p) => p.problems),
+    medications: collect((p) => p.medications),
+    visitReasons: collect((p) => p.appointments.map(({ reason }) => reason)),
+  };
+}
+
+// Asks which of these codes are in the value set. One that is not is left out of the answer, and one that is
+// inactive is marked. This is a POST because the question is a ValueSet, but it stores nothing on the server.
+async function fetchUsed(server, { url }, codes, options) {
+  const compose = { include: [{ system: SNOMED, concept: codes.map((code) => ({ code })), valueSet: [url] }] };
+  const answer = await getJson(`${server}/ValueSet/$expand`, {
+    ...options,
+    body: {
+      resourceType: 'Parameters',
+      parameter: [{ name: 'valueSet', resource: { resourceType: 'ValueSet', status: 'draft', compose } }],
+    },
+  });
+  if (!answer.expansion?.contains?.length) throw new Error(`none of the codes used are in ${url}`);
+  const contains = answer.expansion.contains.toSorted((a, b) => a.code.localeCompare(b.code));
+  return { resourceType: 'ValueSet', status: 'draft', compose, expansion: { ...answer.expansion, contains } };
+}
+
 async function fetchValueSet(server, item, options) {
   const query = new URLSearchParams({ url: item.url, ...(!item.members && { count: '0' }) });
   const expanded = await getJson(`${server}/ValueSet/$expand?${query}`, options);
@@ -61,7 +89,8 @@ async function fetchValueSet(server, item, options) {
     .filter((p) => p.name === 'used-codesystem')
     .map((p) => p.valueUri)
     .sort();
-  return { address, definition, count: expansion.total, codeSystems, expanded: item.members ? expanded : undefined };
+  const used = item.usedBy && await fetchUsed(server, item, options.used[item.usedBy], options);
+  return { address, definition, count: expansion.total, codeSystems, expanded: item.members ? expanded : undefined, used };
 }
 
 async function fetchCodeSystem(server, item, options) {
@@ -122,6 +151,11 @@ function compareItem(before, after) {
       ? compareMembers(before.expanded.expansion.contains, after.expanded.expansion.contains)
       : ['members saved for the first time']));
   }
+  if (after.used) {
+    changes.push(...(before.used
+      ? compareMembers(before.used.expansion.contains, after.used.expansion.contains)
+      : ['members the patients use saved for the first time']));
+  }
   return changes;
 }
 
@@ -138,17 +172,18 @@ async function readSavedItem(directory, entry) {
   if (!entry) return undefined;
   const definition = await readSaved(directory, entry.definition);
   const expanded = entry.expansion && await readSaved(directory, entry.expansion);
+  const used = entry.used && await readSaved(directory, entry.used);
   if (!definition || (entry.expansion && !expanded)) return undefined;
-  return { entry, definition, expanded };
+  return { entry, definition, expanded, used };
 }
 
 const toText = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 // Returns one { name, changes } or { name, error } for each item. An item that fails keeps its saved copy,
 // and an item that has not changed is left alone, including its date. `servers` gives the address for each
-// server name used in `items`.
+// server name used in `items`, and `used` the codes for each `usedBy` name.
 export async function saveTerminology({
-  servers, items, directory, today, check = false, fetchFn = fetch, pause = wait,
+  servers, items, used: codes, directory, today, check = false, fetchFn = fetch, pause = wait,
 }) {
   const index = await readSaved(directory, 'index.json') ?? { items: [] };
   const entries = new Map(index.items.map((entry) => [entry.name, entry]));
@@ -160,7 +195,7 @@ export async function saveTerminology({
       const server = servers[item.server];
       if (!server) throw new Error(`no address for the server "${item.server}"`);
       const fetchItem = item.type === 'CodeSystem' ? fetchCodeSystem : fetchValueSet;
-      const { address, definition, count, codeSystems, expanded } = await fetchItem(server, item, { fetchFn, pause });
+      const { address, definition, count, codeSystems, expanded, used } = await fetchItem(server, item, { fetchFn, pause, used: codes });
       const entry = {
         name: item.name,
         type: item.type,
@@ -175,13 +210,15 @@ export async function saveTerminology({
         saved: today,
         definition: `${item.name}.json`,
         ...(expanded && { expansion: `${item.name}.expansion.json` }),
+        ...(used && { used: `${item.name}.used.json` }),
       };
-      const changes = compareItem(await readSavedItem(directory, entries.get(item.name)), { entry, definition, expanded });
+      const changes = compareItem(await readSavedItem(directory, entries.get(item.name)), { entry, definition, expanded, used });
       report.push({ name: item.name, count, changes });
       if (!changes.length) continue;
       entries.set(item.name, entry);
       files.set(entry.definition, definition);
       if (expanded) files.set(entry.expansion, expanded);
+      if (used) files.set(entry.used, used);
     } catch (error) {
       report.push({ name: item.name, error: error.message });
     }
@@ -225,9 +262,11 @@ export function describe(report) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({ options: { check: { type: 'boolean' }, against: { type: 'string' } } });
   const { servers, items } = JSON.parse(await readFile(new URL('saved-items.json', import.meta.url), 'utf8'));
+  const patients = JSON.parse(await readFile(new URL('../data/patients.json', import.meta.url), 'utf8'));
   const options = {
     servers,
     items,
+    used: codesUsed(patients),
     directory: fileURLToPath(new URL('../data/saved/', import.meta.url)),
     today: new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Brisbane' }).format(new Date()),
   };

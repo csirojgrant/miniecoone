@@ -1,10 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Synthetic patients",
-  "description": "Made-up patients for the demonstration. Codes for problems, medicines and visit reasons are placeholders. The local answers for patient details are linked to national codes in patient-coding.json.",
+  "description": "Made-up patients for the demonstration. Codes for problems, medicines and visit reasons are SNOMED CT-AU (http://snomed.info/sct), which includes the AMT. An entry has a code, or says why it has none. The local answers for patient details are linked to national codes in patient-coding.json.",
   "type": "array",
   "items": { "$ref": "#/$defs/patient" },
   "$defs": {
+    "code": { "type": "string", "pattern": "^[1-9][0-9]{5,17}$" },
+    "codeNote": { "description": "What the code leaves out or adds, for a reader.", "type": "string", "minLength": 1 },
+    "whyNoCode": { "type": "string", "minLength": 1 },
+    "coded": {
+      "type": "object",
+      "oneOf": [
+        { "type": "object", "required": ["code"] },
+        { "type": "object", "required": ["whyNoCode"], "not": { "type": "object", "required": ["codeNote"] } }
+      ]
+    },
     "patient": {
       "type": "object",
       "additionalProperties": false,
@@ -52,10 +62,13 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["text", "code", "status"],
+            "required": ["text", "status"],
+            "$ref": "#/$defs/coded",
             "properties": {
               "text": { "type": "string", "minLength": 1 },
-              "code": { "type": "string", "pattern": "^DEMO-P[0-9]+$" },
+              "code": { "$ref": "#/$defs/code" },
+              "codeNote": { "$ref": "#/$defs/codeNote" },
+              "whyNoCode": { "$ref": "#/$defs/whyNoCode" },
               "status": { "enum": ["current", "resolved"] }
             }
           }
@@ -65,10 +78,13 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["text", "code", "directions", "status"],
+            "required": ["text", "directions", "status"],
+            "$ref": "#/$defs/coded",
             "properties": {
               "text": { "type": "string", "minLength": 1 },
-              "code": { "type": "string", "pattern": "^DEMO-M[0-9]+$" },
+              "code": { "$ref": "#/$defs/code" },
+              "codeNote": { "$ref": "#/$defs/codeNote" },
+              "whyNoCode": { "$ref": "#/$defs/whyNoCode" },
               "directions": { "type": "string", "minLength": 1 },
               "status": { "enum": ["current", "ceased"] }
             }
@@ -90,10 +106,13 @@
               "reason": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["text", "code"],
+                "required": ["text"],
+                "$ref": "#/$defs/coded",
                 "properties": {
                   "text": { "type": "string", "minLength": 1 },
-                  "code": { "type": "string", "pattern": "^DEMO-R[0-9]+$" }
+                  "code": { "$ref": "#/$defs/code" },
+                  "codeNote": { "$ref": "#/$defs/codeNote" },
+                  "whyNoCode": { "$ref": "#/$defs/whyNoCode" }
                 }
               }
             }

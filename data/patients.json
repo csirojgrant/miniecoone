@@ -15,7 +15,7 @@
       {
         "workingDaysAhead": 1,
         "time": "09:00",
-        "reason": { "text": "Infant health check", "code": "DEMO-R1" }
+        "reason": { "text": "Infant health check", "code": "243788004", "codeNote": "The code covers children of any age." }
       }
     ]
   },
@@ -30,18 +30,18 @@
     "indigenousStatus": "neither",
     "ethnicity": ["Indian"],
     "problems": [
-      { "text": "Asthma", "code": "DEMO-P1", "status": "current" },
-      { "text": "Eczema", "code": "DEMO-P2", "status": "current" }
+      { "text": "Asthma", "code": "195967001", "status": "current" },
+      { "text": "Eczema", "code": "43116000", "status": "current" }
     ],
     "medications": [
-      { "text": "Ventolin 100 microgram inhaler", "code": "DEMO-M1", "directions": "2 puffs with a spacer when needed", "status": "current" },
-      { "text": "Fluticasone propionate 50 microgram inhaler", "code": "DEMO-M2", "directions": "1 puff twice a day with a spacer", "status": "current" }
+      { "text": "Ventolin 100 microgram inhaler", "code": "22940011000036103", "codeNote": "Two Ventolin inhalers fit, so the code leaves out the brand.", "directions": "2 puffs with a spacer when needed", "status": "current" },
+      { "text": "Fluticasone propionate 50 microgram inhaler", "code": "23151011000036103", "codeNote": "It is used with a spacer, so this is not the powder inhaler.", "directions": "1 puff twice a day with a spacer", "status": "current" }
     ],
     "appointments": [
       {
         "workingDaysAhead": 2,
         "time": "15:45",
-        "reason": { "text": "Asthma review", "code": "DEMO-R2" }
+        "reason": { "text": "Asthma review", "code": "275908000", "codeNote": "The list’s asthma reviews are annual or for medicines, which would say more than the record." }
       }
     ]
   },
@@ -56,22 +56,22 @@
     "indigenousStatus": "both",
     "ethnicity": ["Australian"],
     "problems": [
-      { "text": "Generalised anxiety disorder", "code": "DEMO-P3", "status": "current" },
-      { "text": "Iron deficiency anaemia", "code": "DEMO-P4", "status": "resolved" }
+      { "text": "Generalised anxiety disorder", "code": "21897009", "status": "current" },
+      { "text": "Iron deficiency anaemia", "code": "87522002", "status": "resolved" }
     ],
     "medications": [
-      { "text": "Ferrous sulfate 325 mg tablet", "code": "DEMO-M3", "directions": "1 tablet once a day", "status": "ceased" }
+      { "text": "Ferrous sulfate 325 mg tablet", "code": "62023011000036106", "codeNote": "The list has this strength only as a modified release tablet.", "directions": "1 tablet once a day", "status": "ceased" }
     ],
     "appointments": [
       {
         "workingDaysAhead": 1,
         "time": "16:15",
-        "reason": { "text": "Mental health review", "code": "DEMO-R3" }
+        "reason": { "text": "Mental health review", "code": "401061005" }
       },
       {
         "workingDaysAhead": 11,
         "time": "16:15",
-        "reason": { "text": "Mental health review", "code": "DEMO-R3" }
+        "reason": { "text": "Mental health review", "code": "401061005" }
       }
     ]
   },
@@ -86,17 +86,17 @@
     "indigenousStatus": "torres-strait-islander",
     "ethnicity": ["Torres Strait Islander", "Irish"],
     "problems": [
-      { "text": "Gender-affirming hormone therapy", "code": "DEMO-P6", "status": "current" },
-      { "text": "Migraine", "code": "DEMO-P5", "status": "current" }
+      { "text": "Gender-affirming hormone therapy", "whyNoCode": "the list covers conditions, and this is a treatment", "status": "current" },
+      { "text": "Migraine", "code": "37796009", "status": "current" }
     ],
     "medications": [
-      { "text": "Testosterone undecanoate 1000 mg/4 mL injection", "code": "DEMO-M4", "directions": "1 injection every 12 weeks", "status": "current" }
+      { "text": "Testosterone undecanoate 1000 mg/4 mL injection", "code": "21393011000036106", "codeNote": "An ampoule and a vial both fit, so the code gives only the medicine name.", "directions": "1 injection every 12 weeks", "status": "current" }
     ],
     "appointments": [
       {
         "workingDaysAhead": 3,
         "time": "10:30",
-        "reason": { "text": "Cervical screening", "code": "DEMO-R4" }
+        "reason": { "text": "Cervical screening", "code": "171149006" }
       }
     ]
   },
@@ -111,17 +111,17 @@
     "indigenousStatus": "neither",
     "ethnicity": ["Chinese"],
     "problems": [
-      { "text": "Pregnancy", "code": "DEMO-P7", "status": "current" },
-      { "text": "Gestational diabetes", "code": "DEMO-P8", "status": "current" }
+      { "text": "Pregnancy", "code": "77386006", "status": "current" },
+      { "text": "Gestational diabetes", "code": "11687002", "status": "current" }
     ],
     "medications": [
-      { "text": "Folic acid 500 microgram + iodine 150 microgram tablet", "code": "DEMO-M5", "directions": "1 tablet once a day", "status": "current" }
+      { "text": "Folic acid 500 microgram + iodine 150 microgram tablet", "code": "1449811000168106", "directions": "1 tablet once a day", "status": "current" }
     ],
     "appointments": [
       {
         "workingDaysAhead": 2,
         "time": "11:00",
-        "reason": { "text": "Antenatal visit", "code": "DEMO-R5" }
+        "reason": { "text": "Antenatal visit", "code": "424619006" }
       }
     ]
   },
@@ -136,11 +136,11 @@
     "indigenousStatus": "not-stated",
     "ethnicity": "prefer-not-to-answer",
     "problems": [
-      { "text": "Depression", "code": "DEMO-P9", "status": "current" },
-      { "text": "Low back pain", "code": "DEMO-P10", "status": "resolved" }
+      { "text": "Depression", "code": "35489007", "status": "current" },
+      { "text": "Low back pain", "code": "279039007", "status": "resolved" }
     ],
     "medications": [
-      { "text": "Sertraline 50 mg tablet", "code": "DEMO-M6", "directions": "1 tablet once a day", "status": "current" }
+      { "text": "Sertraline 50 mg tablet", "code": "23599011000036100", "directions": "1 tablet once a day", "status": "current" }
     ],
     "appointments": []
   },
@@ -155,17 +155,17 @@
     "indigenousStatus": "neither",
     "ethnicity": "unknown",
     "problems": [
-      { "text": "Hypothyroidism", "code": "DEMO-P11", "status": "current" },
-      { "text": "Osteopenia", "code": "DEMO-P12", "status": "current" }
+      { "text": "Hypothyroidism", "code": "40930008", "status": "current" },
+      { "text": "Osteopenia", "code": "312894000", "status": "current" }
     ],
     "medications": [
-      { "text": "Levothyroxine 75 microgram tablet", "code": "DEMO-M7", "directions": "1 tablet once a day before breakfast", "status": "current" }
+      { "text": "Levothyroxine 75 microgram tablet", "code": "50999011000036104", "directions": "1 tablet once a day before breakfast", "status": "current" }
     ],
     "appointments": [
       {
         "workingDaysAhead": 4,
         "time": "08:30",
-        "reason": { "text": "Thyroid blood test results", "code": "DEMO-R6" }
+        "reason": { "text": "Thyroid blood test results", "code": "1304231001", "codeNote": "The code does not say which test." }
       }
     ]
   },
@@ -180,20 +180,20 @@
     "indigenousStatus": "neither",
     "ethnicity": ["Greek"],
     "problems": [
-      { "text": "Type 2 diabetes", "code": "DEMO-P13", "status": "current" },
-      { "text": "Hypertension", "code": "DEMO-P14", "status": "current" },
-      { "text": "Gender-affirming hormone therapy", "code": "DEMO-P6", "status": "current" }
+      { "text": "Type 2 diabetes", "code": "44054006", "status": "current" },
+      { "text": "Hypertension", "code": "38341003", "status": "current" },
+      { "text": "Gender-affirming hormone therapy", "whyNoCode": "the list covers conditions, and this is a treatment", "status": "current" }
     ],
     "medications": [
-      { "text": "Metformin 500 mg modified release tablet", "code": "DEMO-M8", "directions": "2 tablets with the evening meal", "status": "current" },
-      { "text": "Perindopril arginine 5 mg tablet", "code": "DEMO-M9", "directions": "1 tablet once a day", "status": "current" },
-      { "text": "Estradiol 50 microgram/24 hours patch", "code": "DEMO-M10", "directions": "1 patch twice a week", "status": "current" }
+      { "text": "Metformin 500 mg modified release tablet", "code": "23605011000036107", "directions": "2 tablets with the evening meal", "status": "current" },
+      { "text": "Perindopril arginine 5 mg tablet", "code": "21966011000036105", "directions": "1 tablet once a day", "status": "current" },
+      { "text": "Estradiol 50 microgram/24 hours patch", "code": "23638011000036107", "directions": "1 patch twice a week", "status": "current" }
     ],
     "appointments": [
       {
         "workingDaysAhead": 5,
         "time": "09:45",
-        "reason": { "text": "Diabetes review", "code": "DEMO-R7" }
+        "reason": { "text": "Diabetes review", "code": "170742000", "codeNote": "The list’s diabetes reviews are annual or for medicines, which would say more than the record." }
       }
     ]
   },
@@ -208,29 +208,29 @@
     "indigenousStatus": "neither",
     "ethnicity": ["English", "Scottish"],
     "problems": [
-      { "text": "Atrial fibrillation", "code": "DEMO-P15", "status": "current" },
-      { "text": "Heart failure", "code": "DEMO-P16", "status": "current" },
-      { "text": "Chronic kidney disease stage 3", "code": "DEMO-P17", "status": "current" },
-      { "text": "Hypertension", "code": "DEMO-P14", "status": "current" },
-      { "text": "Osteoarthritis of knee", "code": "DEMO-P18", "status": "current" }
+      { "text": "Atrial fibrillation", "code": "49436004", "status": "current" },
+      { "text": "Heart failure", "code": "84114007", "status": "current" },
+      { "text": "Chronic kidney disease stage 3", "code": "433144002", "status": "current" },
+      { "text": "Hypertension", "code": "38341003", "status": "current" },
+      { "text": "Osteoarthritis of knee", "code": "239873007", "status": "current" }
     ],
     "medications": [
-      { "text": "Apixaban 5 mg tablet", "code": "DEMO-M11", "directions": "1 tablet twice a day", "status": "current" },
-      { "text": "Bisoprolol 2.5 mg tablet", "code": "DEMO-M12", "directions": "1 tablet once a day", "status": "current" },
-      { "text": "Furosemide 40 mg tablet", "code": "DEMO-M13", "directions": "1 tablet each morning", "status": "current" },
-      { "text": "Perindopril arginine 5 mg tablet", "code": "DEMO-M9", "directions": "1 tablet once a day", "status": "current" },
-      { "text": "Panadol Osteo 665 mg tablet", "code": "DEMO-M14", "directions": "2 tablets up to three times a day when needed", "status": "current" }
+      { "text": "Apixaban 5 mg tablet", "code": "134251000036103", "directions": "1 tablet twice a day", "status": "current" },
+      { "text": "Bisoprolol 2.5 mg tablet", "code": "23281011000036106", "directions": "1 tablet once a day", "status": "current" },
+      { "text": "Furosemide 40 mg tablet", "code": "23106011000036104", "directions": "1 tablet each morning", "status": "current" },
+      { "text": "Perindopril arginine 5 mg tablet", "code": "21966011000036105", "directions": "1 tablet once a day", "status": "current" },
+      { "text": "Panadol Osteo 665 mg tablet", "code": "5848011000036106", "directions": "2 tablets up to three times a day when needed", "status": "current" }
     ],
     "appointments": [
       {
         "workingDaysAhead": 1,
         "time": "10:15",
-        "reason": { "text": "Heart failure review", "code": "DEMO-R8" }
+        "reason": { "text": "Heart failure review", "whyNoCode": "the list’s heart failure reviews are annual or for medicines, which would say more than the record" }
       },
       {
         "workingDaysAhead": 8,
         "time": "10:15",
-        "reason": { "text": "Medication review", "code": "DEMO-R9" }
+        "reason": { "text": "Medication review", "code": "182836005" }
       }
     ]
   },
@@ -245,22 +245,22 @@
     "indigenousStatus": "neither",
     "ethnicity": ["Italian"],
     "problems": [
-      { "text": "Chronic obstructive pulmonary disease", "code": "DEMO-P19", "status": "current" },
-      { "text": "Alzheimer disease", "code": "DEMO-P20", "status": "current" },
-      { "text": "Osteoporosis", "code": "DEMO-P21", "status": "current" },
-      { "text": "Fracture of neck of femur", "code": "DEMO-P22", "status": "resolved" }
+      { "text": "Chronic obstructive pulmonary disease", "code": "13645005", "status": "current" },
+      { "text": "Alzheimer disease", "code": "26929004", "status": "current" },
+      { "text": "Osteoporosis", "code": "64859006", "status": "current" },
+      { "text": "Fracture of neck of femur", "code": "5913000", "status": "resolved" }
     ],
     "medications": [
-      { "text": "Tiotropium 18 microgram inhalation capsule", "code": "DEMO-M16", "directions": "Inhale 1 capsule once a day", "status": "current" },
-      { "text": "Salbutamol 100 microgram inhaler", "code": "DEMO-M15", "directions": "2 puffs when needed", "status": "current" },
-      { "text": "Donepezil 10 mg tablet", "code": "DEMO-M17", "directions": "1 tablet at night", "status": "current" },
-      { "text": "Denosumab 60 mg/mL injection", "code": "DEMO-M18", "directions": "1 injection every 6 months", "status": "current" }
+      { "text": "Tiotropium 18 microgram inhalation capsule", "code": "23277011000036106", "directions": "Inhale 1 capsule once a day", "status": "current" },
+      { "text": "Salbutamol 100 microgram inhaler", "code": "22940011000036103", "directions": "2 puffs when needed", "status": "current" },
+      { "text": "Donepezil 10 mg tablet", "code": "22803011000036106", "directions": "1 tablet at night", "status": "current" },
+      { "text": "Denosumab 60 mg/mL injection", "code": "923985011000036108", "directions": "1 injection every 6 months", "status": "current" }
     ],
     "appointments": [
       {
         "workingDaysAhead": 6,
         "time": "14:00",
-        "reason": { "text": "Medication review", "code": "DEMO-R9" }
+        "reason": { "text": "Medication review", "code": "182836005" }
       }
     ]
   }

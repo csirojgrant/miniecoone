@@ -115,8 +115,9 @@
         "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
       ],
       "count": 133967,
-      "saved": "2026-12-28",
-      "definition": "clinical-condition.json"
+      "saved": "2026-12-31",
+      "definition": "clinical-condition.json",
+      "used": "clinical-condition.used.json"
     },
     {
       "name": "australian-medication",
@@ -131,8 +132,9 @@
         "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
       ],
       "count": 173028,
-      "saved": "2026-12-28",
-      "definition": "australian-medication.json"
+      "saved": "2026-12-31",
+      "definition": "australian-medication.json",
+      "used": "australian-medication.used.json"
     },
     {
       "name": "reason-for-encounter",
@@ -147,8 +149,9 @@
         "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20261231"
       ],
       "count": 199048,
-      "saved": "2026-12-28",
-      "definition": "reason-for-encounter.json"
+      "saved": "2026-12-31",
+      "definition": "reason-for-encounter.json",
+      "used": "reason-for-encounter.used.json"
     }
   ]
 }
