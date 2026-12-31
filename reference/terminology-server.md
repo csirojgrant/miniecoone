@@ -23,6 +23,21 @@ Alternative: `https://tx.ontoserver.csiro.au/fhir`.
 - Wait and retry on HTTP 429. No page may depend on the server alone: the cached provider is the fallback.
 - In the daily check, a 429 or a timeout means "try later", not a content fault.
 
+## How the live approach works (2027-01-01)
+The addresses are in `js/providers/settings.js`, for the site and the scripts. Appointments, patient record and
+medications ask tx first, then r4 if tx cannot answer. The medication library stays on placeholders.
+
+- Each call has 10 seconds, and at most four run at once. HTTP 429 is tried three times, waiting 2 then 4 seconds, or
+  as long as the server asks, up to 10 seconds.
+- Neither server lets a page read `Retry-After`, because it is not in `Access-Control-Expose-Headers`. In a browser our
+  own waits apply.
+- HTTP 404 has two meanings: an unknown code, which is an answer, and a list or code system that is not
+  there, which is a fault. The code `invalid-code` in the reply marks the first. Without this check, a wiped
+  server would make every code look unknown.
+- `ValueSet/$validate-code` says no for an inactive medicine, because the national list leaves inactive codes out. It also
+  returns `inactive`, so the screen shows both.
+- `npm run record-live` saves the real answers to `tests/recorded/live.json`, and the tests replay them.
+
 ## National lists come from tx
 On 2026-12-27 the owner chose the reference sets and value sets that are openly available under the general licence
 at the tx address, including their LOINC content. LOINC.org needs its own client ID and secret, so using it directly

@@ -3,6 +3,7 @@
 export const APPROACHES = {
   live: {
     label: 'Live FHIR calls',
+    built: true,
     tradeoff:
       'Answers match whatever version the server holds, with nothing to maintain locally. ' +
       'The view depends on the network and the server, so it needs a clear message when either fails.',
@@ -19,6 +20,26 @@ export const APPROACHES = {
       'Staff keep their familiar local terms. Someone has to build and maintain the map, and ' +
       'a map that suits one use case can be wrong for another.',
   },
+};
+
+// Shown when no server could answer, by the reason the last one gave. See providers/error.js.
+export const FAILURES = {
+  unreachable: 'The terminology server could not be reached. Check your connection and reload the page.',
+  timeout: 'The terminology server took too long to answer. Reload the page to try again.',
+  busy: 'The terminology server is busy, and still was after waiting. Try again in a few minutes.',
+  missing: 'The terminology server answered, but it does not hold the national list needed here.',
+  refused: 'The terminology server refused the request or had a fault. Try again later.',
+  unusable: 'The terminology server sent a reply that could not be read. Try again later.',
+};
+
+// The same reasons in a few words, for the teaching panel.
+export const FAILURE_NOTES = {
+  unreachable: 'could not be reached',
+  timeout: 'took too long',
+  busy: 'was busy, even after waiting',
+  missing: 'does not hold the list',
+  refused: 'refused the request or had a fault',
+  unusable: 'sent a reply that could not be read',
 };
 
 export const DEFAULT_APPROACH = 'live';
@@ -47,7 +68,7 @@ export const VIEWS = {
     caption: 'Made-up patients with SNOMED CT-AU codes',
     empty: 'No upcoming appointments.',
     calls: {
-      live: 'Will search a value set of visit reasons on the server as the user types (ValueSet $expand).',
+      live: 'Asks the server for the preferred term and status of each booked reason (CodeSystem $lookup).',
       cached: 'Will search a stored copy of the visit reasons value set. No server call.',
       mapped: 'Will look up the clinic’s own booking reason in a local map table. No server call.',
     },
@@ -67,7 +88,7 @@ export const VIEWS = {
     empty: 'No problems recorded for this patient.',
     onePatient: true,
     calls: {
-      live: 'Will ask the server for the preferred term and status of each code (CodeSystem $lookup).',
+      live: 'Asks the server for the preferred term and status of each code (CodeSystem $lookup).',
       cached: 'Will read the term and status of each code from a stored copy. No server call.',
       mapped: 'Will show the local problem name and the national code that the map links it to.',
     },
@@ -96,7 +117,7 @@ export const VIEWS = {
     empty: 'No medicines recorded for this patient.',
     onePatient: true,
     calls: {
-      live: 'Will check each medicine code against a value set on the server (ValueSet $validate-code).',
+      live: 'Asks the server whether each medicine code is in the national Australian Medication list (ValueSet $validate-code).',
       cached: 'Will check each medicine code against a stored copy and flag any inactive code for review.',
       mapped: 'Will translate the local medicine name to a national code using a local map table.',
     },
@@ -115,6 +136,8 @@ export const VIEWS = {
     columns: ['Local item', 'Linked to', 'Code'],
     caption: 'Made-up items with placeholder codes',
     empty: 'The library is empty.',
+    // No server knows the made-up codes, so every approach uses the stored list for now.
+    placeholders: true,
     calls: {
       live: 'Will ask the server how a product relates to its packs and ingredients (CodeSystem $lookup).',
       cached: 'Will read those relationships from flattened local tables. No server call.',

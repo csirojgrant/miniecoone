@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
 import { APPROACHES, VIEWS } from '../js/content.js';
+import { replayIn } from './replay.js';
 import { serve } from './serve.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -61,6 +62,7 @@ for (const path of ['NOTICE.md', 'data/saved/NOTICE.md']) {
 test('the notices show in every view and approach, and without JavaScript', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await replayIn(page);
   for (const [viewId, view] of Object.entries(VIEWS)) {
     for (const approachId of Object.keys(APPROACHES)) {
       await page.goto(`${base}#/${viewId}/${approachId}`);

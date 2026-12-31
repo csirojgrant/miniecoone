@@ -8,6 +8,22 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2027-01-01
+- Done: "Live FHIR calls" now really asks a terminology server in appointments, patient record and medications.
+  - It asks tx first, then r4 if tx cannot answer. The addresses are in one file, `js/providers/settings.js`.
+  - The explanation names the server that answered, its release and one of the requests sent.
+  - When the server is busy (HTTP 429) it waits and tries again. Each kind of failure has its own message, and a server
+    that has lost its lists is never shown as "code not found".
+  - Changing patient clears the old rows at once, so a slow answer cannot leave them under another name.
+  - Details are in `/reference/terminology-server.md`.
+- Tests: `npm test`, 82 of 82 pass (10 new, 72 existing, some updated to replay recorded answers). Chromium only.
+  Also checked once against the real servers from a local page: each view took 1 to 2 seconds, and r4 took over
+  when tx was blocked. A real HTTP 429 did not occur, so the waiting is tested only with made-up replies.
+- Limits: the medication library still has placeholders, so it calls no server. If both servers fail, the live approach
+  shows a message instead of the rows. The search is built and tested, but no view uses it yet.
+- Next: Phase 2, the cached provider. Ethnicity stays blocked until the ABS website reopens on 4 January 2027.
+- Waiting on owner: nothing, and no gate is open. The two checks in the 2026-12-31 entry are still useful.
+
 ## 2026-12-31
 - Done: problems, medicines and visit reasons now use real SNOMED CT-AU codes, including AMT codes for the medicines.
   Every code is active and in its national list for release 20261231, checked on tx.

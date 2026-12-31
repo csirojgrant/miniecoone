@@ -53,7 +53,7 @@ Mark tasks [x] only when the test passes.
       Two entries have no code, with the reason stated (`/reference/patient-coding.md`).
 - [x] Find the owner's set of concepts to exclude when moving through the AMT, held on the R4 server.
       Substance grouper exclusions, confirmed by the owner on 2026-12-25 (`/reference/terminology-server.md`).
-- [ ] Live provider, with the server address as a setting (`/reference/terminology-server.md`).
+- [x] Live provider, with the server address as a setting (`/reference/terminology-server.md`).
       Test: recorded responses replay correctly; errors and timeouts show a clear message; HTTP 429 is
       retried after a wait.
 - [ ] Cached provider, holding only the codes the demonstrator shows.

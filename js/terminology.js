@@ -8,8 +8,11 @@
 //
 // - A code the provider does not know is an answer (found or valid is false), not an error.
 //   An error means the question could not be asked, such as when a server is down.
+// - validateCode can also say `active: false` for a code that is not valid, when that is known.
 // - `active: false` is only reported. Nothing here replaces an inactive code.
 // - search leaves out inactive codes, so they are not picked for new records.
+//
+// A provider can also have `report()`, which says which servers answered, for the teaching panel.
 import { providerFor } from './providers/index.js';
 
 export const OPERATIONS = ['lookup', 'validateCode', 'search'];
@@ -20,7 +23,7 @@ export function createTerminology(provider) {
   if (missing.length) throw new Error(`Provider ${provider.name} is missing: ${missing.join(', ')}`);
 
   const calls = [];
-  const terminology = { providerName: provider.name, calls };
+  const terminology = { providerName: provider.name, calls, report: () => provider.report?.() };
   for (const operation of OPERATIONS) {
     terminology[operation] = async (...args) => {
       calls.push({ operation, args });
@@ -30,6 +33,7 @@ export function createTerminology(provider) {
   return terminology;
 }
 
-export async function openTerminology(approachId) {
-  return createTerminology(await providerFor(approachId));
+// `signal` stops the questions that are still waiting, for when the reader has moved on.
+export async function openTerminology(approachId, options) {
+  return createTerminology(await providerFor(approachId, options));
 }

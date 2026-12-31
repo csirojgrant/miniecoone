@@ -6,13 +6,15 @@
 //   npm run save-terminology -- --against r4
 //                                       report how the saved copies differ from another server, without saving
 //
-// What to save, and which server each item comes from, is listed in saved-items.json. Lists marked `members: false` are too large for this
+// What to save, and which server each item comes from, is listed in saved-items.json. The addresses are
+// in js/providers/settings.js. Lists marked `members: false` are too large for this
 // repository, so only their definition, their number of concepts, and the members that the patients use are kept.
 // `usedBy` names the part of the patient records that uses the list.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
+import { SERVERS } from '../js/providers/settings.js';
 
 const SNOMED = 'http://snomed.info/sct';
 const TIMEOUT_MS = 60_000;
@@ -261,10 +263,10 @@ export function describe(report) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({ options: { check: { type: 'boolean' }, against: { type: 'string' } } });
-  const { servers, items } = JSON.parse(await readFile(new URL('saved-items.json', import.meta.url), 'utf8'));
+  const { items } = JSON.parse(await readFile(new URL('saved-items.json', import.meta.url), 'utf8'));
   const patients = JSON.parse(await readFile(new URL('../data/patients.json', import.meta.url), 'utf8'));
   const options = {
-    servers,
+    servers: SERVERS,
     items,
     used: codesUsed(patients),
     directory: fileURLToPath(new URL('../data/saved/', import.meta.url)),

@@ -7,11 +7,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import Ajv from 'ajv';
+import { SERVERS as SERVERS_IN_USE } from '../js/providers/settings.js';
 import { codesUsed, compareWithServer, describe, saveTerminology } from '../scripts/save-terminology.js';
 
 const root = new URL('../', import.meta.url);
 const load = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
-const { items, servers } = await load('scripts/saved-items.json');
+const { items } = await load('scripts/saved-items.json');
 const index = await load('data/saved/index.json');
 const isFhir = new Ajv({ strict: false }).compile(await load('tests/fhir-r4-terminology.schema.json'));
 
@@ -39,11 +40,11 @@ test('every listed item is saved with its address, version, release, date and co
 });
 
 test('national lists come from tx, the exclusion set from r4, and each item records its server', () => {
-  assert.equal(servers.tx, 'https://tx.ontoserver.csiro.au/fhir');
+  assert.equal(SERVERS_IN_USE.tx, 'https://tx.ontoserver.csiro.au/fhir');
   for (const [i, entry] of index.items.entries()) {
     const national = entry.url.startsWith('https://healthterminologies.gov.au/');
     assert.equal(items[i].server, national ? 'tx' : 'r4', entry.name);
-    assert.equal(entry.server, servers[items[i].server], entry.name);
+    assert.equal(entry.server, SERVERS_IN_USE[items[i].server], entry.name);
     assert.ok(entry.address.startsWith(`${entry.server}/`), entry.name);
   }
 });

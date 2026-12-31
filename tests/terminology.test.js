@@ -8,6 +8,7 @@ import { addWorkingDays, ageText } from '../js/patients.js';
 import { createMockProvider } from '../js/providers/mock.js';
 import { createTerminology, OPERATIONS } from '../js/terminology.js';
 import { ROWS } from '../js/views.js';
+import { isServer, replayIn } from './replay.js';
 import { serve } from './serve.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -38,6 +39,7 @@ after(async () => {
 async function open(t, hash = '', prepare = async () => {}) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   t.after(() => page.close());
+  await replayIn(page);
   await prepare(page);
   await page.goto(base + hash);
   await page.locator('#view[aria-busy="false"]').waitFor();
@@ -62,18 +64,22 @@ test('only the providers and the patient loader can use the network, and only th
   assert.deepEqual(loader.match(/load\('[^']*'\)/g), [`load('data/patients.json')`, `load('data/patient-coding.json')`]);
 });
 
-test('in the browser, every view and approach only reads the site’s own three data files', async (t) => {
+test('in the browser, only the live approach reads anything but the site’s own three data files', async (t) => {
   const requested = new Set();
-  const page = await open(t, '', async (p) => {
-    p.on('request', (r) => ['fetch', 'xhr', 'websocket', 'eventsource', 'ping'].includes(r.resourceType()) && requested.add(r.url()));
+  let toServer = 0;
+  const page = await open(t, '#/library/cached', async (p) => {
+    p.on('request', (r) => ['fetch', 'xhr', 'websocket', 'eventsource', 'ping'].includes(r.resourceType()) && (isServer(r.url()) ? toServer += 1 : requested.add(r.url())));
   });
   for (const viewId of Object.keys(VIEWS)) {
     for (const approachId of Object.keys(APPROACHES)) {
+      toServer = 0;
       await page.evaluate((hash) => { location.hash = hash; }, `#/${viewId}/${approachId}`);
       await page.getByRole('heading', { level: 1, name: VIEWS[viewId].title }).waitFor();
       await page.getByRole('heading', { level: 2, name: APPROACHES[approachId].label }).waitFor();
       await page.locator('#view[aria-busy="false"] tbody tr').first().waitFor();
-      assert.match(await page.locator('#called').textContent(), /^Asked the mock terminology to /);
+      const real = Boolean(APPROACHES[approachId].built) && !VIEWS[viewId].placeholders;
+      assert.equal(toServer > 0, real, `${viewId}/${approachId}`);
+      assert.match(await page.locator('#called').textContent(), real ? /^Asked the live server to / : /^Asked the mock terminology to /);
     }
   }
   assert.deepEqual([...requested].sort(), [`${base}data/mock-terminology.json`, `${base}data/patient-coding.json`, `${base}data/patients.json`]);
@@ -195,7 +201,7 @@ test('the patient chosen is kept between views, in the address and on Back', asy
 });
 
 test('a clear message shows when the terminology or the patients do not load', async (t) => {
-  const page = await open(t, '#/record', (p) => p.route('**/mock-terminology.json', (r) => r.abort()));
+  const page = await open(t, '#/record/cached', (p) => p.route('**/mock-terminology.json', (r) => r.abort()));
   assert.match(await page.getByRole('alert').innerText(), /terminology did not answer/);
   assert.match(await page.locator('#called').textContent(), /did not answer/);
   await page.unroute('**/mock-terminology.json');

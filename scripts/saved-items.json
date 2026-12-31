@@ -1,8 +1,4 @@
 {
-  "servers": {
-    "tx": "https://tx.ontoserver.csiro.au/fhir",
-    "r4": "https://r4.ontoserver.csiro.au/fhir"
-  },
   "items": [
     { "name": "substance-grouper-exclusions", "server": "r4", "type": "ValueSet", "url": "https://aehrc.csiro.au/fhir/ValueSet/substance-grouper-exclusions", "members": true },
     { "name": "biological-sex", "server": "tx", "type": "ValueSet", "url": "https://healthterminologies.gov.au/fhir/ValueSet/biological-sex-1", "members": true },

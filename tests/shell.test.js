@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
 import { APPROACHES, VIEWS } from '../js/content.js';
+import { isServer, replayIn } from './replay.js';
 import { serve } from './serve.js';
 
 // require() also finds a globally installed Playwright through NODE_PATH; import does not.
@@ -32,10 +33,11 @@ after(async () => {
 async function open(t, viewport, hash = '', options = {}) {
   const page = await browser.newPage({ viewport, ...options });
   const problems = [];
+  await replayIn(page);
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
   page.on('request', (r) => {
-    if (!r.url().startsWith(base) && !r.url().startsWith('data:')) problems.push(`outside call: ${r.url()}`);
+    if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !isServer(r.url())) problems.push(`outside call: ${r.url()}`);
   });
   t.after(async () => {
     await page.close();

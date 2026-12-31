@@ -12,7 +12,8 @@ function termCell({ text, code, codeNote, whyNoCode }, { display, active }, know
   if (!code) return { text, notes: [`No code: ${whyNoCode}`] };
   const notes = [`SNOMED CT: ${code}`];
   if (!known) notes.push(unknownNote);
-  else if (!active) notes.push(INACTIVE);
+  // A code outside the list is only called inactive when the answer says so.
+  if (known ? !active : active === false) notes.push(INACTIVE);
   if (display && display.toLowerCase() !== text.toLowerCase()) notes.push(`Coded term: ${display}`);
   if (codeNote) notes.push(codeNote);
   return { text, notes };

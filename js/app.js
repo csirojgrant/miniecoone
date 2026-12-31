@@ -1,5 +1,6 @@
 import {
-  APPROACHES, DEFAULT_APPROACH, DEFAULT_PATIENT, DEFAULT_VIEW, OPERATION_LABELS, VIEWS,
+  APPROACHES, DEFAULT_APPROACH, DEFAULT_PATIENT, DEFAULT_VIEW, FAILURE_NOTES, FAILURES,
+  OPERATION_LABELS, VIEWS,
 } from './content.js';
 import { describePatient, fullName, loadPatientCoding, loadPatients } from './patients.js';
 import { readPreference, savePreference } from './preferences.js';
@@ -138,39 +139,71 @@ function renderView(viewId, approachId, patientId) {
   );
 }
 
-function describeCalls({ calls, providerName }) {
-  if (!calls.length) return 'Nothing. There were no codes to ask about.';
+const hostOf = (address) => new URL(address).host;
+
+function describeFailures(failures = []) {
+  return failures.map(({ server, reason }) => `${hostOf(server)} ${FAILURE_NOTES[reason]}.`);
+}
+
+function describeCalls({ calls, providerName, report }) {
+  if (!calls.length) return ['Nothing. There were no codes to ask about.'];
   const counts = new Map();
   for (const { operation } of calls) counts.set(operation, (counts.get(operation) ?? 0) + 1);
   const parts = [...counts].map(([operation, n]) => `${OPERATION_LABELS[operation]} (${n} ${n === 1 ? 'call' : 'calls'})`);
-  return `Asked the ${providerName} to ${parts.join(', and to ')}.`;
+  const asked = `Asked the ${providerName} to ${parts.join(', and to ')}.`;
+  const live = report();
+  if (!live) return [asked];
+  const release = live.releases.length ? ` from SNOMED CT-AU release ${live.releases.join(' and ')}` : '';
+  return [
+    [asked, ...describeFailures(live.failures), `Answered by ${live.servers.map(hostOf).join(' and ')}${release}.`].join(' '),
+    el('span', { className: 'note' }, 'One of the requests:'),
+    el('code', {}, live.example),
+  ];
 }
 
-let latest = 0;
+let inProgress = new AbortController();
 
 // Fills in the rows and what was called. Answers can arrive out of order, so only the latest counts.
 async function fillContent(viewId, approachId, patientId) {
-  const request = ++latest;
+  inProgress.abort();
+  const request = new AbortController();
+  inProgress = request;
   const view = VIEWS[viewId];
   const patient = patients.find((p) => p.id === patientId);
+  const area = document.getElementById('content');
+  const details = viewId === 'record' ? [renderDetails(patient)] : [];
   main.setAttribute('aria-busy', 'true');
+  // Clear the old rows at once: a slow answer must not leave one patient's rows under another's name.
+  area.replaceChildren(...details, el('p', { className: 'status' }, 'Asking the terminology…'));
   let content;
   let called;
+  let terminology;
   try {
-    const terminology = await openTerminology(approachId);
+    terminology = await openTerminology(view.placeholders ? 'placeholders' : approachId, { signal: request.signal });
     const rows = await ROWS[viewId]({ patients, patient, terminology, today: new Date() });
     content = [renderTable(view, rows)];
     called = describeCalls(terminology);
   } catch (error) {
+    if (request.signal.aborted) return;
+    // Stop the questions still waiting, because the answer cannot be shown whole.
+    request.abort();
     console.error(error);
-    content = [el('p', { className: 'problem', role: 'alert' }, 'The terminology did not answer, so the codes cannot be shown. Check your connection and reload the page.')];
-    called = 'The terminology was asked, but did not answer.';
+    const message = error.reason
+      ? `${FAILURES[error.reason]} The other approaches do not need it.`
+      : 'The terminology did not answer, so the codes cannot be shown. Check your connection and reload the page.';
+    content = [el('p', { className: 'problem', role: 'alert' }, message)];
+    called = [['The terminology was asked, but did not answer.', ...describeFailures(terminology?.report()?.failures)].join(' ')];
   }
-  if (request !== latest) return;
-  if (viewId === 'record') content.unshift(renderDetails(patient));
-  document.getElementById('content').replaceChildren(...content);
-  document.getElementById('called').textContent = called;
+  if (request !== inProgress) return;
+  area.replaceChildren(...details, ...content);
+  document.getElementById('called').replaceChildren(...called);
   main.setAttribute('aria-busy', 'false');
+}
+
+function connection(view, approachId) {
+  if (view.placeholders) return 'The items here are still made up, so nothing is sent to a server. All three approaches use a small stored list for now.';
+  if (APPROACHES[approachId].built) return 'This approach calls a public terminology server. Only the codes are sent, with no name or other patient details.';
+  return 'Not built yet. For now this approach gets its answers from a small stored list, without calling a server.';
 }
 
 function renderTeaching(viewId, approachId) {
@@ -178,9 +211,9 @@ function renderTeaching(viewId, approachId) {
   const section = (heading, ...body) => [el('h3', {}, heading), ...body];
   teachingTitle.textContent = `How this works: ${APPROACHES[approachId].label}`;
   teachingBody.replaceChildren(
-    el('p', { className: 'status' }, 'Not connected to a server yet. All three approaches get the same answers from a small stored list for now.'),
+    el('p', { className: 'status' }, connection(view, approachId)),
     ...section('What was called just now', el('p', { id: 'called' }, 'Waiting for an answer.')),
-    ...section('What this approach will call', el('p', {}, view.calls[approachId])),
+    ...section(APPROACHES[approachId].built && !view.placeholders ? 'What this approach calls' : 'What this approach will call', el('p', {}, view.calls[approachId])),
     ...section('Why', el('p', {}, view.why)),
     ...(view.matching ? section('How the codes were chosen', ...view.matching.map((text) => el('p', {}, text))) : []),
     ...(view.details ? section('Patient details', ...view.details.map((text) => el('p', {}, text))) : []),

@@ -1,5 +1,8 @@
-// Chooses the provider behind each approach. All three share the mock until the real ones are built.
+// Chooses the provider behind each approach. The cached and mapped approaches share the mock until theirs are built,
+// and so do the placeholder codes in the medication library, which no server knows.
+import { createLiveProvider } from './live.js';
 import { createMockProvider } from './mock.js';
+import { LIVE_SERVERS } from './settings.js';
 
 let mock;
 
@@ -19,11 +22,13 @@ function sharedMock() {
 }
 
 const PROVIDERS = {
-  live: sharedMock,
+  // A new one for each view, so a server that failed earlier is tried again.
+  live: (options) => createLiveProvider({ servers: LIVE_SERVERS, ...options }),
   cached: sharedMock,
   mapped: sharedMock,
+  placeholders: sharedMock,
 };
 
-export function providerFor(approachId) {
-  return PROVIDERS[approachId]();
+export function providerFor(approachId, options) {
+  return PROVIDERS[approachId](options);
 }
