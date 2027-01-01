@@ -64,7 +64,7 @@ test('only the providers and the patient loader can use the network, and only th
   assert.deepEqual(loader.match(/load\('[^']*'\)/g), [`load('data/patients.json')`, `load('data/patient-coding.json')`]);
 });
 
-test('in the browser, only the live approach reads anything but the site’s own three data files', async (t) => {
+test('in the browser, only the live approach reads anything but the site’s own data files', async (t) => {
   const requested = new Set();
   let toServer = 0;
   const page = await open(t, '#/library/cached', async (p) => {
@@ -77,12 +77,13 @@ test('in the browser, only the live approach reads anything but the site’s own
       await page.getByRole('heading', { level: 1, name: VIEWS[viewId].title }).waitFor();
       await page.getByRole('heading', { level: 2, name: APPROACHES[approachId].label }).waitFor();
       await page.locator('#view[aria-busy="false"] tbody tr').first().waitFor();
-      const real = Boolean(APPROACHES[approachId].built) && !VIEWS[viewId].placeholders;
-      assert.equal(toServer > 0, real, `${viewId}/${approachId}`);
-      assert.match(await page.locator('#called').textContent(), real ? /^Asked the live server to / : /^Asked the mock terminology to /);
+      const source = VIEWS[viewId].placeholders ? 'mock terminology' : { live: 'live server', cached: 'saved copy', mapped: 'mock terminology' }[approachId];
+      assert.equal(toServer > 0, source === 'live server', `${viewId}/${approachId}`);
+      assert.ok((await page.locator('#called').textContent()).startsWith(`Asked the ${source} to `), `${viewId}/${approachId}`);
     }
   }
-  assert.deepEqual([...requested].sort(), [`${base}data/mock-terminology.json`, `${base}data/patient-coding.json`, `${base}data/patients.json`]);
+  const own = ['mock-terminology', 'patient-coding', 'patients', 'saved/australian-medication.used', 'saved/clinical-condition.used', 'saved/index', 'saved/reason-for-encounter.used'];
+  assert.deepEqual([...requested].sort(), own.map((name) => `${base}data/${name}.json`));
 });
 
 test('what a view shows about a code comes from the provider', async () => {
@@ -201,10 +202,10 @@ test('the patient chosen is kept between views, in the address and on Back', asy
 });
 
 test('a clear message shows when the terminology or the patients do not load', async (t) => {
-  const page = await open(t, '#/record/cached', (p) => p.route('**/mock-terminology.json', (r) => r.abort()));
+  const page = await open(t, '#/record/cached', (p) => p.route('**/clinical-condition.used.json', (r) => r.abort()));
   assert.match(await page.getByRole('alert').innerText(), /terminology did not answer/);
   assert.match(await page.locator('#called').textContent(), /did not answer/);
-  await page.unroute('**/mock-terminology.json');
+  await page.unroute('**/clinical-condition.used.json');
   await page.getByRole('link', { name: 'Medications', exact: true }).click();
   await page.locator('#content', { hasText: 'Apixaban' }).waitFor();
 

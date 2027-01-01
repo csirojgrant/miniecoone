@@ -5,13 +5,14 @@ import { FORMULARY } from './content.js';
 import { addWorkingDays, fullName } from './patients.js';
 
 const INACTIVE = 'Inactive: needs review';
+const NOT_SAVED = 'Not in the saved copy, so not checked';
 
 // Keeps the words in the record, with the code underneath so a long one fits on a phone. Then the terminology's
 // term when it is worded differently, and anything a reader should know about the choice of code.
-function termCell({ text, code, codeNote, whyNoCode }, { display, active }, known, unknownNote) {
+function termCell({ text, code, codeNote, whyNoCode }, { display, active, notSaved }, known, unknownNote) {
   if (!code) return { text, notes: [`No code: ${whyNoCode}`] };
   const notes = [`SNOMED CT: ${code}`];
-  if (!known) notes.push(unknownNote);
+  if (!known) notes.push(notSaved ? NOT_SAVED : unknownNote);
   // A code outside the list is only called inactive when the answer says so.
   if (known ? !active : active === false) notes.push(INACTIVE);
   if (display && display.toLowerCase() !== text.toLowerCase()) notes.push(`Coded term: ${display}`);

@@ -44,7 +44,8 @@ changed since the last save. It only reads from the servers.
   script again after changing a code in `data/patients.json`. This check is a POST, because the question is itself a
   ValueSet, but it stores nothing on the server.
 - An item that is missing, empty or refused is reported as failed, and its saved copy is kept.
-- The site does not read these files yet. The cached provider will.
+- The cached approach reads `index.json` and the three `<name>.used.json` files. A code outside them shows as "Not in the
+  saved copy, so not checked", because the copy cannot tell whether that code exists.
 
 ## Licence limits
 Read on 2026-12-25. This is a plain reading, not legal advice.

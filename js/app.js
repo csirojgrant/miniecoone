@@ -145,19 +145,22 @@ function describeFailures(failures = []) {
   return failures.map(({ server, reason }) => `${hostOf(server)} ${FAILURE_NOTES[reason]}.`);
 }
 
+const longDate = (date) => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+
 function describeCalls({ calls, providerName, report }) {
   if (!calls.length) return ['Nothing. There were no codes to ask about.'];
   const counts = new Map();
   for (const { operation } of calls) counts.set(operation, (counts.get(operation) ?? 0) + 1);
   const parts = [...counts].map(([operation, n]) => `${OPERATION_LABELS[operation]} (${n} ${n === 1 ? 'call' : 'calls'})`);
   const asked = `Asked the ${providerName} to ${parts.join(', and to ')}.`;
-  const live = report();
-  if (!live) return [asked];
-  const release = live.releases.length ? ` from SNOMED CT-AU release ${live.releases.join(' and ')}` : '';
+  const source = report();
+  if (!source) return [asked];
+  const release = source.releases.length ? ` from SNOMED CT-AU release ${source.releases.join(' and ')}` : '';
+  if (source.saved) return [`${asked} No server was called. The copy is${release}, and last changed on ${longDate(source.saved)}.`];
   return [
-    [asked, ...describeFailures(live.failures), `Answered by ${live.servers.map(hostOf).join(' and ')}${release}.`].join(' '),
+    [asked, ...describeFailures(source.failures), `Answered by ${source.servers.map(hostOf).join(' and ')}${release}.`].join(' '),
     el('span', { className: 'note' }, 'One of the requests:'),
-    el('code', {}, live.example),
+    el('code', {}, source.example),
   ];
 }
 
@@ -202,8 +205,7 @@ async function fillContent(viewId, approachId, patientId) {
 
 function connection(view, approachId) {
   if (view.placeholders) return 'The items here are still made up, so nothing is sent to a server. All three approaches use a small stored list for now.';
-  if (APPROACHES[approachId].built) return 'This approach calls a public terminology server. Only the codes are sent, with no name or other patient details.';
-  return 'Not built yet. For now this approach gets its answers from a small stored list, without calling a server.';
+  return APPROACHES[approachId].connection ?? 'Not built yet. For now this approach gets its answers from a small stored list, without calling a server.';
 }
 
 function renderTeaching(viewId, approachId) {
@@ -213,7 +215,7 @@ function renderTeaching(viewId, approachId) {
   teachingBody.replaceChildren(
     el('p', { className: 'status' }, connection(view, approachId)),
     ...section('What was called just now', el('p', { id: 'called' }, 'Waiting for an answer.')),
-    ...section(APPROACHES[approachId].built && !view.placeholders ? 'What this approach calls' : 'What this approach will call', el('p', {}, view.calls[approachId])),
+    ...section(APPROACHES[approachId].connection && !view.placeholders ? 'What this approach calls' : 'What this approach will call', el('p', {}, view.calls[approachId])),
     ...section('Why', el('p', {}, view.why)),
     ...(view.matching ? section('How the codes were chosen', ...view.matching.map((text) => el('p', {}, text))) : []),
     ...(view.details ? section('Patient details', ...view.details.map((text) => el('p', {}, text))) : []),

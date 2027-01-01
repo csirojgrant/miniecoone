@@ -56,7 +56,7 @@ Mark tasks [x] only when the test passes.
 - [x] Live provider, with the server address as a setting (`/reference/terminology-server.md`).
       Test: recorded responses replay correctly; errors and timeouts show a clear message; HTTP 429 is
       retried after a wait.
-- [ ] Cached provider, holding only the codes the demonstrator shows.
+- [x] Cached provider, holding only the codes the demonstrator shows.
       Test: gives the same answers as the live provider for the same terminology version, and every view works
       with the server unreachable or empty.
 - [ ] Toggle and teaching text in the medications view, with a link to the Ontoserver workbook.

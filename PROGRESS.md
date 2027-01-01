@@ -8,6 +8,22 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2027-01-02
+- Done: "Cached copy" now answers from the saved national lists in appointments, patient record and medications, with no
+  call to a terminology server.
+  - It reads the files in `data/saved/` and holds only the 46 codes the patients use, for release 20261231.
+  - The explanation gives the release and the date the copy last changed.
+  - A code outside the copy shows as "Not in the saved copy, so not checked". It never says "not found", because a small
+    copy cannot tell whether a code exists.
+- Tests: `npm test`, 90 of 90 pass (8 new, 82 existing, some updated). Chromium only. For every patient, the cached rows
+  match the recorded live answers, and every view was opened with the server unreachable and then empty. A read-only
+  check against the real servers found no change since the copy was saved.
+- Limits: search covers only the saved codes, and no view uses it yet. If a code becomes inactive, the national list may
+  drop it, so the copy alone would not say why. The monthly refresh must report that. The medication library still has placeholders.
+- Next: Phase 2, toggle and teaching text in the medications view, with the workbook link. Gate 3 follows it. Ethnicity
+  can start once the ABS website reopens on 4 January 2027.
+- Waiting on owner: nothing, and no gate is open. The two checks in the 2026-12-31 entry are still useful.
+
 ## 2027-01-01 (session 2)
 - Done: planned the body scan view the owner asked for. The design is in `/reference/body-scan.md` and the tasks are Phase 4a
   in the roadmap, after maintenance and before polish. Only plan files changed, so no tests were run.

@@ -3,13 +3,16 @@
 export const APPROACHES = {
   live: {
     label: 'Live FHIR calls',
-    built: true,
+    connection: 'This approach calls a public terminology server. Only the codes are sent, with no name or other patient details.',
     tradeoff:
       'Answers match whatever version the server holds, with nothing to maintain locally. ' +
       'The view depends on the network and the server, so it needs a clear message when either fails.',
   },
   cached: {
     label: 'Cached copy',
+    connection:
+      'This approach reads a small copy of the national lists that comes with the site, so no terminology server is called. ' +
+      'The copy holds only the codes these patients use, so it cannot check any other code.',
     tradeoff:
       'Fast, and works when the server does not. The copy goes out of date between monthly ' +
       'refreshes, so inactive codes must be found and a person must review any replacement.',
@@ -69,7 +72,7 @@ export const VIEWS = {
     empty: 'No upcoming appointments.',
     calls: {
       live: 'Asks the server for the preferred term and status of each booked reason (CodeSystem $lookup).',
-      cached: 'Will search a stored copy of the visit reasons value set. No server call.',
+      cached: 'Reads the term and status of each booked reason from a saved copy of the visit reasons list. No server call.',
       mapped: 'Will look up the clinic’s own booking reason in a local map table. No server call.',
     },
     why: 'A coded reason lets the clinic group and count visits without relying on free text.',
@@ -89,7 +92,7 @@ export const VIEWS = {
     onePatient: true,
     calls: {
       live: 'Asks the server for the preferred term and status of each code (CodeSystem $lookup).',
-      cached: 'Will read the term and status of each code from a stored copy. No server call.',
+      cached: 'Reads the term and status of each code from a saved copy of the problems list. No server call.',
       mapped: 'Will show the local problem name and the national code that the map links it to.',
     },
     why: 'A shared code keeps a problem’s meaning when the record is searched or sent elsewhere.',
@@ -118,7 +121,7 @@ export const VIEWS = {
     onePatient: true,
     calls: {
       live: 'Asks the server whether each medicine code is in the national Australian Medication list (ValueSet $validate-code).',
-      cached: 'Will check each medicine code against a stored copy and flag any inactive code for review.',
+      cached: 'Checks each medicine code against a saved copy of the medicines list, and flags any inactive code for review. No server call.',
       mapped: 'Will translate the local medicine name to a national code using a local map table.',
     },
     why: 'Medicines need a code at the right level of detail, and that level differs by use case.',

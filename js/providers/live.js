@@ -1,14 +1,7 @@
 // Asks a FHIR terminology server each question as it comes up. See ../terminology.js for the interface.
 // Only a code, a value set address or search text is sent, with no name or other patient details.
 import { TerminologyError } from './error.js';
-
-const SNOMED = 'http://snomed.info/sct';
-const NATIONAL = 'https://healthterminologies.gov.au/fhir/ValueSet';
-const VALUE_SETS = {
-  problems: `${NATIONAL}/clinical-condition-1`,
-  medicines: `${NATIONAL}/australian-medication-1`,
-  'visit-reasons': `${NATIONAL}/reason-for-encounter-1`,
-};
+import { releaseIn, SNOMED, valueSetAddress } from './national.js';
 
 const TIMEOUT_MS = 10_000;
 const TRIES = 3;
@@ -23,11 +16,6 @@ const parameter = (resource, name) => resource.parameter?.find((p) => p.name ===
 // they do not hold, which is a fault. Only the detail inside tells them apart.
 const isUnknownCode = (outcome) => (outcome?.issue ?? [])
   .some(({ details }) => details?.coding?.some(({ code }) => code === 'invalid-code'));
-
-function valueSetAddress(name) {
-  if (!Object.hasOwn(VALUE_SETS, name)) throw new Error(`No national value set for "${name}"`);
-  return VALUE_SETS[name];
-}
 
 // Lets a few calls run at once, and keeps the rest in line. A burst is what makes a public server refuse.
 function createQueue(size) {
@@ -112,7 +100,7 @@ export function createLiveProvider({
   }
 
   function noteRelease(uri) {
-    const release = uri?.match(/\/version\/(\d{8})$/)?.[1];
+    const release = releaseIn(uri);
     if (release) releases.add(release);
   }
 
