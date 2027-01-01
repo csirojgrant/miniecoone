@@ -8,6 +8,15 @@ Newest entry first.
 - Next
 - Waiting on owner (gate, question, options, recommendation)
 
+## 2027-01-01 (session 2)
+- Done: planned the body scan view the owner asked for. The design is in `/reference/body-scan.md` and the tasks are Phase 4a
+  in the roadmap, after maintenance and before polish. Only plan files changed, so no tests were run.
+  - SNOMED CT supplies each condition's location. A saved table of 43 body structures supplies the position on the figure. It
+    covers 95% of the clinical findings that have a location, checked on r4, release 20261231.
+  - The patients have no start or end dates yet, so the first task adds made-up ones.
+- Next: unchanged. Phase 2, the cached provider.
+- Waiting on owner: nothing, and no gate is open.
+
 ## 2027-01-01
 - Done: "Live FHIR calls" now really asks a terminology server in appointments, patient record and medications.
   - It asks tx first, then r4 if tx cannot answer. The addresses are in one file, `js/providers/settings.js`.

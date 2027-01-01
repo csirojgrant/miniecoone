@@ -102,9 +102,27 @@ Start after the patient details are coded. See `/reference/patient-data-storage.
       Test: a fixture with an inactivated code is flagged with candidate replacements.
 - [ ] Extend the toggle to patient record and appointments.
 
+## Phase 4a: body scan view (needs Phase 3a's first task)
+Start when every earlier task is done or blocked. Not held up by an open gate. One task a day. See `/reference/body-scan.md`.
+- [ ] Give the patients' conditions made-up start and end dates, add a few symptoms, and add an eleventh patient with about
+      20 years of history. Carry the dates into the FHIR Conditions, following the AU Patient Summary.
+      Test: every condition has a start date on or after birth; an end date is never before the start and always has a
+      matching status; every new code is active and in its value set; the Conditions are valid FHIR R4.
+- [ ] Save the body sites and the table that places body structures on the figure, with a script that can be run again.
+      Test: the worked examples in the design note come out as listed; every site is placed or reported; nothing is
+      placed condition by condition; two runs give identical files.
+- [ ] The view: our own sexless outline, a switch between heat map and numbered circles, and a panel for entries with
+      no SNOMED CT location.
+      Test: counts match the record for all patients; an entry with two places shows at both; the same record gives
+      the same picture twice; it works at phone width, in both modes and from the keyboard, with a list of the same facts.
+- [ ] Playback by date of onset, forward and back, with resolved conditions fading. Teaching text for the view.
+      Test: the 20-year patient steps through in date order; stepping back restores each earlier picture exactly; past
+      conditions are faint and not counted.
+- [ ] Later, after Gate 5: an overlay of all patients, using the same table and counting.
+
 ## Phase 5: polish
 - [ ] Accessibility, plain-language review, README.
-- **GATE 5:** owner approves publishing.
+- **GATE 5:** owner approves publishing, after a clinician has checked the body scan positions and made-up history.
 
 ## Phase 6: daily check (after publishing)
 - [ ] GitHub Actions job, once a day: open a random sample of views, patients and approaches on the

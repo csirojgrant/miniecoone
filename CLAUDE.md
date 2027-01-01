@@ -14,6 +14,8 @@ Implementers, clinical informaticians and analysts. Explain plainly and show the
   As the build progresses, code patient details in SNOMED CT-AU where possible, and otherwise in the
   standard the AU Patient Summary uses (`/reference/patient-coding.md`).
 - Views: upcoming appointments, patient record, medications, medication library (formulary).
+- Later, a body scan view: one patient's conditions on an outline of the body, stepped through by date. Built near the
+  end (`/reference/body-scan.md`).
 - Each view has a toggle between approaches, such as:
   - live FHIR calls to a terminology server
   - cached value sets, reference sets or code systems, refreshed monthly, with inactive codes
